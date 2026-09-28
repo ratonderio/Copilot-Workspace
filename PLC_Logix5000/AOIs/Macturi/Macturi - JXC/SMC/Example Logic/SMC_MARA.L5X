@@ -1,0 +1,777 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Motion Axis Read Alarm
+
+-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="28.01" TargetName="SMC_MARA" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2018-07-18T18:55:01.863Z" ContainsContext="true" Owner="Smc, Smc" ExportDate="Wed Jul 18 14:55:29 2018" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="JXC91_AOI_Test_06212018">
+<DataTypes Use="Context">
+<DataType Name="JXC91_Input_Instance" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZJXC91_Inpu0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="OUT0" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT0 Input]]>
+</Description>
+</Member>
+<Member Name="OUT1" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT1 Input]]>
+</Description>
+</Member>
+<Member Name="OUT2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT2 Input]]>
+</Description>
+</Member>
+<Member Name="OUT3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT3 Input]]>
+</Description>
+</Member>
+<Member Name="OUT4" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT4 Input]]>
+</Description>
+</Member>
+<Member Name="OUT5" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OUT5 Input]]>
+</Description>
+</Member>
+<Member Name="NotUsed06" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed07" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu0" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_Inpu9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Busy" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Busy Input]]>
+</Description>
+</Member>
+<Member Name="SVRE" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo Motor Ready Input]]>
+</Description>
+</Member>
+<Member Name="SETON" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo Homed Input]]>
+</Description>
+</Member>
+<Member Name="INP" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo In Position Input]]>
+</Description>
+</Member>
+<Member Name="Area" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo In Area1 and Area2 range]]>
+</Description>
+</Member>
+<Member Name="WAREA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo in Warea range that is set in parameters]]>
+</Description>
+</Member>
+<Member Name="ESTOP" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ESTOP input when power is removed from EMG]]>
+</Description>
+</Member>
+<Member Name="ALARM" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu9" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo alarmed input]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_Inpu18" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="NotUsed10" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed11" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed12" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="Ready" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed15" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed16" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed17" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu18" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_Inpu27" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="NotUsed18" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed19" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed110" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed111" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed112" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed113" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed114" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed115" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Inpu27" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="CurrentPosition" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current position feedback]]>
+</Description>
+</Member>
+<Member Name="CurrentSpeed" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current speed feedback]]>
+</Description>
+</Member>
+<Member Name="CurrentPushingForce" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current pushing force feedback]]>
+</Description>
+</Member>
+<Member Name="TargetPosition" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current target position feedback]]>
+</Description>
+</Member>
+<Member Name="Alarm1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current alarrm 1]]>
+</Description>
+</Member>
+<Member Name="Alarm2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current alarm 2]]>
+</Description>
+</Member>
+<Member Name="Alarm3" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current alarm 3]]>
+</Description>
+</Member>
+<Member Name="Alarm4" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Current alarm 4]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord10" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord11" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord12" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord13" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord14" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord15" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord16" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsedWord17" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="JXC91_Output_Instance" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZJXC91_OUTP0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="IN0" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN0 output]]>
+</Description>
+</Member>
+<Member Name="IN1" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN1 output]]>
+</Description>
+</Member>
+<Member Name="IN2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN2 output]]>
+</Description>
+</Member>
+<Member Name="IN3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN3 output]]>
+</Description>
+</Member>
+<Member Name="IN4" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN4 output]]>
+</Description>
+</Member>
+<Member Name="IN5" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IN5 output]]>
+</Description>
+</Member>
+<Member Name="NotUsed06" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed07" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP0" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_OUTP9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Hold" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hold output to hold servo]]>
+</Description>
+</Member>
+<Member Name="SVON" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Servo on output]]>
+</Description>
+</Member>
+<Member Name="DRIVE" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Drive bit to move to step number]]>
+</Description>
+</Member>
+<Member Name="RESET" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Reset output to clear groups B, C and D alarms and used to stop actuator in movement]]>
+</Description>
+</Member>
+<Member Name="SETUP" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Return to origin output]]>
+</Description>
+</Member>
+<Member Name="JogMinus" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Jog in the minus direction]]>
+</Description>
+</Member>
+<Member Name="JogPlus" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Jog in the plus direction]]>
+</Description>
+</Member>
+<Member Name="FLGTH" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP9" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Used with Jog- and Jog + to inch]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_OUTP18" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="NotUsed10" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="SpeedRestriction" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Turn on to enable speed restriction]]>
+</Description>
+</Member>
+<Member Name="NotUsed12" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="EnableMovementMode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable movement mode for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableSpeed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable speed for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnablePosition" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable position for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableAcceleration" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP18" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable acceleration for numeric mode]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_OUTP27" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="EnableDeceleration" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable deceleration for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnablePushingForce" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable pushing force for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableTriggerLV" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable trigger LV for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnablePushingSpeed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable pushing speed for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableMovingForce" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable moving force for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableArea1" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable area1 for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableArea2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable area2 for numeric mode]]>
+</Description>
+</Member>
+<Member Name="EnableInPosition" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP27" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Enable in position for numeric mode]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_OUTP36" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="StartFlag" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Start flag to initiate numeric move]]>
+</Description>
+</Member>
+<Member Name="NotUsed21" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed22" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed23" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed24" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed25" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed26" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed27" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP36" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZJXC91_OUTP45" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="MovementModeAbsolute" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Turn on for absolute move]]>
+</Description>
+</Member>
+<Member Name="MovementModeRelative" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Turn on for relative move]]>
+</Description>
+</Member>
+<Member Name="NotUsed210" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed211" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed212" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed213" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed214" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="NotUsed215" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_OUTP45" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not used]]>
+</Description>
+</Member>
+<Member Name="Speed" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Speed in mm/s]]>
+</Description>
+</Member>
+<Member Name="CommandedTargetPosition" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Commanded position times 0.01mm]]>
+</Description>
+</Member>
+<Member Name="Acceleration" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Acceleration in mm/s2]]>
+</Description>
+</Member>
+<Member Name="Deceleration" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Dceleration in mm/s2]]>
+</Description>
+</Member>
+<Member Name="PushingForce" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Pushing force in %]]>
+</Description>
+</Member>
+<Member Name="TriggerLV" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Trigger LV in %]]>
+</Description>
+</Member>
+<Member Name="PushingSpeed" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Pushing speed in mm/s]]>
+</Description>
+</Member>
+<Member Name="MovingForce" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Moving force in %]]>
+</Description>
+</Member>
+<Member Name="Area1" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Area1 times 0.01mm]]>
+</Description>
+</Member>
+<Member Name="Area2" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Area2 times 0.01mm]]>
+</Description>
+</Member>
+<Member Name="InPosition" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[In position times 0.01mm]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="JXC91_Servo" Family="NoFamily" Class="User">
+<Members>
+<Member Name="Control" DataType="JXC91_Output_Instance" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Status" DataType="JXC91_Input_Instance" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZJXC91_Serv2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Ready" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Serv2" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="EIPOK" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZJXC91_Serv2" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="EIPStatus" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="JXC91_Output_Instance"/>
+<Dependency Type="DataType" Name="JXC91_Input_Instance"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="SMC_MARA" Revision="1.0" Vendor="SMC Corporation of America" ExecutePrescan="true" ExecutePostscan="false" ExecuteEnableInFalse="true" CreatedDate="2018-05-30T14:35:43.500Z" CreatedBy="SMCPN\davisjs" EditedDate="2018-07-18T18:55:01.863Z" EditedBy="SMCPN\davisjs"
+ SoftwareRevision="v28.01">
+<Description>
+<![CDATA[Motion Axis Read Alarm
+
+]]>
+</Description>
+<RevisionNote>
+<![CDATA[Not for production use.  Use as reference only.  This has not been fully tested.]]>
+</RevisionNote>
+<AdditionalHelpText>
+<![CDATA[Enabling this instruction will read an alarm code and alarm group from the SMC axis controller.  Up to four alarms that occur simultaneously will be read.  The JXC91 operation manual incorrectly states that the older alarm codes are shifted through.  This is not the case.  Reading the alarm codes only indicates the current alarms(s).  If alarm history must be stored, copy the alarm codes into an array.  
+
+EN turns on when the instruction is true.
+
+DN turns on after the alarm codes are read even if there are no alarm codes.
+
+ER turns on when trying to read alarm codes when the SMC axis is not connected to the PLC.]]>
+</AdditionalHelpText>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EN" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DN" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="ER" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="JSC91_AXIS" TagType="Base" DataType="JXC91_Servo" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="AlarmCode1" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmCode2" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmCode3" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmCode4" TagType="Base" DataType="DINT" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmGroupB" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmGroupC" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmGroupD" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="AlarmGroupE" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="AlarmCodesRead" DataType="BOOL" Radix="Decimal" ExternalAccess="None">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="EnableInFalse" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[OTU(EN)OTU(DN)OTU(ER);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(EnableIn)OTL(EN);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[BTD(JSC91_AXIS.Status.Alarm1,0,AlarmCode1,0,8) ,BTD(JSC91_AXIS.Status.Alarm2,0,AlarmCode2,0,8) ,BTD(JSC91_AXIS.Status.Alarm3,0,AlarmCode3,0,8) ,BTD(JSC91_AXIS.Status.Alarm4,0,AlarmCode4,0,8) ,OTE(AlarmCodesRead) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[XIC(JSC91_AXIS.Status.ALARM)XIO(JSC91_AXIS.Status.OUT0)XIC(JSC91_AXIS.Status.OUT1)XIO(JSC91_AXIS.Status.OUT2)XIO(JSC91_AXIS.Status.OUT3)OTE(AlarmGroupB);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[XIC(JSC91_AXIS.Status.ALARM)XIO(JSC91_AXIS.Status.OUT0)XIO(JSC91_AXIS.Status.OUT1)XIC(JSC91_AXIS.Status.OUT2)XIO(JSC91_AXIS.Status.OUT3)OTE(AlarmGroupC);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[XIC(JSC91_AXIS.Status.ALARM)XIO(JSC91_AXIS.Status.OUT0)XIO(JSC91_AXIS.Status.OUT1)XIO(JSC91_AXIS.Status.OUT2)XIC(JSC91_AXIS.Status.OUT3)OTE(AlarmGroupD);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Text>
+<![CDATA[XIC(JSC91_AXIS.Status.ALARM)XIO(JSC91_AXIS.Status.OUT0)XIO(JSC91_AXIS.Status.OUT1)XIO(JSC91_AXIS.Status.OUT2)XIO(JSC91_AXIS.Status.OUT3)OTE(AlarmGroupE);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Text>
+<![CDATA[XIC(AlarmCodesRead)OTL(DN);]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Text>
+<![CDATA[XIO(JSC91_AXIS.EIPOK)OTL(ER);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Prescan" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[OTU(EN)OTU(DN)OTU(ER);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="JXC91_Servo"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

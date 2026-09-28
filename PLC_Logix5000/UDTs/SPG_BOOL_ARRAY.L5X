@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_BOOL_ARRAY" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:58:11 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_BOOL_ARRAY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ARRAY" DataType="BOOL" Dimension="1024" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

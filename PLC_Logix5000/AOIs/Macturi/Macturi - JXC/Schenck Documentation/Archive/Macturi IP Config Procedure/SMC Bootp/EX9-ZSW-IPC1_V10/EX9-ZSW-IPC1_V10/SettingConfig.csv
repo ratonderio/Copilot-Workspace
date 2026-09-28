@@ -1,0 +1,11 @@
+Mac,34:48:ED:3F:85:7D
+Interface,10.10.254.110
+Subnet,255.255.0.0
+Gateway,0.0.0.0
+MacFilter,True,True,True
+ObjectFilter,True,True,True,True,True,True,True,True,False,True
+StatusFilter,True,True,True,True,False
+OtherFilter,False,True,False
+Delay,10000
+LogLevel,2
+MaxRows,200

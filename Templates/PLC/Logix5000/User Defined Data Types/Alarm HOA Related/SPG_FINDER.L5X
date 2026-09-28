@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Finder
+Used to find where active alarms or HOA controls are
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_FINDER" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:59:28 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_FINDER" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Finder
+Used to find where active alarms or HOA controls are
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number of device]]>
+</Description>
+</Member>
+<Member Name="Program" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program that contains routine]]>
+</Description>
+</Member>
+<Member Name="Routine" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Routine that contains alarm]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_40"/>
+<Dependency Type="DataType" Name="STRING_40"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_40" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 40 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="40" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

@@ -1,0 +1,801 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--MAC Process Inc
+High Amp Rate
+Number of High Amps Within a Given Amount of Time
+
+The "TimeSec", "LINTSUB" and "LINTGEQ" AOIs from AB are required.-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="19.01" TargetName="MAC_HIGH_AMP_RATE" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2011-08-03T14:19:22.617Z" ContainsContext="true" Owner="MAC Equipment, MAC Equipment" ExportDate="Wed Aug 03 09:19:41 2011" ExportOptions="References DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Logix_Template">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="LINTGEQ" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2007-02-11T22:22:41.890Z" CreatedBy="Not Available" EditedDate="2007-02-13T02:27:34.375Z" EditedBy="Not Available" SoftwareRevision="v16.00">
+<Description>
+<![CDATA[64-bit Grtr or Eql (A>=B)]]>
+</Description>
+<AdditionalHelpText>
+<![CDATA[The LINTGEQ instruction tests whether Source A is greater than or equal to Source B.
+All tags are 64-Bit Long Integer (LINT) Data Type Tags.]]>
+</AdditionalHelpText>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Source_A" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="Source_B" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="DINT_A" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="temp" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DINT_B" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[COP(Source_A,DINT_A[0],2)COP(Source_B,DINT_B[0],2);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[GRT(DINT_A[1],DINT_B[1]) ,EQU(DINT_A[1],DINT_B[1]) [SUB(DINT_B[0],DINT_A[0],temp) XIC(s:c) ,EQU(DINT_B[0],DINT_A[0]) ] ]OTE(EnableOut);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Name="LINTSUB" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2007-02-11T22:22:41.890Z" CreatedBy="Not Available" EditedDate="2007-02-13T02:27:10.093Z" EditedBy="Not Available" SoftwareRevision="v16.00">
+<Description>
+<![CDATA[Long Integer 64-bit SUB]]>
+</Description>
+<AdditionalHelpText>
+<![CDATA[The LINTSUB instruction subtracts Source B from Source A and places the result in the Destination.
+All tags are 64-Bit Long Integer (LINT) Data Type Tags.]]>
+</AdditionalHelpText>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Source_A" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="Source_B" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="Dest" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="DINT_A" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="temp" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DINT_B" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DINT_C" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[COP(Source_A,DINT_A[0],2)COP(Source_B,DINT_B[0],2)CLR(temp)SUB(DINT_A[0],DINT_B[0],DINT_C[0]);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[XIC(s:c)OTE(temp.0);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[CPT(DINT_C[1],DINT_A[1]-DINT_B[1]-temp)COP(DINT_C[0],Dest,1);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Name="TimeSec" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2008-05-21T22:26:15.750Z" CreatedBy="Not Available" EditedDate="2008-05-22T12:27:48.763Z" EditedBy="Not Available" SoftwareRevision="v16.03">
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="TimeInMicroSeconds" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="TimeInSeconds" TagType="Base" DataType="LINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="result" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="init_btd" DataType="FBD_BIT_FIELD_DISTRIBUTE" ExternalAccess="Read/Write">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="FBD_BIT_FIELD_DISTRIBUTE">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="Source" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="SourceBit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Length" DataType="DINT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="DestBit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Target" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Dest" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="temp1" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="i" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="TIME" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="Read/Write">
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[/* ===========================================================================================]]>
+</Line>
+<Line Number="1">
+<![CDATA[]]>
+</Line>
+<Line Number="2">
+<![CDATA[This routine is intended to only divide a Long Integer 64-bit number (LINT) by 1,000,000.]]>
+</Line>
+<Line Number="3">
+<![CDATA[Divisors other than 1,000,000 may not work correctly, as the routine optimized for a 20-bit divisor value (1,000,0000)]]>
+</Line>
+<Line Number="4">
+<![CDATA[]]>
+</Line>
+<Line Number="5">
+<![CDATA[The main usage for this AOI is to convert 64-bit Current Time value in microseconds to seconds.]]>
+</Line>
+<Line Number="6">
+<![CDATA[]]>
+</Line>
+<Line Number="7">
+<![CDATA[============================================================================================*/]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[COP(TimeInMicroSeconds,TIME[0],2); (* convert LINT to DINT[2] *)]]>
+</Line>
+<Line Number="10">
+<![CDATA[]]>
+</Line>
+<Line Number="11">
+<![CDATA[result[0]:=0;]]>
+</Line>
+<Line Number="12">
+<![CDATA[result[1]:=0;]]>
+</Line>
+<Line Number="13">
+<![CDATA[]]>
+</Line>
+<Line Number="14">
+<![CDATA[init_btd.source:=TIME[1];]]>
+</Line>
+<Line Number="15">
+<![CDATA[init_btd.sourcebit:=11;]]>
+</Line>
+<Line Number="16">
+<![CDATA[init_btd.length:=20; (* use 20 bits starting at bit 11 (11-30) *)]]>
+</Line>
+<Line Number="17">
+<![CDATA[init_btd.DestBit:=0;]]>
+</Line>
+<Line Number="18">
+<![CDATA[init_btd.target:=0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[btdt(init_btd);]]>
+</Line>
+<Line Number="20">
+<![CDATA[temp1:=init_btd.dest;]]>
+</Line>
+<Line Number="21">
+<![CDATA[]]>
+</Line>
+<Line Number="22">
+<![CDATA[if temp1>=1000000 then]]>
+</Line>
+<Line Number="23">
+<![CDATA[   result[1].11:=1;]]>
+</Line>
+<Line Number="24">
+<![CDATA[   temp1:=temp1-1000000;]]>
+</Line>
+<Line Number="25">
+<![CDATA[end_if;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[(* finish upper DINT bits 10->0 *)]]>
+</Line>
+<Line Number="28">
+<![CDATA[]]>
+</Line>
+<Line Number="29">
+<![CDATA[For i:=10 to 0 by -1 do]]>
+</Line>
+<Line Number="30">
+<![CDATA[   temp1:=temp1+temp1;]]>
+</Line>
+<Line Number="31">
+<![CDATA[   temp1.0:=TIME[1].[i];]]>
+</Line>
+<Line Number="32">
+<![CDATA[]]>
+</Line>
+<Line Number="33">
+<![CDATA[   if temp1>=1000000 then]]>
+</Line>
+<Line Number="34">
+<![CDATA[     result[1].[i]:=1;]]>
+</Line>
+<Line Number="35">
+<![CDATA[     temp1:=temp1-1000000;]]>
+</Line>
+<Line Number="36">
+<![CDATA[   end_if;]]>
+</Line>
+<Line Number="37">
+<![CDATA[End_for;]]>
+</Line>
+<Line Number="38">
+<![CDATA[]]>
+</Line>
+<Line Number="39">
+<![CDATA[(* switch to lower DINT *)]]>
+</Line>
+<Line Number="40">
+<![CDATA[]]>
+</Line>
+<Line Number="41">
+<![CDATA[For i:=31 to 0 by -1 do]]>
+</Line>
+<Line Number="42">
+<![CDATA[   temp1:=temp1+temp1;]]>
+</Line>
+<Line Number="43">
+<![CDATA[   temp1.0:=TIME[0].[i];]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[   if temp1>=1000000 then]]>
+</Line>
+<Line Number="46">
+<![CDATA[     result[0].[i]:=1;]]>
+</Line>
+<Line Number="47">
+<![CDATA[     temp1:=temp1-1000000;]]>
+</Line>
+<Line Number="48">
+<![CDATA[   end_if;]]>
+</Line>
+<Line Number="49">
+<![CDATA[End_for;]]>
+</Line>
+<Line Number="50">
+<![CDATA[]]>
+</Line>
+<Line Number="51">
+<![CDATA[result[1].31:=TIME[1].31; (* add sign bit, but it is not required by Time Stamp *)]]>
+</Line>
+<Line Number="52">
+<![CDATA[]]>
+</Line>
+<Line Number="53">
+<![CDATA[COP(result[0],TimeInSeconds,1); (* convert to LINT *)]]>
+</Line>
+<Line Number="54">
+<![CDATA[]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Use="Target" Name="MAC_HIGH_AMP_RATE" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2011-08-01T21:26:42.152Z" CreatedBy="MACKCD1\schusterd" EditedDate="2011-08-03T14:19:22.617Z" EditedBy="MACKCD1\schusterd" SoftwareRevision="v19.01"
+>
+<Description>
+<![CDATA[MAC Process Inc
+High Amp Rate
+Number of High Amps Within a Given Amount of Time
+
+The "TimeSec", "LINTSUB" and "LINTGEQ" AOIs from AB are required.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Amp_Reading" TagType="Base" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Amp Reading from Device]]>
+</Description>
+</Parameter>
+<Parameter Name="High_Amp_SP" TagType="Base" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[High Amp Setpoint]]>
+</Description>
+</Parameter>
+<Parameter Name="High_Amp_Debounce_Time_SP" TagType="Base" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[High Amp for Time
+Debounce Setpoint]]>
+</Description>
+</Parameter>
+<Parameter Name="Elapsed_Time_SP_Min" TagType="Base" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Elapsed Time
+Setpoint in Minutes]]>
+</Description>
+</Parameter>
+<Parameter Name="High_Amp_Count_SP" TagType="Base" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[High Amp Count
+Setpoint]]>
+</Description>
+</Parameter>
+<Parameter Name="High_Amp_Count_Alarm" TagType="Base" DataType="BOOL" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[High Amp Count
+Active]]>
+</Description>
+</Parameter>
+<Parameter Name="High_Amp_Alarm_Reset" TagType="Base" DataType="BOOL" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[High Amp Alarm
+Reset]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="GSV_Timer" DataType="TIMER" ExternalAccess="None">
+<Description>
+<![CDATA[GSV Interval Timer]]>
+</Description>
+<DefaultData>00 00 00 00 E8 03 00 00 7E 03 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="1000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="894"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Clock_Current_Value_ms" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Clock Current Value in Microseconds from 000 hours in 1970]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="LINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_Debounce_Timer" DataType="TIMER" ExternalAccess="None">
+<Description>
+<![CDATA[High Amp Debounce Timer]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Clock_Current_Value_sec" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Clock Current Value
+in Seconds from
+000 hours in 1970]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="LINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_History" DataType="LINT" Dimensions="10" Radix="Decimal" ExternalAccess="None">
+<DefaultData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="LINT" Dimensions="10" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+<Element Index="[8]" Value="0"/>
+<Element Index="[9]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_Latched_Bit" DataType="BOOL" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[High Amp Detected
+Move Values
+Latched Bit]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Convert_To_Seconds" DataType="TimeSec" ExternalAccess="None">
+<Description>
+<![CDATA[AOI for converting from milliseconds to seconds]]>
+</Description>
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 
+00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="TimeSec">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Elapsed_Time_SP_LINT" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Elapsed Time
+Setpoint in a LINT]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="LINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Elapsed_Time_SP_Sec" DataType="DINT" Dimensions="2" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Elapsed Time
+Setpoint in Seconds]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Array DataType="DINT" Dimensions="2" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+</Array>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Elapsed_Time_LINTSUB" DataType="LINTSUB" ExternalAccess="None">
+<Description>
+<![CDATA[Subtract Function
+to Calculate the Elapsed Time Span]]>
+</Description>
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTSUB">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Elapsed_Time" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Elapsed Time
+For Compair to Stored High Amps]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="LINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_Count" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Total Count of High Amps Within the Elapsed Time]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_0_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<Description>
+<![CDATA[High Amp
+GEQ]]>
+</Description>
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_1_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_2_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_3_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_4_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_5_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_6_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_7_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_8_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_9_LINTGEQ" DataType="LINTGEQ" ExternalAccess="None">
+<DefaultData>01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="LINTGEQ">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Empty_LINT" DataType="LINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Empty LINT
+Register]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="LINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="High_Amp_Active" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[The GSV instruction gets the time in Microeconds from 1970
+.
+then the TimeSec fuction (provided by AB) converts the Microseconds to Seconds
+.
+The seconds will be used for the rest of the logic
+
+]]>
+</Comment>
+<Text>
+<![CDATA[[XIO(GSV_Timer.DN) TON(GSV_Timer,?,?) ,XIC(GSV_Timer.DN) [GSV(WallClockTime,,CurrentValue,Clock_Current_Value_ms) ,TimeSec(Convert_To_Seconds,Clock_Current_Value_ms,Clock_Current_Value_sec) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[When the device amps goes above the high amp setpoint for the debounce time
+.
+the high amp event registers are shifted down and the latest event is put into time stamp register 0]]>
+</Comment>
+<Text>
+<![CDATA[[GEQ(Amp_Reading,High_Amp_SP) [LES(High_Amp_Debounce_Time_SP,0) MOV(0,High_Amp_Debounce_Time_SP) ,MUL(High_Amp_Debounce_Time_SP,1000,High_Amp_Debounce_Timer.PRE) ,TON(High_Amp_Debounce_Timer,?,?) ,XIC(High_Amp_Debounce_Timer.DN) XIO(High_Amp_Latched_Bit) [COP(High_Amp_History[8],High_Amp_History[9],1) ,COP(High_Amp_History[7],High_Amp_History[8],1) ,COP(High_Amp_History[6],High_Amp_History[7],1) ,COP(High_Amp_History[5],High_Amp_History[6],1) ,COP(High_Amp_History[4],High_Amp_History[5],1) ,COP(High_Amp_History[3],High_Amp_History[4],1) ,COP(High_Amp_History[2],High_Amp_History[3],1) ,COP(High_Amp_History[1],High_Amp_History[2],1) ,COP(High_Amp_History[0],High_Amp_History[1],1) ,COP(Clock_Current_Value_sec,High_Amp_History[0],1) ,OTL(High_Amp_Latched_Bit) ] ] ,LES(Amp_Reading,High_Amp_SP) OTU(High_Amp_Latched_Bit) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[The past elapsed time is calculated
+.
+The elapsed time setpoint is subtracted from current time (in seconds from 1970) and put into another register
+]]>
+</Comment>
+<Text>
+<![CDATA[[LES(Elapsed_Time_SP_Min,0.5) MOV(0.5,Elapsed_Time_SP_Min) ,MUL(Elapsed_Time_SP_Min,60,Elapsed_Time_SP_Sec[0]) ,COP(Elapsed_Time_SP_Sec[0],Elapsed_Time_SP_LINT,1) ,LINTSUB(Elapsed_Time_LINTSUB,Clock_Current_Value_sec,Elapsed_Time_SP_LINT,Elapsed_Time) ];]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[If the recorded high amp event time is greater than (newer) than the calculated elapsed time (calculated in the above rung)
+.
+the high amp count is incromented by one and a flag bit it set
+]]>
+</Comment>
+<Text>
+<![CDATA[[MOV(0,High_Amp_Count) ,LINTGEQ(High_Amp_0_LINTGEQ,High_Amp_History[0],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.0) ,LINTGEQ(High_Amp_1_LINTGEQ,High_Amp_History[1],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.1) ,LINTGEQ(High_Amp_2_LINTGEQ,High_Amp_History[2],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.2) ,LINTGEQ(High_Amp_3_LINTGEQ,High_Amp_History[3],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.3) ,LINTGEQ(High_Amp_4_LINTGEQ,High_Amp_History[4],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.4) ,LINTGEQ(High_Amp_5_LINTGEQ,High_Amp_History[5],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.5) ,LINTGEQ(High_Amp_6_LINTGEQ,High_Amp_History[6],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.6) ,LINTGEQ(High_Amp_7_LINTGEQ,High_Amp_History[7],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.7) ,LINTGEQ(High_Amp_8_LINTGEQ,High_Amp_History[8],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.8) ,LINTGEQ(High_Amp_9_LINTGEQ,High_Amp_History[9],Elapsed_Time) ADD(High_Amp_Count,1,High_Amp_Count) OTE(High_Amp_Active.9) ];]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[If the high amp count is greater than the high amp count setpoint the alarm bit is set
+.
+the alarm can also be reset by clearing the high amp event registers
+]]>
+</Comment>
+<Text>
+<![CDATA[[[GRT(High_Amp_Count_SP,10) MOV(10,High_Amp_Count_SP) ,LES(High_Amp_Count_SP,1) MOV(1,High_Amp_Count_SP) ] ,GEQ(High_Amp_Count,High_Amp_Count_SP) OTE(High_Amp_Count_Alarm) ,XIC(High_Amp_Alarm_Reset) [COP(Empty_LINT,High_Amp_History[0],1) ,COP(Empty_LINT,High_Amp_History[1],1) ,COP(Empty_LINT,High_Amp_History[2],1) ,COP(Empty_LINT,High_Amp_History[3],1) ,COP(Empty_LINT,High_Amp_History[4],1) ,COP(Empty_LINT,High_Amp_History[5],1) ,COP(Empty_LINT,High_Amp_History[6],1) ,COP(Empty_LINT,High_Amp_History[7],1) ,COP(Empty_LINT,High_Amp_History[8],1) ,COP(Empty_LINT,High_Amp_History[9],1) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="AddOnInstructionDefinition" Name="TimeSec"/>
+<Dependency Type="AddOnInstructionDefinition" Name="LINTSUB"/>
+<Dependency Type="AddOnInstructionDefinition" Name="LINTGEQ"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+<WallClockTime Use="Reference">
+</WallClockTime>
+</Controller>
+</RSLogix5000Content>

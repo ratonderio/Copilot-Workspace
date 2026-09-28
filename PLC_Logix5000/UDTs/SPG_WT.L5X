@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Weight UDT V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_WT" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 11:00:31 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_SIM" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Simulation
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_SIM0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enabled" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SIM0" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="MI" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SIM0" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Value" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Use="Target" Name="SPG_WT" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Weight UDT V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Gross" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Gross Weight]]>
+</Description>
+</Member>
+<Member Name="Tare" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Tared Weight]]>
+</Description>
+</Member>
+<Member Name="Net" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Net Weight]]>
+</Description>
+</Member>
+<Member Name="Target" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Target Weight]]>
+</Description>
+</Member>
+<Member Name="Target_Net_Diff" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Target Net Difference Weight]]>
+</Description>
+</Member>
+<Member Name="High_Tol_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High Tolerenace Setpoint]]>
+</Description>
+</Member>
+<Member Name="Low_Tol_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low Tolerenace Setpoint]]>
+</Description>
+</Member>
+<Member Name="High_Tol_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High Tolerenace Weight]]>
+</Description>
+</Member>
+<Member Name="Low_Tol_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low Tolerenace Weight]]>
+</Description>
+</Member>
+<Member Name="Tol_Check" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Tolerance Check Integer (-1 = Under, 0 = Within, 1 = Above)]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_WT10" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Auto_Adjust_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_WT10" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Auto Adjust Mode]]>
+</Description>
+</Member>
+<Member Name="Auto_Refill_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_WT10" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Auto Refill Mode]]>
+</Description>
+</Member>
+<Member Name="Refill_Start_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Refill Start Weight]]>
+</Description>
+</Member>
+<Member Name="Refill_Stop_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Refill Stop Weight]]>
+</Description>
+</Member>
+<Member Name="SIM" DataType="SPG_SIM" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Simulation Weight]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_SIM"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

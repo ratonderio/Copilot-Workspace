@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="VWF_Inputs" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 17:03:40 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="VLW_STS_2_3" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZVLW_STS_2_0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Feeder_On" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="No_Release" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Counter_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Volumetric_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Selected_Language_OK" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Summary_Alarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Summary_Warning" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Calibration_active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_0" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_2_9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Normal_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Keyboard_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Local_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Simulation_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Volumetric_Start_Up" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_14" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Event_Setpoint_Limited" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_9" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_2_18" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Batch_Selected" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Batch_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Batch_Dribble_Feed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_19" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="English_Units_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Dead_Time_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Dead_Time_Setpoint_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Dead_Time_ON_OFF_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_18" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_2_27" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="TW_Tare" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_25" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="CW_Span_Calibration" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_27" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="DAE_Adjustment" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_29" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="CV_Volumetric_Discharge_Adaption" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="CG_Optimize_Controller" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_2_27" BitNumber="7" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VLW_STS_4_5" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZVLW_STS_4_0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Measure_Sys" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Gain_In_Weight" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Filling_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Discharging_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Gate_Open" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Gate_Closed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_06" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Bin_Weigher_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_0" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_4_9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Actual_Rate_GRT_MAX" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Actual_Rate_LES_MIN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_10" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_11" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_12" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="B_Greater_Than_MAX" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="B_Less_Than_MIN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_9" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_4_18" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_16" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Fill_WT_GRT_MAX" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Fill_WT_LES_MIN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_19" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_20" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Speed_GRT_MAX" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Speed_LES_MIN" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_23" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_18" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_4_27" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_24" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_25" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_26" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_27" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_28" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_29" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_30" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_31" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_4_27" BitNumber="7" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VLW_STS_52_53" Family="NoFamily" Class="User">
+<Members>
+<Member Name="Event_Number_And_Group" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Event_Class" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="VLW_STS_6_7" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZVLW_STS_6_0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="English_Units_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Waiting_For_Confirmation" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Checkweight_Up_Down" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Parameterization_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P1" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P4" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_0" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_6_9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="DO_Gate" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="DO_Clean_Inlet" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_10" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="TB_Tare" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="CB_Weight_Check" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_14" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_15" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_9" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_6_18" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Emergency_Setpoint_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_17" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_18" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_19" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_20" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_21" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_22" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_23" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_18" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_STS_6_27" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_24" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_25" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_26" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_27" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="EasyServe_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="EasyServe_Logged_In" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_30" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_31" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_STS_6_27" BitNumber="7" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Use="Target" Name="VWF_Inputs" Family="NoFamily" Class="User">
+<Members>
+<Member Name="Status_2_3" DataType="VLW_STS_2_3" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Status_4_5" DataType="VLW_STS_4_5" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Status_52_53" DataType="VLW_STS_52_53" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Actual_Feed_Rate" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Totalizer_1" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Belt_Load" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Weight / Speed
+(lb/ft)]]>
+</Description>
+</Member>
+<Member Name="BIN_Fill_Weight" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Actual_Setpoint" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Status_6_7" DataType="VLW_STS_6_7" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Totalizer_2" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Belt_Speed" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Controller_Magnitude" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Relative_Belt_Load" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[% of Nominal Load
+(lbs/hour)]]>
+</Description>
+</Member>
+<Member Name="Batch_Resid_Amount" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Flow_Gate_Position" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Deviation" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="VLW_STS_2_3"/>
+<Dependency Type="DataType" Name="VLW_STS_4_5"/>
+<Dependency Type="DataType" Name="VLW_STS_52_53"/>
+<Dependency Type="DataType" Name="VLW_STS_6_7"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

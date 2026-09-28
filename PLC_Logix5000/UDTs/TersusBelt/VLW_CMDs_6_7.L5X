@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="VLW_CMDs_6_7" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 15:42:06 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="VLW_CMDs_6_7" Family="NoFamily" Class="User">
+<Members>
+<Member Name="ZZZZZZZZZZVLW_CMDs_60" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_00" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_01" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_02" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_03" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_04" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_05" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_06" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_07" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_60" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_CMDs_69" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Automatic_Bin_Control" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Manual_Bin_Control" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Bin_Controller_Manual_Start" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Bin_Controller_Manual_Stop" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_12" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_13" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Time_Elements_Preassign" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Initialize_Time_Elements" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_69" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_CMDs_618" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="TW_Tare" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_17" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="CW_Span_Calibration" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Reserved_19" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="DAE_Adjustment" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P1" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_618" BitNumber="7" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZVLW_CMDs_627" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Linearization_P4" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="CV_Volumetric_Discharge_Adaption" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="CG_Optimize_Controller" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="2" ExternalAccess="Read/Write"/>
+<Member Name="Apply" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="3" ExternalAccess="Read/Write"/>
+<Member Name="Cancel" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="4" ExternalAccess="Read/Write"/>
+<Member Name="Time_Acquire" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="5" ExternalAccess="Read/Write"/>
+<Member Name="TB_Tare" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="6" ExternalAccess="Read/Write"/>
+<Member Name="CB_Weight_Check" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZVLW_CMDs_627" BitNumber="7" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

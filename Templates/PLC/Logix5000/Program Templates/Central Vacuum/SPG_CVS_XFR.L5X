@@ -1,0 +1,2438 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_CVS_XFR" TargetType="Routine" TargetSubType="RLL" ContainsContext="true" ExportDate="Wed Sep 02 17:08:28 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_ALARM" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Alarm UDT
+V3.1 2020-07-30]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_Alarm0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="A" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_Alarm0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_Alarm0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset/Ack]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_Alarm0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show alarm banner]]>
+</Description>
+</Member>
+<Member Name="Extra_Bit" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_Alarm0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Extra bit]]>
+</Description>
+</Member>
+<Member Name="SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Setpoint]]>
+</Description>
+</Member>
+<Member Name="ATMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Time Setpoint (From HMI)]]>
+</Description>
+</Member>
+<Member Name="ATMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Timer]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="SPG_ALARM_HOA_RESET_ACK" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Structure for Alarm and HOA
+Indication and Reset
+V3.1 2020-07-30]]>
+</Description>
+<Members>
+<Member Name="Alarm_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Array: If an alarm is active, the alarm logic increments the corresponding index value by 1
+ALARM_ARRAY[10] = SYSTEM #10 ALARM COUNTER]]>
+</Description>
+</Member>
+<Member Name="Ack_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Acknowledged Array: If an alarm is acknowledged, the alarm logic increments the corresponding index value by 1
+ALARM__ACK_ARRAY[10] = SYSTEM #10 ALARM ACKNOWLEDGE COUNTER]]>
+</Description>
+</Member>
+<Member Name="Reset" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to reset corresponding alarms.
+RESET_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to ACKNOWLEDGE corresponding alarms. ACK_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm_Banners" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on the screen who's alarm is indicated and reset]]>
+</Description>
+</Member>
+<Member Name="Total_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Global Alarm Count]]>
+</Description>
+</Member>
+<Member Name="Temp_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temp Global Alarm Count
+Used to determine when an alarm horn should sound]]>
+</Description>
+</Member>
+<Member Name="HOA_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="All2Auto" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Auto]]>
+</Description>
+</Member>
+<Member Name="All2Off" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Off]]>
+</Description>
+</Member>
+<Member Name="Show_HOA_Controls" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on a screen who's HOA control is indicated and set]]>
+</Description>
+</Member>
+<Member Name="Null_Array" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Null Array Used to Clear Alarm Bit Arrays]]>
+</Description>
+</Member>
+<Member Name="Null_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Finder_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Finder Timer]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Index]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Unfilled Elements]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Index]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Unfilled Elements]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_BOOL_ARRAY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+V3.1 2020-07-30]]>
+</Description>
+<Members>
+<Member Name="ARRAY" DataType="BOOL" Dimension="1024" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="SPG_FINDER" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Finder
+Used to find where active alarms or HOA controls are
+V3.1 2020-07-30]]>
+</Description>
+<Members>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number of device]]>
+</Description>
+</Member>
+<Member Name="Program" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program that contains routine]]>
+</Description>
+</Member>
+<Member Name="Routine" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Routine that contains alarm]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_40"/>
+<Dependency Type="DataType" Name="STRING_40"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_SEQUENCE_LARGE" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Sequence Large
+V3.1 2020-07-30]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_SEQUEN0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enabled" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System Enabled]]>
+</Description>
+</Member>
+<Member Name="Paused" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Paused]]>
+</Description>
+</Member>
+<Member Name="Available" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Available]]>
+</Description>
+</Member>
+<Member Name="Start_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[StartPush Button]]>
+</Description>
+</Member>
+<Member Name="Stop_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Stop
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Pause_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Pause
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Resume_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Resume
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Abort_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Abort
+Push Button]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SEQUEN9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Accept_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN9" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Accept
+Push Button]]>
+</Description>
+</Member>
+<Member Name="SEQ_RST_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN9" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Reset
+Push Button]]>
+</Description>
+</Member>
+<Member Name="STATES" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[STATES]]>
+</Description>
+</Member>
+<Member Name="TRANS" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRANSITIONS]]>
+</Description>
+</Member>
+<Member Name="STATE_WORD" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[State Value
+for display on HMI]]>
+</Description>
+</Member>
+<Member Name="STATE_PREV" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Previous State Value for Data History]]>
+</Description>
+</Member>
+<Member Name="BITS" DataType="BOOL" Dimension="128" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BITS]]>
+</Description>
+</Member>
+<Member Name="DINTS" DataType="DINT" Dimension="40" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DINTS]]>
+</Description>
+</Member>
+<Member Name="FLOATS" DataType="REAL" Dimension="40" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FLOATS]]>
+</Description>
+</Member>
+<Member Name="TIMERS" DataType="TIMER" Dimension="40" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TIMERS]]>
+</Description>
+</Member>
+<Member Name="TIMERS_PRE" DataType="REAL" Dimension="40" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TIMERS PRESET]]>
+</Description>
+</Member>
+<Member Name="PROCESS_ALARMS" DataType="SPG_ALARM" Dimension="20" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PROCESS ALARMS]]>
+</Description>
+</Member>
+<Member Name="PROCESS_ALARMS_Rst" DataType="SPG_ALM_RST" Dimension="20" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Process Alarm Reset AOI Tag]]>
+</Description>
+</Member>
+<Member Name="SP" DataType="REAL" Dimension="40" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Setup parameters for the system]]>
+</Description>
+</Member>
+<Member Name="STRINGS" DataType="STRING" Dimension="10" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[STRINGS USED IN THE SEQUENCE]]>
+</Description>
+</Member>
+<Member Name="ALM_HORN_HORN_SILENCED" DataType="BOOL" Dimension="64" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Process Alarm Horn Silenced]]>
+</Description>
+</Member>
+<Member Name="BUTTON_UNLATCH_MASK" DataType="BOOL" Dimension="128" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Button Unlatch
+Mask]]>
+</Description>
+</Member>
+<Member Name="ACTIVE_PROCESS_ALARM" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Active Process Alarm]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_ALARM"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_ALM_RST"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_40" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 40 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="40" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="SPG_ALM_RST" Revision="3.1" Vendor="Schenck Process" ExecutePrescan="true" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2017-11-03T21:02:24.985Z" CreatedBy="SPG\pac00258" EditedDate="2020-08-05T19:48:13.083Z" EditedBy="SPG\D.Kourchenko" SoftwareRevision="v32.00"
+>
+<Description>
+<![CDATA[SPG
+Device Alarm Indication and Reset
+AOI]]>
+</Description>
+<RevisionNote>
+<![CDATA[-----------------------------------------------------
+REVISION 3.1 - 2020/07/30
+-----------------------------------------------------]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM" TagType="Base" DataType="SPG_ALARM" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm AOI]]>
+</Description>
+</Parameter>
+<Parameter Name="SYSTEM_NUMBER" TagType="Base" DataType="DINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm
+System Number]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM_HOA_RESET_ACK" TagType="Base" DataType="SPG_ALARM_HOA_RESET_ACK" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Global Alarm Indication UDT]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="ArrayIndexMax" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Maximum allowable system number]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[9999]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="9999"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(ALARM.A)[LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.Alarm_Array[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.Alarm_Array[SYSTEM_NUMBER]) ,XIC(ALARM_HOA_RESET_ACK.Finder_TMR.DN) LES(ALARM_HOA_RESET_ACK.Alm_Finder_Index,ALARM_HOA_RESET_ACK.Alm_Finder_ArraySize) [MOV(SYSTEM_NUMBER,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].System_Number) ,GSV(Program,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Program) GSV(Routine,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Routine) ,ADD(ALARM_HOA_RESET_ACK.Alm_Finder_Index,1,ALARM_HOA_RESET_ACK.Alm_Finder_Index) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[LES(SYSTEM_NUMBER,ArrayIndexMax) XIC(ALARM_HOA_RESET_ACK.Reset_Ack.ARRAY[SYSTEM_NUMBER]) OTL(ALARM.Reset_Ack) ,XIO(ALARM.A) OTU(ALARM.Reset_Ack) ,XIC(ALARM.Reset_Ack) LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.Ack_Array[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.Ack_Array[SYSTEM_NUMBER]) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[LES(SYSTEM_NUMBER,ArrayIndexMax)[XIC(ALARM_HOA_RESET_ACK.Show_Alarm_Banners.ARRAY[SYSTEM_NUMBER]) ,EQU(SYSTEM_NUMBER,0) ]OTE(ALARM.Show_Alarm);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Prescan" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Find maximum size for array indices]]>
+</Comment>
+<Text>
+<![CDATA[SIZE(ALARM_HOA_RESET_ACK.Alarm_Array[0],0,ArrayIndexMax);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_ALARM"/>
+<Dependency Type="DataType" Name="SPG_ALARM_HOA_RESET_ACK"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+<Tags Use="Context">
+<Tag Name="aa_blower_aux" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_blower_aux_alm" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_CALL_signal" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_conditions_stopping_xfr" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_Ctrl_Power" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_hi_vac_switch" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_high_vacuum_alm" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_vac_breaker_closed" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+</Tags>
+<Programs Use="Context">
+<Program Use="Context" Name="System_or_Area_1">
+<Tags Use="Context">
+<Tag Name="aa_airlock_aux_MI" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="aa_burst_sensor_alm" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="SPG_CVS_XFR" TagType="Base" DataType="SPG_SEQUENCE_LARGE" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Central Vacuum System Sequence
+]]>
+</Description>
+<Comments>
+<Comment Operand=".STATES.0">
+<![CDATA[Central Vacuum System Sequence
+STATE 0: IDLE]]>
+</Comment>
+<Comment Operand=".STATES.1">
+<![CDATA[Central Vacuum System Sequence
+STATE 1: WAIT FOR CALL]]>
+</Comment>
+<Comment Operand=".STATES.2">
+<![CDATA[Central Vacuum System Sequence
+STATE 2: START AIRLOCK]]>
+</Comment>
+<Comment Operand=".STATES.3">
+<![CDATA[Central Vacuum System Sequence
+STATE 3: START MAIN FAN]]>
+</Comment>
+<Comment Operand=".STATES.4">
+<![CDATA[Central Vacuum System Sequence
+STATE 4: CONVEY]]>
+</Comment>
+<Comment Operand=".STATES.5">
+<![CDATA[Central Vacuum System Sequence
+STATE 5: CLEAN OUT]]>
+</Comment>
+<Comment Operand=".STATES.6">
+<![CDATA[Central Vacuum System Sequence
+STATE 6: CLEAR HIGH VACUUM]]>
+</Comment>
+<Comment Operand=".TRANS.0">
+<![CDATA[Central Vacuum System Sequence
+TRANS 0: INITIALIZE]]>
+</Comment>
+<Comment Operand=".TRANS.1">
+<![CDATA[Central Vacuum System Sequence
+TRANS 1: TRANSFER ENABLED]]>
+</Comment>
+<Comment Operand=".TRANS.2">
+<![CDATA[Central Vacuum System Sequence
+TRANS 2: TRANSFER DISABLED]]>
+</Comment>
+<Comment Operand=".TRANS.3">
+<![CDATA[Central Vacuum System Sequence
+TRANS 3: CALL FOR COLLECTION]]>
+</Comment>
+<Comment Operand=".TRANS.4">
+<![CDATA[Central Vacuum System Sequence
+TRANS 4: AIRLOCK UP TO SPEED]]>
+</Comment>
+<Comment Operand=".TRANS.5">
+<![CDATA[Central Vacuum System Sequence
+TRANS 5: AIRFLOW ESTABLISHED]]>
+</Comment>
+<Comment Operand=".TRANS.6">
+<![CDATA[Central Vacuum System Sequence
+TRANS 6: TRANSFER DISABLED]]>
+</Comment>
+<Comment Operand=".TRANS.7">
+<![CDATA[Central Vacuum System Sequence
+TRANS 7: HIGH VACUUM]]>
+</Comment>
+<Comment Operand=".TRANS.8">
+<![CDATA[Central Vacuum System Sequence
+TRANS 8: CLEAN OUT DONE]]>
+</Comment>
+<Comment Operand=".TRANS.9">
+<![CDATA[Central Vacuum System Sequence
+TRANS 9: HIGH VACUUM GONE]]>
+</Comment>
+<Comment Operand=".TRANS.10">
+<![CDATA[Central Vacuum System Sequence
+TRANS 10: SEQUENCE FAULT]]>
+</Comment>
+<Comment Operand=".TIMERS[0]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 0: CALL TIMER]]>
+</Comment>
+<Comment Operand=".TIMERS[1]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 1: AIRLOCK RUNNING TIMER]]>
+</Comment>
+<Comment Operand=".TIMERS[2]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 2: AIRFLOW ESTABLISHED TIMER]]>
+</Comment>
+<Comment Operand=".TIMERS[3]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 3: CLEANOUT TIMER]]>
+</Comment>
+<Comment Operand=".TIMERS[4]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 4: HIGH VACUUM TIMER]]>
+</Comment>
+<Comment Operand=".TIMERS[5]">
+<![CDATA[Central Vacuum System Sequence
+TIMER 5: HIGH VACUUM GONE TIMER]]>
+</Comment>
+</Comments>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0,0,0,[2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+		,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		],[[0,5000,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0
+		],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000],[[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0
+		,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000
+		,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000
+		,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000
+		,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000
+		,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000
+		,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000
+		,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[0,0.00000000e+000
+		,0.00000000e+000,[0,0,0]]],[[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999
+		],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999],[1,9999]],[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		],[[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		]],[2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0],[2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0,2#0
+		,2#0,2#0,2#0],0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="SPG_SEQUENCE_LARGE">
+<DataValueMember Name="Enabled" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Paused" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Available" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Start_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Stop_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Pause_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Resume_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Abort_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Accept_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SEQ_RST_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="STATES" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="TRANS" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATE_WORD" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="STATE_PREV" DataType="DINT" Radix="Decimal" Value="0"/>
+<ArrayMember Name="BITS" DataType="BOOL" Dimensions="128" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+<Element Index="[8]" Value="0"/>
+<Element Index="[9]" Value="0"/>
+<Element Index="[10]" Value="0"/>
+<Element Index="[11]" Value="0"/>
+<Element Index="[12]" Value="0"/>
+<Element Index="[13]" Value="0"/>
+<Element Index="[14]" Value="0"/>
+<Element Index="[15]" Value="0"/>
+<Element Index="[16]" Value="0"/>
+<Element Index="[17]" Value="0"/>
+<Element Index="[18]" Value="0"/>
+<Element Index="[19]" Value="0"/>
+<Element Index="[20]" Value="0"/>
+<Element Index="[21]" Value="0"/>
+<Element Index="[22]" Value="0"/>
+<Element Index="[23]" Value="0"/>
+<Element Index="[24]" Value="0"/>
+<Element Index="[25]" Value="0"/>
+<Element Index="[26]" Value="0"/>
+<Element Index="[27]" Value="0"/>
+<Element Index="[28]" Value="0"/>
+<Element Index="[29]" Value="0"/>
+<Element Index="[30]" Value="0"/>
+<Element Index="[31]" Value="0"/>
+<Element Index="[32]" Value="0"/>
+<Element Index="[33]" Value="0"/>
+<Element Index="[34]" Value="0"/>
+<Element Index="[35]" Value="0"/>
+<Element Index="[36]" Value="0"/>
+<Element Index="[37]" Value="0"/>
+<Element Index="[38]" Value="0"/>
+<Element Index="[39]" Value="0"/>
+<Element Index="[40]" Value="0"/>
+<Element Index="[41]" Value="0"/>
+<Element Index="[42]" Value="0"/>
+<Element Index="[43]" Value="0"/>
+<Element Index="[44]" Value="0"/>
+<Element Index="[45]" Value="0"/>
+<Element Index="[46]" Value="0"/>
+<Element Index="[47]" Value="0"/>
+<Element Index="[48]" Value="0"/>
+<Element Index="[49]" Value="0"/>
+<Element Index="[50]" Value="0"/>
+<Element Index="[51]" Value="0"/>
+<Element Index="[52]" Value="0"/>
+<Element Index="[53]" Value="0"/>
+<Element Index="[54]" Value="0"/>
+<Element Index="[55]" Value="0"/>
+<Element Index="[56]" Value="0"/>
+<Element Index="[57]" Value="0"/>
+<Element Index="[58]" Value="0"/>
+<Element Index="[59]" Value="0"/>
+<Element Index="[60]" Value="0"/>
+<Element Index="[61]" Value="0"/>
+<Element Index="[62]" Value="0"/>
+<Element Index="[63]" Value="0"/>
+<Element Index="[64]" Value="0"/>
+<Element Index="[65]" Value="0"/>
+<Element Index="[66]" Value="0"/>
+<Element Index="[67]" Value="0"/>
+<Element Index="[68]" Value="0"/>
+<Element Index="[69]" Value="0"/>
+<Element Index="[70]" Value="0"/>
+<Element Index="[71]" Value="0"/>
+<Element Index="[72]" Value="0"/>
+<Element Index="[73]" Value="0"/>
+<Element Index="[74]" Value="0"/>
+<Element Index="[75]" Value="0"/>
+<Element Index="[76]" Value="0"/>
+<Element Index="[77]" Value="0"/>
+<Element Index="[78]" Value="0"/>
+<Element Index="[79]" Value="0"/>
+<Element Index="[80]" Value="0"/>
+<Element Index="[81]" Value="0"/>
+<Element Index="[82]" Value="0"/>
+<Element Index="[83]" Value="0"/>
+<Element Index="[84]" Value="0"/>
+<Element Index="[85]" Value="0"/>
+<Element Index="[86]" Value="0"/>
+<Element Index="[87]" Value="0"/>
+<Element Index="[88]" Value="0"/>
+<Element Index="[89]" Value="0"/>
+<Element Index="[90]" Value="0"/>
+<Element Index="[91]" Value="0"/>
+<Element Index="[92]" Value="0"/>
+<Element Index="[93]" Value="0"/>
+<Element Index="[94]" Value="0"/>
+<Element Index="[95]" Value="0"/>
+<Element Index="[96]" Value="0"/>
+<Element Index="[97]" Value="0"/>
+<Element Index="[98]" Value="0"/>
+<Element Index="[99]" Value="0"/>
+<Element Index="[100]" Value="0"/>
+<Element Index="[101]" Value="0"/>
+<Element Index="[102]" Value="0"/>
+<Element Index="[103]" Value="0"/>
+<Element Index="[104]" Value="0"/>
+<Element Index="[105]" Value="0"/>
+<Element Index="[106]" Value="0"/>
+<Element Index="[107]" Value="0"/>
+<Element Index="[108]" Value="0"/>
+<Element Index="[109]" Value="0"/>
+<Element Index="[110]" Value="0"/>
+<Element Index="[111]" Value="0"/>
+<Element Index="[112]" Value="0"/>
+<Element Index="[113]" Value="0"/>
+<Element Index="[114]" Value="0"/>
+<Element Index="[115]" Value="0"/>
+<Element Index="[116]" Value="0"/>
+<Element Index="[117]" Value="0"/>
+<Element Index="[118]" Value="0"/>
+<Element Index="[119]" Value="0"/>
+<Element Index="[120]" Value="0"/>
+<Element Index="[121]" Value="0"/>
+<Element Index="[122]" Value="0"/>
+<Element Index="[123]" Value="0"/>
+<Element Index="[124]" Value="0"/>
+<Element Index="[125]" Value="0"/>
+<Element Index="[126]" Value="0"/>
+<Element Index="[127]" Value="0"/>
+</ArrayMember>
+<ArrayMember Name="DINTS" DataType="DINT" Dimensions="40" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+<Element Index="[8]" Value="0"/>
+<Element Index="[9]" Value="0"/>
+<Element Index="[10]" Value="0"/>
+<Element Index="[11]" Value="0"/>
+<Element Index="[12]" Value="0"/>
+<Element Index="[13]" Value="0"/>
+<Element Index="[14]" Value="0"/>
+<Element Index="[15]" Value="0"/>
+<Element Index="[16]" Value="0"/>
+<Element Index="[17]" Value="0"/>
+<Element Index="[18]" Value="0"/>
+<Element Index="[19]" Value="0"/>
+<Element Index="[20]" Value="0"/>
+<Element Index="[21]" Value="0"/>
+<Element Index="[22]" Value="0"/>
+<Element Index="[23]" Value="0"/>
+<Element Index="[24]" Value="0"/>
+<Element Index="[25]" Value="0"/>
+<Element Index="[26]" Value="0"/>
+<Element Index="[27]" Value="0"/>
+<Element Index="[28]" Value="0"/>
+<Element Index="[29]" Value="0"/>
+<Element Index="[30]" Value="0"/>
+<Element Index="[31]" Value="0"/>
+<Element Index="[32]" Value="0"/>
+<Element Index="[33]" Value="0"/>
+<Element Index="[34]" Value="0"/>
+<Element Index="[35]" Value="0"/>
+<Element Index="[36]" Value="0"/>
+<Element Index="[37]" Value="0"/>
+<Element Index="[38]" Value="0"/>
+<Element Index="[39]" Value="0"/>
+</ArrayMember>
+<ArrayMember Name="FLOATS" DataType="REAL" Dimensions="40" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+<Element Index="[5]" Value="0.0"/>
+<Element Index="[6]" Value="0.0"/>
+<Element Index="[7]" Value="0.0"/>
+<Element Index="[8]" Value="0.0"/>
+<Element Index="[9]" Value="0.0"/>
+<Element Index="[10]" Value="0.0"/>
+<Element Index="[11]" Value="0.0"/>
+<Element Index="[12]" Value="0.0"/>
+<Element Index="[13]" Value="0.0"/>
+<Element Index="[14]" Value="0.0"/>
+<Element Index="[15]" Value="0.0"/>
+<Element Index="[16]" Value="0.0"/>
+<Element Index="[17]" Value="0.0"/>
+<Element Index="[18]" Value="0.0"/>
+<Element Index="[19]" Value="0.0"/>
+<Element Index="[20]" Value="0.0"/>
+<Element Index="[21]" Value="0.0"/>
+<Element Index="[22]" Value="0.0"/>
+<Element Index="[23]" Value="0.0"/>
+<Element Index="[24]" Value="0.0"/>
+<Element Index="[25]" Value="0.0"/>
+<Element Index="[26]" Value="0.0"/>
+<Element Index="[27]" Value="0.0"/>
+<Element Index="[28]" Value="0.0"/>
+<Element Index="[29]" Value="0.0"/>
+<Element Index="[30]" Value="0.0"/>
+<Element Index="[31]" Value="0.0"/>
+<Element Index="[32]" Value="0.0"/>
+<Element Index="[33]" Value="0.0"/>
+<Element Index="[34]" Value="0.0"/>
+<Element Index="[35]" Value="0.0"/>
+<Element Index="[36]" Value="0.0"/>
+<Element Index="[37]" Value="0.0"/>
+<Element Index="[38]" Value="0.0"/>
+<Element Index="[39]" Value="0.0"/>
+</ArrayMember>
+<ArrayMember Name="TIMERS" DataType="TIMER" Dimensions="40">
+<Element Index="[0]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="5000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[8]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[9]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[10]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[11]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[12]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[13]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[14]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[15]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[16]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[17]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[18]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[19]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[20]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[21]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[22]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[23]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[24]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[25]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[26]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[27]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[28]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[29]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[30]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[31]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[32]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[33]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[34]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[35]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[36]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[37]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[38]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[39]">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+</ArrayMember>
+<ArrayMember Name="TIMERS_PRE" DataType="REAL" Dimensions="40" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+<Element Index="[5]" Value="0.0"/>
+<Element Index="[6]" Value="0.0"/>
+<Element Index="[7]" Value="0.0"/>
+<Element Index="[8]" Value="0.0"/>
+<Element Index="[9]" Value="0.0"/>
+<Element Index="[10]" Value="0.0"/>
+<Element Index="[11]" Value="0.0"/>
+<Element Index="[12]" Value="0.0"/>
+<Element Index="[13]" Value="0.0"/>
+<Element Index="[14]" Value="0.0"/>
+<Element Index="[15]" Value="0.0"/>
+<Element Index="[16]" Value="0.0"/>
+<Element Index="[17]" Value="0.0"/>
+<Element Index="[18]" Value="0.0"/>
+<Element Index="[19]" Value="0.0"/>
+<Element Index="[20]" Value="0.0"/>
+<Element Index="[21]" Value="0.0"/>
+<Element Index="[22]" Value="0.0"/>
+<Element Index="[23]" Value="0.0"/>
+<Element Index="[24]" Value="0.0"/>
+<Element Index="[25]" Value="0.0"/>
+<Element Index="[26]" Value="0.0"/>
+<Element Index="[27]" Value="0.0"/>
+<Element Index="[28]" Value="0.0"/>
+<Element Index="[29]" Value="0.0"/>
+<Element Index="[30]" Value="0.0"/>
+<Element Index="[31]" Value="0.0"/>
+<Element Index="[32]" Value="0.0"/>
+<Element Index="[33]" Value="0.0"/>
+<Element Index="[34]" Value="0.0"/>
+<Element Index="[35]" Value="0.0"/>
+<Element Index="[36]" Value="0.0"/>
+<Element Index="[37]" Value="0.0"/>
+<Element Index="[38]" Value="0.0"/>
+<Element Index="[39]" Value="0.0"/>
+</ArrayMember>
+<ArrayMember Name="PROCESS_ALARMS" DataType="SPG_ALARM" Dimensions="20">
+<Element Index="[0]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[8]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[9]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[10]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[11]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[12]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[13]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[14]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[15]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[16]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[17]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[18]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+<Element Index="[19]">
+<Structure DataType="SPG_ALARM">
+<DataValueMember Name="A" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Show_Alarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<StructureMember Name="ATMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Element>
+</ArrayMember>
+<ArrayMember Name="PROCESS_ALARMS_Rst" DataType="SPG_ALM_RST" Dimensions="20">
+<Element Index="[0]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[8]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[9]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[10]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[11]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[12]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[13]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[14]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[15]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[16]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[17]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[18]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[19]">
+<Structure DataType="SPG_ALM_RST">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+</ArrayMember>
+<ArrayMember Name="SP" DataType="REAL" Dimensions="40" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+<Element Index="[5]" Value="0.0"/>
+<Element Index="[6]" Value="0.0"/>
+<Element Index="[7]" Value="0.0"/>
+<Element Index="[8]" Value="0.0"/>
+<Element Index="[9]" Value="0.0"/>
+<Element Index="[10]" Value="0.0"/>
+<Element Index="[11]" Value="0.0"/>
+<Element Index="[12]" Value="0.0"/>
+<Element Index="[13]" Value="0.0"/>
+<Element Index="[14]" Value="0.0"/>
+<Element Index="[15]" Value="0.0"/>
+<Element Index="[16]" Value="0.0"/>
+<Element Index="[17]" Value="0.0"/>
+<Element Index="[18]" Value="0.0"/>
+<Element Index="[19]" Value="0.0"/>
+<Element Index="[20]" Value="0.0"/>
+<Element Index="[21]" Value="0.0"/>
+<Element Index="[22]" Value="0.0"/>
+<Element Index="[23]" Value="0.0"/>
+<Element Index="[24]" Value="0.0"/>
+<Element Index="[25]" Value="0.0"/>
+<Element Index="[26]" Value="0.0"/>
+<Element Index="[27]" Value="0.0"/>
+<Element Index="[28]" Value="0.0"/>
+<Element Index="[29]" Value="0.0"/>
+<Element Index="[30]" Value="0.0"/>
+<Element Index="[31]" Value="0.0"/>
+<Element Index="[32]" Value="0.0"/>
+<Element Index="[33]" Value="0.0"/>
+<Element Index="[34]" Value="0.0"/>
+<Element Index="[35]" Value="0.0"/>
+<Element Index="[36]" Value="0.0"/>
+<Element Index="[37]" Value="0.0"/>
+<Element Index="[38]" Value="0.0"/>
+<Element Index="[39]" Value="0.0"/>
+</ArrayMember>
+<ArrayMember Name="STRINGS" DataType="STRING" Dimensions="10">
+<Element Index="[0]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[8]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+<Element Index="[9]">
+<Structure DataType="STRING">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</Structure>
+</Element>
+</ArrayMember>
+<ArrayMember Name="ALM_HORN_HORN_SILENCED" DataType="BOOL" Dimensions="64" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+<Element Index="[8]" Value="0"/>
+<Element Index="[9]" Value="0"/>
+<Element Index="[10]" Value="0"/>
+<Element Index="[11]" Value="0"/>
+<Element Index="[12]" Value="0"/>
+<Element Index="[13]" Value="0"/>
+<Element Index="[14]" Value="0"/>
+<Element Index="[15]" Value="0"/>
+<Element Index="[16]" Value="0"/>
+<Element Index="[17]" Value="0"/>
+<Element Index="[18]" Value="0"/>
+<Element Index="[19]" Value="0"/>
+<Element Index="[20]" Value="0"/>
+<Element Index="[21]" Value="0"/>
+<Element Index="[22]" Value="0"/>
+<Element Index="[23]" Value="0"/>
+<Element Index="[24]" Value="0"/>
+<Element Index="[25]" Value="0"/>
+<Element Index="[26]" Value="0"/>
+<Element Index="[27]" Value="0"/>
+<Element Index="[28]" Value="0"/>
+<Element Index="[29]" Value="0"/>
+<Element Index="[30]" Value="0"/>
+<Element Index="[31]" Value="0"/>
+<Element Index="[32]" Value="0"/>
+<Element Index="[33]" Value="0"/>
+<Element Index="[34]" Value="0"/>
+<Element Index="[35]" Value="0"/>
+<Element Index="[36]" Value="0"/>
+<Element Index="[37]" Value="0"/>
+<Element Index="[38]" Value="0"/>
+<Element Index="[39]" Value="0"/>
+<Element Index="[40]" Value="0"/>
+<Element Index="[41]" Value="0"/>
+<Element Index="[42]" Value="0"/>
+<Element Index="[43]" Value="0"/>
+<Element Index="[44]" Value="0"/>
+<Element Index="[45]" Value="0"/>
+<Element Index="[46]" Value="0"/>
+<Element Index="[47]" Value="0"/>
+<Element Index="[48]" Value="0"/>
+<Element Index="[49]" Value="0"/>
+<Element Index="[50]" Value="0"/>
+<Element Index="[51]" Value="0"/>
+<Element Index="[52]" Value="0"/>
+<Element Index="[53]" Value="0"/>
+<Element Index="[54]" Value="0"/>
+<Element Index="[55]" Value="0"/>
+<Element Index="[56]" Value="0"/>
+<Element Index="[57]" Value="0"/>
+<Element Index="[58]" Value="0"/>
+<Element Index="[59]" Value="0"/>
+<Element Index="[60]" Value="0"/>
+<Element Index="[61]" Value="0"/>
+<Element Index="[62]" Value="0"/>
+<Element Index="[63]" Value="0"/>
+</ArrayMember>
+<ArrayMember Name="BUTTON_UNLATCH_MASK" DataType="BOOL" Dimensions="128" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+<Element Index="[7]" Value="0"/>
+<Element Index="[8]" Value="0"/>
+<Element Index="[9]" Value="0"/>
+<Element Index="[10]" Value="0"/>
+<Element Index="[11]" Value="0"/>
+<Element Index="[12]" Value="0"/>
+<Element Index="[13]" Value="0"/>
+<Element Index="[14]" Value="0"/>
+<Element Index="[15]" Value="0"/>
+<Element Index="[16]" Value="0"/>
+<Element Index="[17]" Value="0"/>
+<Element Index="[18]" Value="0"/>
+<Element Index="[19]" Value="0"/>
+<Element Index="[20]" Value="0"/>
+<Element Index="[21]" Value="0"/>
+<Element Index="[22]" Value="0"/>
+<Element Index="[23]" Value="0"/>
+<Element Index="[24]" Value="0"/>
+<Element Index="[25]" Value="0"/>
+<Element Index="[26]" Value="0"/>
+<Element Index="[27]" Value="0"/>
+<Element Index="[28]" Value="0"/>
+<Element Index="[29]" Value="0"/>
+<Element Index="[30]" Value="0"/>
+<Element Index="[31]" Value="0"/>
+<Element Index="[32]" Value="0"/>
+<Element Index="[33]" Value="0"/>
+<Element Index="[34]" Value="0"/>
+<Element Index="[35]" Value="0"/>
+<Element Index="[36]" Value="0"/>
+<Element Index="[37]" Value="0"/>
+<Element Index="[38]" Value="0"/>
+<Element Index="[39]" Value="0"/>
+<Element Index="[40]" Value="0"/>
+<Element Index="[41]" Value="0"/>
+<Element Index="[42]" Value="0"/>
+<Element Index="[43]" Value="0"/>
+<Element Index="[44]" Value="0"/>
+<Element Index="[45]" Value="0"/>
+<Element Index="[46]" Value="0"/>
+<Element Index="[47]" Value="0"/>
+<Element Index="[48]" Value="0"/>
+<Element Index="[49]" Value="0"/>
+<Element Index="[50]" Value="0"/>
+<Element Index="[51]" Value="0"/>
+<Element Index="[52]" Value="0"/>
+<Element Index="[53]" Value="0"/>
+<Element Index="[54]" Value="0"/>
+<Element Index="[55]" Value="0"/>
+<Element Index="[56]" Value="0"/>
+<Element Index="[57]" Value="0"/>
+<Element Index="[58]" Value="0"/>
+<Element Index="[59]" Value="0"/>
+<Element Index="[60]" Value="0"/>
+<Element Index="[61]" Value="0"/>
+<Element Index="[62]" Value="0"/>
+<Element Index="[63]" Value="0"/>
+<Element Index="[64]" Value="0"/>
+<Element Index="[65]" Value="0"/>
+<Element Index="[66]" Value="0"/>
+<Element Index="[67]" Value="0"/>
+<Element Index="[68]" Value="0"/>
+<Element Index="[69]" Value="0"/>
+<Element Index="[70]" Value="0"/>
+<Element Index="[71]" Value="0"/>
+<Element Index="[72]" Value="0"/>
+<Element Index="[73]" Value="0"/>
+<Element Index="[74]" Value="0"/>
+<Element Index="[75]" Value="0"/>
+<Element Index="[76]" Value="0"/>
+<Element Index="[77]" Value="0"/>
+<Element Index="[78]" Value="0"/>
+<Element Index="[79]" Value="0"/>
+<Element Index="[80]" Value="0"/>
+<Element Index="[81]" Value="0"/>
+<Element Index="[82]" Value="0"/>
+<Element Index="[83]" Value="0"/>
+<Element Index="[84]" Value="0"/>
+<Element Index="[85]" Value="0"/>
+<Element Index="[86]" Value="0"/>
+<Element Index="[87]" Value="0"/>
+<Element Index="[88]" Value="0"/>
+<Element Index="[89]" Value="0"/>
+<Element Index="[90]" Value="0"/>
+<Element Index="[91]" Value="0"/>
+<Element Index="[92]" Value="0"/>
+<Element Index="[93]" Value="0"/>
+<Element Index="[94]" Value="0"/>
+<Element Index="[95]" Value="0"/>
+<Element Index="[96]" Value="0"/>
+<Element Index="[97]" Value="0"/>
+<Element Index="[98]" Value="0"/>
+<Element Index="[99]" Value="0"/>
+<Element Index="[100]" Value="0"/>
+<Element Index="[101]" Value="0"/>
+<Element Index="[102]" Value="0"/>
+<Element Index="[103]" Value="0"/>
+<Element Index="[104]" Value="0"/>
+<Element Index="[105]" Value="0"/>
+<Element Index="[106]" Value="0"/>
+<Element Index="[107]" Value="0"/>
+<Element Index="[108]" Value="0"/>
+<Element Index="[109]" Value="0"/>
+<Element Index="[110]" Value="0"/>
+<Element Index="[111]" Value="0"/>
+<Element Index="[112]" Value="0"/>
+<Element Index="[113]" Value="0"/>
+<Element Index="[114]" Value="0"/>
+<Element Index="[115]" Value="0"/>
+<Element Index="[116]" Value="0"/>
+<Element Index="[117]" Value="0"/>
+<Element Index="[118]" Value="0"/>
+<Element Index="[119]" Value="0"/>
+<Element Index="[120]" Value="0"/>
+<Element Index="[121]" Value="0"/>
+<Element Index="[122]" Value="0"/>
+<Element Index="[123]" Value="0"/>
+<Element Index="[124]" Value="0"/>
+<Element Index="[125]" Value="0"/>
+<Element Index="[126]" Value="0"/>
+<Element Index="[127]" Value="0"/>
+</ArrayMember>
+<DataValueMember Name="ACTIVE_PROCESS_ALARM" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+</Tags>
+<Routines Use="Context">
+<Routine Use="Target" Name="SPG_CVS_XFR" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[SPG Vacuum Transfer Sequence
+
+...........................................................................................
+
+Section 1 - Transition Logic
+Section 2 - State Logic
+Section 3 - Timers
+Section 4 - Miscellaneous Logic
+Section 5 - Sequence Enable / Disable Logic
+
+...........................................................................................
+
+Section 1
+Transition Logic
+...........................................................................................
+Initialize Transition
+.
+]]>
+</Comment>
+<Text>
+<![CDATA[[XIO(SPG_CVS_XFR.STATES.0) XIO(SPG_CVS_XFR.STATES.1) XIO(SPG_CVS_XFR.STATES.2) XIO(SPG_CVS_XFR.STATES.3) XIO(SPG_CVS_XFR.STATES.4) XIO(SPG_CVS_XFR.STATES.5) XIO(SPG_CVS_XFR.STATES.6) ,[XIC(SPG_CVS_XFR.SEQ_RST_PB) ,XIC(S:FS) ] ][OTE(SPG_CVS_XFR.TRANS.0) ,OTU(SPG_CVS_XFR.SEQ_RST_PB) ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[STATE 0: IDLE
+.
+When enabled GO TO STATE 1
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.0)XIC(SPG_CVS_XFR.Enabled)OTE(SPG_CVS_XFR.TRANS.1);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[STATE 1: WAIT FOR CALL
+.
+When disabled GO TO STATE 0
+When call for collection received GO TO STATE 2
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.1)XIO(SPG_CVS_XFR.Enabled)OTE(SPG_CVS_XFR.TRANS.2);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.1)XIC(SPG_CVS_XFR.Enabled)XIC(SPG_CVS_XFR.TIMERS[0].DN)OTE(SPG_CVS_XFR.TRANS.3);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[STATE 2: START AIRLOCK
+.
+When the airlock has been running for a time, GO TO STATE 3
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.2)XIC(SPG_CVS_XFR.Enabled)XIC(SPG_CVS_XFR.TIMERS[1].DN)OTE(SPG_CVS_XFR.TRANS.4);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[STATE 3: START MAIN FAN
+.
+When the airflow established timer is done, GO TO STATE 4
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.3)XIC(SPG_CVS_XFR.Enabled)XIC(SPG_CVS_XFR.TIMERS[1].DN)XIC(SPG_CVS_XFR.TIMERS[2].DN)OTE(SPG_CVS_XFR.TRANS.5);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment>
+<![CDATA[STATE 4: CONVEY STATE
+.
+When the call is lost or system is disabled, GO TO STATE 5
+If High Vacuum for time, GO TO STATE 6
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.4)[XIC(aa_conditions_stopping_xfr) ,XIO(SPG_CVS_XFR.TIMERS[0].DN) ,XIO(SPG_CVS_XFR.Enabled) ]OTE(SPG_CVS_XFR.TRANS.6);]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.4)XIC(SPG_CVS_XFR.Enabled)XIC(SPG_CVS_XFR.TIMERS[4].DN)OTE(SPG_CVS_XFR.TRANS.7);]]>
+</Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment>
+<![CDATA[STATE 5: CLEAN OUT FILTER
+.
+When the clean out timer is done, GO TO STATE 1
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.5)XIC(SPG_CVS_XFR.TIMERS[3].DN)OTE(SPG_CVS_XFR.TRANS.8);]]>
+</Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment>
+<![CDATA[STATE 6: CLEAR HIGH VACUUM STATE
+.
+When the high vacuum is lost for a time, GO TO STATE 4
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.6)XIC(SPG_CVS_XFR.TIMERS[5].DN)OTE(SPG_CVS_XFR.TRANS.9);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment>
+<![CDATA[FAULT INTERRUPT TRANSITION
+.]]>
+</Comment>
+<Text>
+<![CDATA[[XIO(SPG_CVS_XFR.Enabled) [XIC(SPG_CVS_XFR.STATES.2) ,XIC(SPG_CVS_XFR.STATES.3) ] ,[XIO(aa_Ctrl_Power) ,XIC(aa_high_vacuum_alm) ,XIC(aa_blower_aux_alm) ,XIC(aa_burst_sensor_alm) ] ]OTE(SPG_CVS_XFR.TRANS.10);]]>
+</Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Comment>
+<![CDATA[
+...........................................................................................
+
+Section 2
+
+State Logic
+...........................................................................................
+
+
+]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="12" Type="N">
+<Text>
+<![CDATA[[XIC(SPG_CVS_XFR.TRANS.0) ,XIC(SPG_CVS_XFR.TRANS.2) ,XIC(SPG_CVS_XFR.TRANS.10) ][CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.0) ];]]>
+</Text>
+</Rung>
+<Rung Number="13" Type="N">
+<Text>
+<![CDATA[[XIC(SPG_CVS_XFR.TRANS.1) ,XIC(SPG_CVS_XFR.TRANS.08) ][CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.1) ];]]>
+</Text>
+</Rung>
+<Rung Number="14" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.TRANS.3)[CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.2) ];]]>
+</Text>
+</Rung>
+<Rung Number="15" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.TRANS.4)[CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.3) ];]]>
+</Text>
+</Rung>
+<Rung Number="16" Type="N">
+<Text>
+<![CDATA[[XIC(SPG_CVS_XFR.TRANS.5) ,XIC(SPG_CVS_XFR.TRANS.9) ][CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.4) ];]]>
+</Text>
+</Rung>
+<Rung Number="17" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.TRANS.6)[CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.5) ];]]>
+</Text>
+</Rung>
+<Rung Number="18" Type="N">
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.TRANS.7)[CLR(SPG_CVS_XFR.STATES) ,OTL(SPG_CVS_XFR.STATES.6) ];]]>
+</Text>
+</Rung>
+<Rung Number="19" Type="N">
+<Text>
+<![CDATA[MOV(SPG_CVS_XFR.STATES,SPG_CVS_XFR.STATE_WORD);]]>
+</Text>
+</Rung>
+<Rung Number="20" Type="N">
+<Comment>
+<![CDATA[
+...........................................................................................
+
+Section 3
+
+Timers
+...........................................................................................
+
+
+]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="21" Type="N">
+<Comment>
+<![CDATA[Calling Timer]]>
+</Comment>
+<Text>
+<![CDATA[XIC(aa_CALL_signal)XIO(aa_high_vacuum_alm)XIO(aa_blower_aux_alm)XIO(aa_burst_sensor_alm)[MUL(SPG_CVS_XFR.TIMERS_PRE[0],1000,SPG_CVS_XFR.TIMERS[0].PRE) ,TON(SPG_CVS_XFR.TIMERS[0],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="22" Type="N">
+<Comment>
+<![CDATA[Airlock Running Timer]]>
+</Comment>
+<Text>
+<![CDATA[XIC(aa_airlock_aux_MI)[MUL(SPG_CVS_XFR.TIMERS_PRE[1],1000,SPG_CVS_XFR.TIMERS[1].PRE) ,TON(SPG_CVS_XFR.TIMERS[1],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="23" Type="N">
+<Comment>
+<![CDATA[Airflow Established Timer
+Vacuum Blower should start, once it has ran for an up to speed time the vacuum breaker closes]]>
+</Comment>
+<Text>
+<![CDATA[XIC(aa_blower_aux)XIC(aa_vac_breaker_closed)XIO(aa_hi_vac_switch)[MUL(SPG_CVS_XFR.TIMERS_PRE[2],1000,SPG_CVS_XFR.TIMERS[2].PRE) ,TON(SPG_CVS_XFR.TIMERS[2],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="24" Type="N">
+<Comment>
+<![CDATA[Cleanout Timer]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_CVS_XFR.STATES.5)[MUL(SPG_CVS_XFR.TIMERS_PRE[3],1000,SPG_CVS_XFR.TIMERS[3].PRE) ,TON(SPG_CVS_XFR.TIMERS[3],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="25" Type="N">
+<Comment>
+<![CDATA[High Vacuum Made Timer]]>
+</Comment>
+<Text>
+<![CDATA[XIC(aa_hi_vac_switch)[MUL(SPG_CVS_XFR.TIMERS_PRE[4],1000,SPG_CVS_XFR.TIMERS[4].PRE) ,TON(SPG_CVS_XFR.TIMERS[4],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="26" Type="N">
+<Comment>
+<![CDATA[High Vacuum Lost Timer]]>
+</Comment>
+<Text>
+<![CDATA[XIO(aa_hi_vac_switch)[MUL(SPG_CVS_XFR.TIMERS_PRE[5],1000,SPG_CVS_XFR.TIMERS[5].PRE) ,TON(SPG_CVS_XFR.TIMERS[5],?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="27" Type="N">
+<Comment>
+<![CDATA[
+...........................................................................................
+
+Section 4
+
+Miscellaneous Logic
+...........................................................................................
+
+
+
+]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="28" Type="N">
+<Comment>
+<![CDATA[Pause and Resume Logic]]>
+</Comment>
+<Text>
+<![CDATA[[XIO(SPG_CVS_XFR.Paused) XIC(SPG_CVS_XFR.Pause_PB) [OTL(SPG_CVS_XFR.Paused) ,OTU(SPG_CVS_XFR.Pause_PB) ] ,XIC(SPG_CVS_XFR.Paused) XIC(SPG_CVS_XFR.Resume_PB) [OTU(SPG_CVS_XFR.Paused) ,OTU(SPG_CVS_XFR.Resume_PB) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="29" Type="N">
+<Comment>
+<![CDATA[
+...........................................................................................
+
+Section 5
+
+Sequence Enable/Disable Logic
+...........................................................................................
+
+
+]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="30" Type="N">
+<Text>
+<![CDATA[[XIC(SPG_CVS_XFR.Start_PB) [OTL(SPG_CVS_XFR.Enabled) ,OTU(SPG_CVS_XFR.Start_PB) ] ,[XIC(SPG_CVS_XFR.Stop_PB) ,XIC(SPG_CVS_XFR.TRANS.0) ,XIC(SPG_CVS_XFR.TRANS.2) ,XIC(SPG_CVS_XFR.TRANS.10) ] [OTU(SPG_CVS_XFR.Enabled) ,OTU(SPG_CVS_XFR.Stop_PB) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

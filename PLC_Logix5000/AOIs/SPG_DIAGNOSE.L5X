@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Diagnostics UDT logic AOI-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_DIAGNOSE" TargetType="AddOnInstructionDefinition" TargetRevision="3.1 " TargetLastEdited="2020-09-14T15:50:10.133Z" ContainsContext="true" ExportDate="Mon Sep 14 11:01:53 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_DIAGNOSTICS" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Diagnostics
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Active_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Cycles_Counter" DataType="COUNTER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Cycles_Previous" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Hours_Current" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Hours_Previous" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Min_Current" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Min_Previous" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ZZZZZZZZZZSPG_DIAGNO7" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="History_Reset_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_DIAGNO7" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Previous_Date_Time" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_24"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_PLC_TIME" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG PLC Date and Time
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ApplyDST" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Apply Daylight Savings Time 0 - do not adjust non 0 - adjust for it]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_PLC_TI1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enable_DayLighSavings_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_TI1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Use Daylight Savings 1 - Use 0 - Don't Use]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_Array" DataType="DINT" Dimension="7" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Array from PLC]]>
+</Description>
+</Member>
+<Member Name="PLC_Year_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Year DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Month_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Month DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Day_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Day DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Hour_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Hour DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Minute_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Minute DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Second_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Seconds DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_MM_DD_YYYY_24HR" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String 
+24 Hour Format
+MM-DD-YYYY HH:MM:SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_MM_DD_YYYY_AMPM" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String
+AM - PM Format
+MM-DD-YYYY HH:MM:SS AM or PM]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_YYYY_MM_DD_24HR" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String  24 Hour Format YYYY-MM-DD HH:MM:SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_YYYY_MM_DD_AMPM" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String AM - PM Format MM-DD-YYYY HH:MM:SS AM or PM]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_LOT_CODE" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String 
+24 Hour LOT CODE
+YYYY-MM-DD-HH-MM-SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_SQL" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String for SQL Database]]>
+</Description>
+</Member>
+<Member Name="PLC_Year_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Year STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Month_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Month STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Day_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Day STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Hour_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Hour STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Minute_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Minute STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Second_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Seconds STRING Format]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_DateTime_Array" DataType="DINT" Dimension="7" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI Static Date and Time Array for Setting the PLC Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Year_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Year
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Month_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Month
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Day_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Day
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Hour_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Hour
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Minute_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Minute
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Second_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Seconds
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_PLC_TI29" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Set_PLC_and_HMI_Date_Time" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_TI29" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set the PLC and HMI Date and Time]]>
+</Description>
+</Member>
+<Member Name="Get_PLC_Time_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Delay Timer to Get PLC Date and Time]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_24" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 24 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="24" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="SPG_DIAGNOSE" Revision="3.1" Vendor="Schenck Process" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2020-03-30T18:31:14.522Z" CreatedBy="S5000V31-SPL\AutoLogonUser" EditedDate="2020-09-14T15:50:10.133Z" EditedBy="SPG\D.Kourchenko"
+ SoftwareRevision="v32.00">
+<Description>
+<![CDATA[SPG Diagnostics UDT logic AOI]]>
+</Description>
+<RevisionNote>
+<![CDATA[-----------------------------------------------------
+REVISION 3.1 - 2020-09-14
+-----------------------------------------------------]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="SPG_Diagnostics" TagType="Base" DataType="SPG_DIAGNOSTICS" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="SPG_DateTime" TagType="Base" DataType="SPG_PLC_TIME" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="Boolean_On" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags/>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[***************************************************
+SPG_Diagnostic_AOI
+***************************************************]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[MUL(3600,1000,SPG_Diagnostics.Active_TMR.PRE) ,XIC(Boolean_On) [XIO(SPG_Diagnostics.Active_TMR.DN) RTO(SPG_Diagnostics.Active_TMR,3600000,1578961) ,LES(SPG_Diagnostics.Cycles_Counter.ACC,99999) CTU(SPG_Diagnostics.Cycles_Counter,0,2) ] ,DIV(SPG_Diagnostics.Active_TMR.ACC,60000,SPG_Diagnostics.Min_Current) ,XIC(SPG_Diagnostics.Active_TMR.DN) [ADD(SPG_Diagnostics.Hours_Current,1,SPG_Diagnostics.Hours_Current) ,RES(SPG_Diagnostics.Active_TMR) ] ,XIC(SPG_Diagnostics.History_Reset_PB) [MOV(SPG_Diagnostics.Hours_Current,SPG_Diagnostics.Hours_Previous) ,MOV(SPG_Diagnostics.Min_Current,SPG_Diagnostics.Min_Previous) ,MOV(0,SPG_Diagnostics.Hours_Current) ,MOV(0,SPG_Diagnostics.Min_Current) ,MOV(SPG_Diagnostics.Cycles_Counter.ACC,SPG_Diagnostics.Cycles_Previous) ,COP(SPG_DateTime.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_Diagnostics.Previous_Date_Time,1) ,RES(SPG_Diagnostics.Active_TMR) ,RES(SPG_Diagnostics.Cycles_Counter) ,OTU(SPG_Diagnostics.History_Reset_PB) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_PLC_TIME"/>
+<Dependency Type="DataType" Name="SPG_DIAGNOSTICS"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

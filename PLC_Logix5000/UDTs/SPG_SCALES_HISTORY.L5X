@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Weight History UDT V3.1 2021-08-06-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.03" TargetName="SPG_SCALES_HISTORY" TargetType="DataType" ContainsContext="true" Owner="Windows User" ExportDate="Mon Aug 09 15:49:02 2021" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_SCALES_DATA" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Weight Data UDT V3.1 2021-08-06]]>
+</Description>
+<Members>
+<Member Name="Target" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Target Weight]]>
+</Description>
+</Member>
+<Member Name="Actual" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Actual Weight]]>
+</Description>
+</Member>
+<Member Name="High_Tol_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High Tolerance Weight]]>
+</Description>
+</Member>
+<Member Name="Low_Tol_WT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low Tolerance Weight]]>
+</Description>
+</Member>
+<Member Name="Preact_F2S" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Fast to Slow Preact]]>
+</Description>
+</Member>
+<Member Name="Preact_S2S" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Slow to Stop Preact]]>
+</Description>
+</Member>
+<Member Name="Rate_Fast" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Fast Rate]]>
+</Description>
+</Member>
+<Member Name="Rate_Slow" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Slow Rate]]>
+</Description>
+</Member>
+<Member Name="Tol_Check" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Tolerance Check]]>
+</Description>
+</Member>
+<Member Name="Jog_Count" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Jog Count]]>
+</Description>
+</Member>
+<Member Name="Source" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Source]]>
+</Description>
+</Member>
+<Member Name="Destination" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Destination]]>
+</Description>
+</Member>
+<Member Name="Time_Start" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Time Start Stamp]]>
+</Description>
+</Member>
+<Member Name="Time_End" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Time Stop Stamp]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Use="Target" Name="SPG_SCALES_HISTORY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Weight History UDT V3.1 2021-08-06]]>
+</Description>
+<Members>
+<Member Name="Data" DataType="SPG_SCALES_DATA" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Incomming Data]]>
+</Description>
+</Member>
+<Member Name="History" DataType="SPG_SCALES_DATA" Dimension="21" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Data History]]>
+</Description>
+</Member>
+<Member Name="Discard" DataType="SPG_SCALES_DATA" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Discard Data]]>
+</Description>
+</Member>
+<Member Name="FIFO" DataType="CONTROL" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[First In First Out]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCALES4" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Clear_Hist_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCALES4" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Clear History PB]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_SCALES_DATA"/>
+<Dependency Type="DataType" Name="SPG_SCALES_DATA"/>
+<Dependency Type="DataType" Name="SPG_SCALES_DATA"/>
+</Dependencies>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

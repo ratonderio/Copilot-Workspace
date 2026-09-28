@@ -1,0 +1,30 @@
+12/18/2020 9:42:14 AM Read SettingFile OK
+12/18/2020 9:44:00 AM Set gateway for network gateway 0.0.0.0
+12/18/2020 9:44:00 AM ArpModule() : Wpcap.dll dose not exist.
+12/18/2020 9:44:00 AM dhcp scan thread begin
+12/18/2020 9:45:59 AM ListIdentityBcast start
+12/18/2020 9:46:01 AM ListIdentityBcast finished. return value:-2
+12/18/2020 9:46:01 AM No EtherNet/IP target !
+12/18/2020 9:46:04 AM No HICP target !
+12/18/2020 9:46:04 AM dhcp scan thread finished
+12/18/2020 9:46:04 AM Scan Success by DHCP    MAC 00:23:C6:1F:73:AE
+12/18/2020 9:46:04 AM dhcp scan thread begin
+12/18/2020 9:46:04 AM add one row NotAllocated DHCP subnet: gateway: hostname:
+12/18/2020 9:50:47 AM SetDataBase start
+12/18/2020 9:50:47 AM Create Binding 0 MAC: 00:23:C6:1F:73:AE IP: 10.10.254.193
+12/18/2020 9:50:47 AM Set Subnet 0 MAC: 00:23:C6:1F:73:AE Subnet: 255.255.0.0
+12/18/2020 9:50:47 AM Set Gateway 0 MAC: 00:23:C6:1F:73:AE Gateway: 10.10.1.1
+12/18/2020 9:50:47 AM setdatabase end
+12/18/2020 9:50:47 AM ArpModule() : Wpcap.dll dose not exist.
+12/18/2020 9:50:57 AM setconfigctrl func start
+12/18/2020 9:50:57 AM OnLineCheck : func startMAC 00:23:C6:1F:73:AEIP 10.10.254.193
+12/18/2020 9:50:57 AM ListIdentityUcast finished  IP: 10.10.254.193 return value: 1
+12/18/2020 9:50:58 AM OnLineCheck : CheckIfConfChange same!MAC 00:23:C6:1F:73:AEIP 10.10.254.193
+12/18/2020 9:50:58 AM OnLineCheck : hostname same!MAC 00:23:C6:1F:73:AEIP 10.10.254.193
+12/18/2020 9:50:58 AM OnLineCheck : Dhcp same!MAC 00:23:C6:1F:73:AEIP 10.10.254.193
+12/18/2020 9:50:58 AM online check fuc finished, return True
+12/18/2020 9:50:58 AM Database set ok00:23:C6:1F:73:AE10.10.254.193
+12/18/2020 9:50:58 AM dhcp scan thread finished
+12/18/2020 9:50:58 AM dhcp scan thread begin
+12/18/2020 9:50:58 AM IP setting success    MAC 00:23:C6:1F:73:AE IP 10.10.254.193
+12/18/2020 9:52:38 AM dhcp scan thread finished

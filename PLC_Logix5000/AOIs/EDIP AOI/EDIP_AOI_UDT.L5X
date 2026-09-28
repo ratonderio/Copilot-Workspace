@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--ENHANCED DILUTE
+PHASE CONTROL AOI
+INTERFACE UDT-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="24.00" TargetName="EDIP_AOI_UDT" TargetType="DataType" ContainsContext="true" Owner="PMC, SPG" ExportDate="Wed Nov 16 15:52:43 2016" ExportOptions="References DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="EDIP">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="EDIP_AOI_UDT" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[ENHANCED DILUTE
+PHASE CONTROL AOI
+INTERFACE UDT]]>
+</Description>
+<Members>
+<Member Name="CFR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BLOWER VOLUME (CFR)]]>
+</Description>
+</Member>
+<Member Name="Slip_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BLOWER SLIP (RPM)]]>
+</Description>
+</Member>
+<Member Name="Per_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AIRLOCK PERIMETER (IN)]]>
+</Description>
+</Member>
+<Member Name="CL_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AIRLOCK CLEARANCE (IN)]]>
+</Description>
+</Member>
+<Member Name="Dp_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PIPE DIAMETER (IN)]]>
+</Description>
+</Member>
+<Member Name="Patm_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ATMOSPHERIC PRESSURE (PSIA)]]>
+</Description>
+</Member>
+<Member Name="T_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE (DEG F)]]>
+</Description>
+</Member>
+<Member Name="P1" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM (PSI)]]>
+</Description>
+</Member>
+<Member Name="P2" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE (PSI)]]>
+</Description>
+</Member>
+<Member Name="Vel_PU_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CONVEY VELOCITY (FPM)]]>
+</Description>
+</Member>
+<Member Name="Sblower_SPEED" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BLOWER SPEED (RPM)
+SPEED REFERENCE TO VFD]]>
+</Description>
+</Member>
+<Member Name="P_INPUT" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRANSDUCER INPUT (PSIA)]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZEDIP_AOI_U12" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="ENABLE" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZEDIP_AOI_U12" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ENABLE EDPC AOI]]>
+</Description>
+</Member>
+<Member Name="PRES_VAC_SELECTION" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZEDIP_AOI_U12" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE/VACUUM SYSTEM SELECTION
+0 = PRESSURE SYSTEM
+1 = VACUUM SYSTEM]]>
+</Description>
+</Member>
+<Member Name="PRES_VAC_COMBO" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZEDIP_AOI_U12" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[IF PRESSURE VACUUM COMBO SYSTEM SET TO 1 OTHER WISE LEAVE AT 0.]]>
+</Description>
+</Member>
+<Member Name="BLOWER_RPM_AT_60HZ" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BLOWER RPM AT 60HZ TO HELP SCALE SPEED REFERENCE TO VFD]]>
+</Description>
+</Member>
+<Member Name="BASELINE_SPEED_REF" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BASELINE BLOWER SPEED REFERENCE IN HZ]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

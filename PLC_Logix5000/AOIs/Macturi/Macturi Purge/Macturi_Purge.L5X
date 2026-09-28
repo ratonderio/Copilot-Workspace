@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="Macturi_Purge" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2009-05-25T19:27:10.958Z" ContainsContext="true" Owner="MAC Equipment, MAC Equipment" ExportDate="Fri Feb 05 14:26:32 2010" ExportOptions="References DecoratedData Context Dependencies AllProjDocTrans">
+<Controller Use="Context" Name="KC_Lab">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="Macturi_Purge" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2009-04-28T20:09:21.811Z" CreatedBy="MACKCD1\hemmann" EditedDate="2009-05-25T19:27:10.958Z" EditedBy="MACKCD1\hemmann" SoftwareRevision="v17.00"
+>
+<Parameters>
+<Parameter Name="EnableIn" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Convey_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Convey Pressure]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Purge_Steps_SP" DataType="DINT" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[Number of Steps Required for this purge]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Purge_Inc_Time_SP" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Purge Increment Preset Time Set point]]>
+</Description>
+<DefaultData>00 00 A0 40</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="5.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Purge_End_Time_SP" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Purge End Time Preset]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Purge_Low_Pressure_SP" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Low Pressure set point - indicates empty line/no product movement]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Purge" DataType="BOOL" Usage="InOut" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[Purge Bit]]>
+</Description>
+</Parameter>
+<Parameter Name="Max_Stroke_SP" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Maximum % Stroke for Macturi]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Stroke_Actual" DataType="REAL" Usage="InOut" Radix="Float" Required="true" Visible="true"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="StepSize" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Purge Step Size]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="OneShot" DataType="BOOL" Radix="Decimal">
+<Description>
+<![CDATA[On shot to calculate step sizes when routine first is called]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Purge_End_Timer" DataType="TIMER">
+<Description>
+<![CDATA[Purge end timer]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Purge_Inc_Timer" DataType="TIMER">
+<Description>
+<![CDATA[Purge Increment Timer]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[EQU(StepSize,0)CPT(StepSize,(Max_Stroke_SP - Stroke_Actual)/Purge_Steps_SP);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[AIR SOURCE 2 - PRESSURE BLOWER - LOGIC]]>
+</Comment>
+<Text>
+<![CDATA[[NEQ(Purge_Inc_Timer.PRE,Purge_Inc_Time_SP) [LES(Purge_Inc_Time_SP,0) MOV(0,Purge_Inc_Time_SP) ,GRT(Purge_Inc_Time_SP,999999) MOV(999999,Purge_Inc_Time_SP) ,MUL(Purge_Inc_Time_SP,1000,Purge_Inc_Timer.PRE) ] ,XIO(Purge_Inc_Timer.dn) LES(Convey_Pressure,Purge_Low_Pressure_SP) LES(Stroke_Actual,Max_Stroke_SP) TON(Purge_Inc_Timer,?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[XIC(Purge_Inc_Timer.dn)[ADD(Stroke_Actual,StepSize,Stroke_Actual) ,GRT(Stroke_Actual,Max_Stroke_SP) MOV(Max_Stroke_SP,Stroke_Actual) ];]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[[NEQ(Purge_End_Timer.PRE,Purge_End_Time_SP) [LES(Purge_End_Time_SP,0) MOV(0,Purge_End_Time_SP) ,GRT(Purge_End_Time_SP,999999) MOV(999999,Purge_End_Time_SP) ,MUL(Purge_End_Time_SP,1000,Purge_End_Timer.PRE) ] ,GEQ(Stroke_Actual,Max_Stroke_SP) LES(Convey_Pressure,Purge_Low_Pressure_SP) TON(Purge_End_Timer,?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[XIC(Purge_End_Timer.DN)[OTL(Purge) ,MOV(0,StepSize) ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

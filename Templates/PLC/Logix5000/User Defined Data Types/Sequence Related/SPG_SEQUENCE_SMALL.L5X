@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Sequence Small
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_SEQUENCE_SMALL" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 11:00:17 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_SEQUENCE_SMALL" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Sequence Small
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_SEQUEN0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enabled" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System Enabled]]>
+</Description>
+</Member>
+<Member Name="Paused" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System Paused]]>
+</Description>
+</Member>
+<Member Name="Available" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System Available]]>
+</Description>
+</Member>
+<Member Name="Start_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Start Push Button]]>
+</Description>
+</Member>
+<Member Name="Stop_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Stop Push Button]]>
+</Description>
+</Member>
+<Member Name="Pause_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Pause Push Button]]>
+</Description>
+</Member>
+<Member Name="Resume_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Resume
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Abort_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN0" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Abort
+Push Button]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SEQUEN9" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Accept_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN9" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Accept
+Push Button]]>
+</Description>
+</Member>
+<Member Name="SEQ_RST_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SEQUEN9" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sequence Reset
+Push Button]]>
+</Description>
+</Member>
+<Member Name="STATES" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[STATES]]>
+</Description>
+</Member>
+<Member Name="TRANS" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRANSITIONS]]>
+</Description>
+</Member>
+<Member Name="STATE_WORD" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[State Value
+for display on HMI]]>
+</Description>
+</Member>
+<Member Name="STATE_PREV" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Previous State Value for Data History]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

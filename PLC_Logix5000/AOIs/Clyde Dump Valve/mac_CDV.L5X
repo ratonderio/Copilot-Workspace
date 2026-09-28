@@ -1,0 +1,259 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--LOGIC TO CONTROL A CLYDE DUMP VALVE-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="mac_CDV" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2010-08-13T20:04:03.913Z" ContainsContext="true" Owner="Controls, Mac Process, Inc." ExportDate="Fri Aug 31 13:26:33 2012" ExportOptions="References DecoratedData Context Dependencies AllProjDocTrans">
+<Controller Use="Context" Name="MAC_BULKSTATION">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="mac_CDV" Revision="1.0" Vendor="MAC EQUIPMENT" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2009-03-06T17:32:17.222Z" CreatedBy="MACKCD1\snyderj" EditedDate="2010-08-13T20:04:03.913Z" EditedBy="MACKCD1\pohlm"
+ SoftwareRevision="v17.00">
+<Description>
+<![CDATA[LOGIC TO CONTROL A CLYDE DUMP VALVE]]>
+</Description>
+<RevisionNote>
+<![CDATA[ORIGINAL VERSION]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="THRU_SOL_PRE" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true">
+<Description>
+<![CDATA[WAIT TO MOVE TO THROUGH POSITION TIMER PRESET
+(NOT REQUIRED)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="THRU_SOL_HA" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER THROUGH SOLENOID AUTO BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="THRU_SOL_HH" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER THROUGH SOLENOID HAND BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="THRU_SOL_AR" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER THROUGH SOLENOID AUTORUN BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="THRU_SOL_MO" DataType="BOOL" Usage="Output" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER THROUGH SOLENOID MAPPED OUTPUT BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="THRU_ZS_MI" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER THROUGH POSITION PROOF MAPPED INPUT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_SOL_PRE" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true">
+<Description>
+<![CDATA[WAIT TO MOVE TO DIVERT POSITION TIMER PRESET
+(NOT REQUIRED)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_SOL_HA" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER DIVERT SOLENOID AUTO BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_SOL_HH" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER DIVERT SOLENOID HAND BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_SOL_AR" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER DIVERT SOLENOID AUTORUN BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_SOL_MO" DataType="BOOL" Usage="Output" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER DIVERT SOLENOID MAPPED OUTPUT BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DVRT_ZS_MI" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER DIVERT POSITION PROOF MAPPED INPUT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="SEAL_FY_PRE" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true">
+<Description>
+<![CDATA[WAIT TO ENERGIZE SEAL TIMER PRESET
+(NOT REQUIRED)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="SEAL_FY_MO" DataType="BOOL" Usage="Output" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER SEAL SOLENOID MAPPED OUTPUT BIT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DIV_PSH_MI" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<Description>
+<![CDATA[DIVERTER SEAL PRESSURE SWITCH MAPPED INPUT]]>
+</Description>
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="LINE_PRESSURE" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="PURGE_VALVE" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="ABR_VALVE" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="BYPASS_VALVE" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="DENSITY_VALVE" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true">
+<DefaultData>00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="DIV_DVRT_TMR" DataType="TIMER">
+<Description>
+<![CDATA[WAIT TO MOVE TO DIVERT POSITION TIMER]]>
+</Description>
+<DefaultData>00 00 00 00 D0 07 00 00 01 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="2000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DIV_THRU_TMR" DataType="TIMER">
+<Description>
+<![CDATA[WAIT TO MOVE TO THROUGH POSITION TIMER]]>
+</Description>
+<DefaultData>00 00 00 00 D0 07 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="2000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DIV_SEAL_TMR" DataType="TIMER">
+<Description>
+<![CDATA[WAIT TO ENERGIZE SEAL TIMER]]>
+</Description>
+<DefaultData>00 00 00 00 00 00 00 00 00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[OPERATE THE THROUGH/BYPASS SOLENOID FOR THE DUMP VALVE
+
+IF THROUGH/BYPASS POSITION TIMER PRESET IS LESS THAN 5 SECONDS THEN MOVE 5 TO THE THROUGH/BYPASS TIMER PRESET]]>
+</Comment>
+<Text>
+<![CDATA[[LES(THRU_SOL_PRE,5) MOV(5,THRU_SOL_PRE) ,MUL(THRU_SOL_PRE,1000,DIV_THRU_TMR.PRE) ,AFI() MOV(DIV_THRU_TMR.PRE,DIV_THRU_TMR.ACC) ,[[XIC(THRU_SOL_HA) XIC(THRU_SOL_AR) ,XIC(THRU_SOL_HH) ] [XIO(DIV_PSH_MI) LES(LINE_PRESSURE,4) XIO(PURGE_VALVE) XIO(ABR_VALVE) XIO(BYPASS_VALVE) XIO(DENSITY_VALVE) ,XIC(THRU_SOL_MO) ] ,[GEQ(LINE_PRESSURE,4) ,XIC(PURGE_VALVE) ,XIC(ABR_VALVE) ,XIC(BYPASS_VALVE) ,XIC(DENSITY_VALVE) ] XIC(THRU_SOL_MO) ] [TON(DIV_THRU_TMR,?,?) ,XIC(DIV_THRU_TMR.DN) OTE(THRU_SOL_MO) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[OPERATE THE DIVERT/DUMP SOLENOID FOR THE DUMP VALVE
+
+IF DIVERT/DUMP POSITION TIMER PRESET IS LESS THAN 5 SECONDS THEN MOVE 5 TO THE DIVERT/DUMP TIMER PRESET]]>
+</Comment>
+<Text>
+<![CDATA[[LES(DVRT_SOL_PRE,5) MOV(5,DVRT_SOL_PRE) ,MUL(DVRT_SOL_PRE,1000,DIV_DVRT_TMR.PRE) ,AFI() MOV(DIV_DVRT_TMR.PRE,DIV_DVRT_TMR.ACC) ,[[XIC(DVRT_SOL_HA) XIC(DVRT_SOL_AR) ,XIC(DVRT_SOL_HH) ] [XIO(DIV_PSH_MI) LES(LINE_PRESSURE,4) XIO(PURGE_VALVE) XIO(ABR_VALVE) XIO(BYPASS_VALVE) XIO(DENSITY_VALVE) ,XIC(DVRT_SOL_MO) ] ,[GEQ(LINE_PRESSURE,4) ,XIC(PURGE_VALVE) ,XIC(ABR_VALVE) ,XIC(BYPASS_VALVE) ,XIC(DENSITY_VALVE) ] XIC(DVRT_SOL_MO) ] [TON(DIV_DVRT_TMR,?,?) ,XIC(DIV_DVRT_TMR.DN) OTE(DVRT_SOL_MO) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[OPERATE THE SEAL FOR THE DUMP VALVE
+
+IF SEAL TIMER PRESET IS LESS THAN 5 SECONDS THEN MOVE 5 TO THE SEAL TIMER PRESET]]>
+</Comment>
+<Text>
+<![CDATA[[LES(SEAL_FY_PRE,5) MOV(5,SEAL_FY_PRE) ,MUL(SEAL_FY_PRE,1000,DIV_SEAL_TMR.PRE) ,AFI() MOV(DIV_SEAL_TMR.PRE,DIV_SEAL_TMR.ACC) ,[[XIC(DIV_THRU_TMR.DN) XIC(THRU_ZS_MI) XIO(DVRT_ZS_MI) ,XIC(DIV_DVRT_TMR.DN) XIO(THRU_ZS_MI) XIC(DVRT_ZS_MI) ] ,AFI() XIO(THRU_SOL_HA) XIO(THRU_SOL_HH) XIO(DVRT_SOL_HA) XIO(DVRT_SOL_HH) ] [TON(DIV_SEAL_TMR,?,?) ,XIC(DIV_SEAL_TMR.DN) OTE(SEAL_FY_MO) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

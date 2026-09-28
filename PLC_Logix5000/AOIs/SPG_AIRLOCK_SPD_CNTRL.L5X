@@ -1,0 +1,861 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="31.00" TargetName="SPG_AIRLOCK_SPD_CNTRL" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2018-03-27T20:07:30.924Z" ContainsContext="true" Owner="Admin, Schenck" ExportDate="Fri Nov 09 08:28:06 2018" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Northstar_Dry">
+<DataTypes Use="Context">
+<DataType Name="SPG_AI" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Analog Input UDT V2.2 2018-08-24]]>
+</Description>
+<Members>
+<Member Name="MI" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Process value]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_AI1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="SIM" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AI1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Simulation enable bit]]>
+</Description>
+</Member>
+<Member Name="SIM_MI" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Simulated mapped input]]>
+</Description>
+</Member>
+<Member Name="Proc_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Process setpoint (Target value)]]>
+</Description>
+</Member>
+<Member Name="Proc_DB" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Process setpoint deadband]]>
+</Description>
+</Member>
+<Member Name="High_Proc_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High process setpoint]]>
+</Description>
+</Member>
+<Member Name="High_TMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High process timer setpoint]]>
+</Description>
+</Member>
+<Member Name="High_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High process timer]]>
+</Description>
+</Member>
+<Member Name="Low_Proc_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low process setpoint]]>
+</Description>
+</Member>
+<Member Name="Low_TMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low process timer setpoint]]>
+</Description>
+</Member>
+<Member Name="Low_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low process timer]]>
+</Description>
+</Member>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number for alm and HOA]]>
+</Description>
+</Member>
+<Member Name="HIALM" DataType="SPG_Alarm" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High alarm]]>
+</Description>
+</Member>
+<Member Name="SPG_HIALM_Rst" DataType="SPG_ALM_Rst" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High alarm reset control]]>
+</Description>
+</Member>
+<Member Name="LOALM" DataType="SPG_Alarm" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low alarm]]>
+</Description>
+</Member>
+<Member Name="SPG_LOALM_Rst" DataType="SPG_ALM_Rst" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low alarm reset control]]>
+</Description>
+</Member>
+<Member Name="DEVICEALM" DataType="SPG_Alarm" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device alarm]]>
+</Description>
+</Member>
+<Member Name="SPG_DEVALM_Rst" DataType="SPG_ALM_Rst" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device alarm reset control]]>
+</Description>
+</Member>
+<Member Name="DeviceName" DataType="STRING_LEN_20" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device Name]]>
+</Description>
+</Member>
+<Member Name="DeviceDesc" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device Description]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_Alarm"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_ALM_Rst"/>
+<Dependency Type="DataType" Name="SPG_Alarm"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_ALM_Rst"/>
+<Dependency Type="DataType" Name="SPG_Alarm"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_ALM_Rst"/>
+<Dependency Type="DataType" Name="STRING_LEN_20"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_Alarm" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Alarm UDT
+2017-12-20]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_ALARM0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="A" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset/Ack]]>
+</Description>
+</Member>
+<Member Name="ShowAlarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show alarm banner]]>
+</Description>
+</Member>
+<Member Name="ExtraBit" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Extra bit]]>
+</Description>
+</Member>
+<Member Name="SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Setpoint]]>
+</Description>
+</Member>
+<Member Name="ATMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Time Setpoint (From HMI)]]>
+</Description>
+</Member>
+<Member Name="ATMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Timer]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="SPG_ALARM_HOA_RESET_ACK" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Structure for Alarm and HOA
+Indication and Reset]]>
+</Description>
+<Members>
+<Member Name="ALARM_ARRAY" DataType="DINT" Dimension="9999" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Array: If an alarm is active, the alarm logic increments the corresponding index value by 1
+ALARM_ARRAY[10] = SYSTEM #10 ALARM COUNTER]]>
+</Description>
+</Member>
+<Member Name="ACK_ARRAY" DataType="DINT" Dimension="9999" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Acknowledged Array: If an alarm is acknowledged, the alarm logic increments the corresponding index value by 1
+ALARM__ACK_ARRAY[10] = SYSTEM #10 ALARM ACKNOWLEDGE COUNTER]]>
+</Description>
+</Member>
+<Member Name="RESET" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to reset corresponding alarms.
+RESET_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="RESET_ACK" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to ACKNOWLEDGE corresponding alarms. ACK_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="SHOW_ALARM_BANNERS" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on the screen who's alarm is indicated and reset]]>
+</Description>
+</Member>
+<Member Name="TOTAL_ALARM_COUNT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Global Alarm Count]]>
+</Description>
+</Member>
+<Member Name="TEMP_ALARM_COUNT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temp Global Alarm Count
+Used to determine when an alarm horn should sound]]>
+</Description>
+</Member>
+<Member Name="HOA_ARRAY" DataType="DINT" Dimension="9999" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="ALL2AUTO" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Auto]]>
+</Description>
+</Member>
+<Member Name="ALL2OFF" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Off]]>
+</Description>
+</Member>
+<Member Name="SHOW_HOA_CONTROLS" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on a screen who's HOA control is indicated and set]]>
+</Description>
+</Member>
+<Member Name="NULL_ARRAY" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Null Array Used to Clear Alarm Bit Arrays]]>
+</Description>
+</Member>
+<Member Name="NULL_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Finder_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Finder Timer]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Index]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Array" DataType="SPG_Finder" Dimension="200" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Unfilled Elements]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Index]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Array" DataType="SPG_Finder" Dimension="200" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Unfilled Elements]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_Finder"/>
+<Dependency Type="DataType" Name="SPG_Finder"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_AO" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Analog out]]>
+</Description>
+<Members>
+<Member Name="MO" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Analog mapped output]]>
+</Description>
+</Member>
+<Member Name="HA_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Auto setpoint]]>
+</Description>
+</Member>
+<Member Name="HH_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hand setpoint]]>
+</Description>
+</Member>
+<Member Name="SPG_HOA_Rst" DataType="SPG_HOA_Rst" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA reset control]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_AO24" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="AR" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AO24" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Auto run]]>
+</Description>
+</Member>
+<Member Name="HOA" DataType="SPG_HOA" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number]]>
+</Description>
+</Member>
+<Member Name="DeviceName" DataType="STRING_LEN_20" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device name]]>
+</Description>
+</Member>
+<Member Name="DeviceDesc" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Device Description]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_HOA_Rst"/>
+<Dependency Type="DataType" Name="SPG_HOA"/>
+<Dependency Type="DataType" Name="STRING_LEN_20"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_BOOL_ARRAY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+
+
+]]>
+</Description>
+<Members>
+<Member Name="ARRAY" DataType="BOOL" Dimension="10016" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="SPG_DO" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Digital Output]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_DO0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="MO" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_DO0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Mapped output]]>
+</Description>
+</Member>
+<Member Name="AR" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_DO0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Auto run]]>
+</Description>
+</Member>
+<Member Name="HOA" DataType="SPG_HOA" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA word]]>
+</Description>
+</Member>
+<Member Name="SPG_HOA_Rst" DataType="SPG_HOA_Rst" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA reset control]]>
+</Description>
+</Member>
+<Member Name="On_Time_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[On timer setpoint]]>
+</Description>
+</Member>
+<Member Name="Off_Time_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Off timer setpoint]]>
+</Description>
+</Member>
+<Member Name="Delay_Time_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Delay time setpoint]]>
+</Description>
+</Member>
+<Member Name="TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Output timer]]>
+</Description>
+</Member>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_HOA"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_HOA_Rst"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_Finder" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Used to find where active alarms or HOA controls are]]>
+</Description>
+<Members>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number of device]]>
+</Description>
+</Member>
+<Member Name="Program" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program that contains routine]]>
+</Description>
+</Member>
+<Member Name="Routine" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Routine that contains alarm]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="SPG_HOA" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG
+HOA Structure]]>
+</Description>
+<Members>
+<Member Name="HOA" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Word]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_HOA1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="HA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Auto]]>
+</Description>
+</Member>
+<Member Name="HH" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand]]>
+</Description>
+</Member>
+<Member Name="HH2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand Button2]]>
+</Description>
+</Member>
+<Member Name="HH3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand Button3]]>
+</Description>
+</Member>
+<Member Name="SHOW_HOA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_HOA1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show HOA]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="STRING_LEN_20" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 20 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="20" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="SPG_ALM_Rst" Revision="1.0" ExecutePrescan="true" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2017-11-03T21:02:24.985Z" CreatedBy="SPG\pac00258" EditedDate="2018-08-02T20:27:50.736Z" EditedBy="SPG\pac00581" SoftwareRevision="v31.00">
+<Description>
+<![CDATA[SPG
+Device Alarm Indication and Reset
+AOI]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM" TagType="Base" DataType="SPG_Alarm" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm AOI]]>
+</Description>
+</Parameter>
+<Parameter Name="SYSTEM_NUMBER" TagType="Base" DataType="DINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm
+System Number]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM_HOA_RESET_ACK" TagType="Base" DataType="SPG_ALARM_HOA_RESET_ACK" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Global Alarm Indication UDT]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="ArrayIndexMax" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Maximum allowable system number]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[9999]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="9999"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(ALARM.A)[LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.ALARM_ARRAY[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.ALARM_ARRAY[SYSTEM_NUMBER]) ,XIC(ALARM_HOA_RESET_ACK.Finder_TMR.DN) LES(ALARM_HOA_RESET_ACK.Alm_Finder_Index,ALARM_HOA_RESET_ACK.Alm_Finder_ArraySize) [MOV(SYSTEM_NUMBER,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].System_Number) ,GSV(Program,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Program) GSV(Routine,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Routine) ,ADD(ALARM_HOA_RESET_ACK.Alm_Finder_Index,1,ALARM_HOA_RESET_ACK.Alm_Finder_Index) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[LES(SYSTEM_NUMBER,ArrayIndexMax) XIC(ALARM_HOA_RESET_ACK.RESET_ACK.ARRAY[SYSTEM_NUMBER]) OTL(ALARM.Reset_Ack) ,XIO(ALARM.A) OTU(ALARM.Reset_Ack) ,XIC(ALARM.Reset_Ack) LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.ACK_ARRAY[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.ACK_ARRAY[SYSTEM_NUMBER]) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[LES(SYSTEM_NUMBER,ArrayIndexMax)[XIC(ALARM_HOA_RESET_ACK.SHOW_ALARM_BANNERS.ARRAY[SYSTEM_NUMBER]) ,EQU(SYSTEM_NUMBER,0) ]OTE(ALARM.ShowAlarm);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Prescan" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Find maximum size for array indices]]>
+</Comment>
+<Text>
+<![CDATA[SIZE(ALARM_HOA_RESET_ACK.ALARM_ARRAY[0],0,ArrayIndexMax);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_Alarm"/>
+<Dependency Type="DataType" Name="SPG_ALARM_HOA_RESET_ACK"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Name="SPG_HOA_Rst" Revision="1.0" ExecutePrescan="true" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2017-11-03T21:36:08.249Z" CreatedBy="SPG\pac00258" EditedDate="2018-08-02T20:28:24.708Z" EditedBy="SPG\pac00581" SoftwareRevision="v31.00">
+<Description>
+<![CDATA[SPG
+Device Output HOA Indication and Reset
+AOI]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="HOA" TagType="Base" DataType="SPG_HOA" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="SYSTEM_NUMBER" TagType="Base" DataType="DINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="ALARM_HOA_RESET_ACK" TagType="Base" DataType="SPG_ALARM_HOA_RESET_ACK" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="ArrayIndexMax" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Maximum allowable system number]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[9999]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="9999"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[If the device is not in auto
+
+1. Confirm system number is less than 9999 (so it won't exceed array bounds). If so, add one to the not-in-auto counter for this system number
+2. If the finder timer is done, add this device to the finder. Confirm finder array is not full. Then put this HOA's system number, routine name, and program name into the finder array. Then increment finder array's current index by 1.]]>
+</Comment>
+<Text>
+<![CDATA[XIO(HOA.HA)[LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.HOA_ARRAY[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.HOA_ARRAY[SYSTEM_NUMBER]) ,XIC(ALARM_HOA_RESET_ACK.Finder_TMR.DN) LES(ALARM_HOA_RESET_ACK.HOA_Finder_Index,ALARM_HOA_RESET_ACK.HOA_Finder_ArraySize) [MOV(SYSTEM_NUMBER,ALARM_HOA_RESET_ACK.HOA_Finder_Array[ALARM_HOA_RESET_ACK.HOA_Finder_Index].System_Number) ,GSV(Program,THIS,Name,ALARM_HOA_RESET_ACK.HOA_Finder_Array[ALARM_HOA_RESET_ACK.HOA_Finder_Index].Program) GSV(Routine,THIS,Name,ALARM_HOA_RESET_ACK.HOA_Finder_Array[ALARM_HOA_RESET_ACK.HOA_Finder_Index].Routine) ,ADD(ALARM_HOA_RESET_ACK.HOA_Finder_Index,1,ALARM_HOA_RESET_ACK.HOA_Finder_Index) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[If the all-to-auto button for this system number has been pressed, set the device to auto (HOA =1)
+If the all-to-off button for this system number has been pressed, set the device to off (HOA =0)]]>
+</Comment>
+<Text>
+<![CDATA[LES(SYSTEM_NUMBER,ArrayIndexMax)[XIC(ALARM_HOA_RESET_ACK.ALL2AUTO.ARRAY[SYSTEM_NUMBER]) MOV(1,HOA.HOA) ,XIC(ALARM_HOA_RESET_ACK.ALL2OFF.ARRAY[SYSTEM_NUMBER]) MOV(0,HOA.HOA) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[IF show HOA for this system number has been turned on OR if this device's system number is not set
+THEN turn on Show_HOA]]>
+</Comment>
+<Text>
+<![CDATA[LES(SYSTEM_NUMBER,ArrayIndexMax)[XIC(ALARM_HOA_RESET_ACK.SHOW_HOA_CONTROLS.ARRAY[SYSTEM_NUMBER]) ,EQU(SYSTEM_NUMBER,0) ]OTE(HOA.SHOW_HOA);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Prescan" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Find maximum size for array indices]]>
+</Comment>
+<Text>
+<![CDATA[SIZE(ALARM_HOA_RESET_ACK.ALARM_ARRAY[0],0,ArrayIndexMax);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_ALARM_HOA_RESET_ACK"/>
+<Dependency Type="DataType" Name="SPG_HOA"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+<AddOnInstructionDefinition Use="Target" Name="SPG_AIRLOCK_SPD_CNTRL" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2017-11-03T20:20:25.196Z" CreatedBy="SPG\PAC00631" EditedDate="2018-03-27T20:07:30.924Z" EditedBy="SPG\pac00581" SoftwareRevision="v30.00"
+>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="MOTOR_RUN" TagType="Base" DataType="SPG_DO" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Motor Run]]>
+</Description>
+</Parameter>
+<Parameter Name="PRESSURE" TagType="Base" DataType="SPG_AI" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Pressure to Control Speed of Airlock]]>
+</Description>
+</Parameter>
+<Parameter Name="AIRLOCK_SPD_REF" TagType="Base" DataType="SPG_AO" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Airlock
+Speed Reference]]>
+</Description>
+</Parameter>
+<Parameter Name="START_TMR_SP" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true" ExternalAccess="None">
+<Description>
+<![CDATA[Time to run at start speed before beginning speed adjustment (sec)]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="START_SPD_SP" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true" ExternalAccess="None">
+<Description>
+<![CDATA[Initial Start Speed]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="TRGT_PRESS_SP" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true" ExternalAccess="None">
+<Description>
+<![CDATA[Target Pressure]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="INCRMT_SP" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true" ExternalAccess="None">
+<Description>
+<![CDATA[Airlock speed adjustment step size]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="INTRVL_SP" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="false" Visible="true" ExternalAccess="None">
+<Description>
+<![CDATA[Time between speed increments (sec)]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="AUTO_ADJ_ENABLE" DataType="BOOL" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Enable]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="DB" DataType="REAL" Radix="Float" ExternalAccess="None">
+<Description>
+<![CDATA[Deadband Pressure]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="HIGH_DB" DataType="REAL" Radix="Float" ExternalAccess="None">
+<Description>
+<![CDATA[High DeadBand Pressure]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="LOW_DB" DataType="REAL" Radix="Float" ExternalAccess="None">
+<Description>
+<![CDATA[Low Deadband Pressure]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="INTRVL_TMR" DataType="TIMER" ExternalAccess="None">
+<Description>
+<![CDATA[Pressure Monitoring Timer]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[0,3000,0]]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="3000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="START_TMR" DataType="TIMER" ExternalAccess="None">
+<Description>
+<![CDATA[Time Delay Timer]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[0,3000,0]]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<Structure DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="3000"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</Structure>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Initial Logic
+for
+Controlling Airlocks based on pressure]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[XIC(MOTOR_RUN.AR)[MUL(START_TMR_SP,1000,START_TMR.PRE) ,TON(START_TMR,?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[XIC(AUTO_ADJ_ENABLE)XIO(START_TMR.DN)MOV(START_SPD_SP,AIRLOCK_SPD_REF.HA_SP);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[XIC(AUTO_ADJ_ENABLE)XIC(START_TMR.DN)[ADD(TRGT_PRESS_SP,DB,HIGH_DB) SUB(TRGT_PRESS_SP,DB,LOW_DB) ,XIO(INTRVL_TMR.DN) [MUL(INTRVL_SP,1000,INTRVL_TMR.PRE) ,TON(INTRVL_TMR,?,?) ] ,XIC(INTRVL_TMR.DN) [GRT(PRESSURE.MI,HIGH_DB) SUB(AIRLOCK_SPD_REF.HA_SP,INCRMT_SP,AIRLOCK_SPD_REF.HA_SP) ,LES(PRESSURE.MI,LOW_DB) ADD(AIRLOCK_SPD_REF.HA_SP,INCRMT_SP,AIRLOCK_SPD_REF.HA_SP) ] ,[GRT(AIRLOCK_SPD_REF.HA_SP,60) MOV(60,AIRLOCK_SPD_REF.HA_SP) ,LES(AIRLOCK_SPD_REF.HA_SP,15) MOV(15,AIRLOCK_SPD_REF.HA_SP) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_AO"/>
+<Dependency Type="DataType" Name="SPG_DO"/>
+<Dependency Type="DataType" Name="SPG_AI"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

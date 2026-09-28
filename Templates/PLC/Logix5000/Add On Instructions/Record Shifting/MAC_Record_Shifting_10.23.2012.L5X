@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Record Shifting AOI
+Move Records Down One Position In An Array, Put New Data In "0" Position in the Array-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="20.01" TargetName="MAC_Record_Shifting" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2012-10-23T21:56:23.863Z" ContainsContext="true" Owner="Controls, Mac Process, Inc." ExportDate="Tue Oct 23 16:58:40 2012" ExportOptions="References DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Data_Array_Indexing">
+<DataTypes Use="Context">
+<DataType Name="Batch_Data" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Batch Data Structure]]>
+</Description>
+<Members>
+<Member Name="product_info" DataType="STRING" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="product_number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="MAC_Record_Shifting" Revision="1.0" Vendor="MAC Process LLC" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2012-10-23T20:32:59.248Z" CreatedBy="MACPROCESSINC\schusterd" EditedDate="2012-10-23T21:56:23.863Z" EditedBy="MACPROCESSINC\schusterd"
+ SoftwareRevision="v20.01">
+<Description>
+<![CDATA[Record Shifting AOI
+Move Records Down One Position In An Array, Put New Data In "0" Position in the Array]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="New_Batch" TagType="Base" DataType="Batch_Data" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[New Batch Data
+That is to be saved]]>
+</Description>
+</Parameter>
+<Parameter Name="Batch_History" TagType="Base" DataType="Batch_Data" Dimensions="100" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Batch History
+Array]]>
+</Description>
+</Parameter>
+<Parameter Name="Array_Size" TagType="Base" DataType="DINT" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Batch History Array Size
+** BE SURE THIS VALUE IS THE SAME SIZE OR SMALLER THAN THE BATCH HISTORY ARRAY SIZE **]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="index" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[The FOR..NEXT Index Value]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Index_Source" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[The Index Number for the Source]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Index_Destination" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[The Index Number for the Destination]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[//The data from one element in an array is moved into the next numerical element in the same array.]]>
+</Line>
+<Line Number="1">
+<![CDATA[]]>
+</Line>
+<Line Number="2">
+<![CDATA[for index:= 2 to Array_Size by 1 do]]>
+</Line>
+<Line Number="3">
+<![CDATA[		Index_Source := Array_Size - index;]]>
+</Line>
+<Line Number="4">
+<![CDATA[		Index_Destination := Index_Source + 1;]]>
+</Line>
+<Line Number="5">
+<![CDATA[]]>
+</Line>
+<Line Number="6">
+<![CDATA[		cop(Batch_History[Index_Source], Batch_History[Index_Destination], 1);]]>
+</Line>
+<Line Number="7">
+<![CDATA[]]>
+</Line>
+<Line Number="8">
+<![CDATA[end_for;]]>
+</Line>
+<Line Number="9">
+<![CDATA[]]>
+</Line>
+<Line Number="10">
+<![CDATA[//The new data is copied into the first element if the storage array]]>
+</Line>
+<Line Number="11">
+<![CDATA[cop(New_Batch, Batch_History[0], 1);]]>
+</Line>
+<Line Number="12">
+<![CDATA[]]>
+</Line>
+<Line Number="13">
+<![CDATA[]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="Batch_Data"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

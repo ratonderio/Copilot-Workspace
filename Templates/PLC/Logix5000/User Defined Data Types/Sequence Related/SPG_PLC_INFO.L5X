@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG PLC Info
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.05" TargetName="SPG_PLC_INFO" TargetType="DataType" ContainsContext="true" Owner="Windows User" ExportDate="Thu Apr 23 08:13:34 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="Freudenberg">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_PLC_INFO" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG PLC Info
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ProductRev" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Product Revision
+low byte - major firware revision
+high byte - minor revision]]>
+</Description>
+</Member>
+<Member Name="ProductRev_Int" DataType="SINT" Dimension="2" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Major_Rev" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Firware Major Revision]]>
+</Description>
+</Member>
+<Member Name="Minor_Rev" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Firmware Minor Revision]]>
+</Description>
+</Member>
+<Member Name="Status" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Status Bits]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_PLC_IN5" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Status_Run_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC in Run Mode]]>
+</Description>
+</Member>
+<Member Name="Status_Program_Mode" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC in Program Mode]]>
+</Description>
+</Member>
+<Member Name="Status_Faulted" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC is faulted]]>
+</Description>
+</Member>
+<Member Name="Status_Keyswitch_Run_Pos" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Keyswitch is in Run Position]]>
+</Description>
+</Member>
+<Member Name="Status_Keyswitch_Program_Pos" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Keyswitch is in Program Position]]>
+</Description>
+</Member>
+<Member Name="Status_Keyswitch_Remote_Pos" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_IN5" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Keyswitch is in Remote Position]]>
+</Description>
+</Member>
+<Member Name="Program_Name" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program Name]]>
+</Description>
+</Member>
+<Member Name="Get_PLC_Data_Tmr" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Delay Timer to Get PLC Data]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_40"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_40" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 40 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="40" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

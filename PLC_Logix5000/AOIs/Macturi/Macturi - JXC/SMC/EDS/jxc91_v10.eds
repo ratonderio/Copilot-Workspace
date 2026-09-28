@@ -1,0 +1,2391 @@
+$ EZ-EDS Version 3.9 Generated Electronic Data Sheet
+
+[File]
+        DescText = "SMC JXC9";
+        CreateDate = 06-19-2014;
+        CreateTime = 12:00:00;
+        ModDate = 10-01-2014;
+        ModTime = 17:15:00;
+        Revision = 1.0;
+        HomeURL = "http://www.smcworld.com";
+
+[Device]
+        VendCode = 7;
+        VendName = "SMC Corporation";
+        ProdType = 43;
+        ProdTypeStr = "Generic Device";
+        ProdCode = 209;
+        MajRev = 1;
+        MinRev = 1;
+        ProdName = "JXC9";
+        Catalog = "JXC9";
+        Icon = "jxc91_48.ico";
+
+[Device Classification]
+        Class1 = EtherNetIP;
+
+[Params]
+        Param1 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC8,                   $ Data Type(UDINT)
+                4,                      $ Data Size in bytes
+                "RPI",                  $ name
+                "",                     $ units
+                "",                     $ help string
+                4000,65535000,10000,    $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param2 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "O->T SIZE",            $ name
+                "",                     $ units
+                "",                     $ help string
+                0,36,36,                $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param3 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "T->O SIZE",            $ name
+                "",                     $ units
+                "",                     $ help string
+                0,36,36,                $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+$------------------------------------------------------------------------
+        Param11 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC6,                   $ Data Type(USINT)
+                1,                      $ Data Size in bytes
+                "STEP NUMBER REF",      $ name
+                "",                     $ units
+                "",                     $ help string
+                0,15,0,                 $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param12 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "STATUS SIGNAL",        $ name
+                "",                     $ units
+                "",                     $ help string
+                0,255,0,                $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param13 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD2,                   $ Data Type(WORD)
+                2,                      $ Data Size in bytes
+                "STATUS FLAGS",         $ name
+                "",                     $ units
+                "",                     $ help string
+                0,65535,0,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param14 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "CURRENT POSITION",     $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param15 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "CURRENT SPEED",        $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param16 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "CURRENT FORCE",        $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param17 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "TARGET POSITION",      $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param18 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "ALARM 1",              $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param19 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "ALARM 2",              $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param20 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "ALARM 3",              $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param21 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "ALARM 4",              $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param22 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD2,                   $ Data Type(WORD)
+                2,                      $ Data Size in bytes
+                "RESERVED 1",           $ name
+                "",                     $ units
+                "",                     $ help string
+                0,65535,0,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param23 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD2,                   $ Data Type(WORD)
+                2,                      $ Data Size in bytes
+                "RESERVED 2",           $ name
+                "",                     $ units
+                "",                     $ help string
+                0,65535,0,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param24 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD3,                   $ Data Type(DWORD)
+                4,                      $ Data Size in bytes
+                "RESERVED 3",           $ name
+                "",                     $ units
+                "",                     $ help string
+                0,4294967295,0,         $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param25 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD3,                   $ Data Type(DWORD)
+                4,                      $ Data Size in bytes
+                "RESERVED 4",           $ name
+                "",                     $ units
+                "",                     $ help string
+                0,4294967295,0,         $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param26 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD3,                   $ Data Type(DWORD)
+                4,                      $ Data Size in bytes
+                "RESERVED 5",           $ name
+                "",                     $ units
+                "",                     $ help string
+                0,4294967295,0,         $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+$------------------------------------------------------------------------
+        Param117 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xD2,                   $ Data Type(WORD)
+                2,                      $ Data Size in bytes
+                "STEP DATA ACT",        $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum117 =
+                0,"STEP DATA ENABLE";
+        Param118 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST00)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum118 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param119 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST00)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param120 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST00)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param121 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST00)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param122 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST00)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param123 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST00)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param124 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST00)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+
+        Param125 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST01)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum125 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param126 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST01)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param127 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST01)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param128 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST01)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param129 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST01)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param130 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST01)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param131 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST01)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param132 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST02)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum132 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param133 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST02)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param134 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST02)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param135 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST02)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param136 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST02)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param137 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST02)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param138 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST02)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param139 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST03)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum139 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param140 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST03)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param141 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST03)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param142 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST03)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param143 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST03)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param144 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST03)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param145 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST03)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param146 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST04)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum146 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param147 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST04)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param148 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST04)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param149 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST04)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param150 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST04)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param151 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST04)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param152 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST04)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param153 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST05)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum153 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param154 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST05)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param155 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST05)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param156 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST05)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param157 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST05)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param158 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST05)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param159 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST05)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param160 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST06)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum160 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param161 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST06)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param162 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST06)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param163 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST06)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param164 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST06)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param165 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST06)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param166 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST06)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param167 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST07)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum167 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param168 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST07)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param169 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST07)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param170 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST07)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param171 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST07)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param172 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST07)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param173 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST07)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param174 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST08)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum174 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param175 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST08)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param176 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST08)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param177 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST08)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param178 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST08)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param179 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST08)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param180 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST08)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param181 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST09)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum181 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param182 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST09)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param183 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST09)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param184 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST09)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param185 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST09)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param186 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST09)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param187 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST09)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param188 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST10)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum188 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param189 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST10)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param190 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST10)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param191 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST10)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param192 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST10)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param193 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST10)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param194 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST10)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param195 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST11)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum195 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param196 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST11)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param197 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST11)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param198 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST11)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param199 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST11)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param200 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST11)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param201 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST11)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param202 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST12)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum202 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param203 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST12)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param204 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST12)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param205 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST12)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param206 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST12)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param207 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST12)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param208 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST12)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param209 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST13)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum209 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param210 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST13)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param211 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST13)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param212 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST13)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param213 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST13)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param214 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST13)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param215 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST13)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param216 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST14)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum216 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param217 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST14)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param218 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST14)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param219 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST14)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param220 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST14)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param221 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST14)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param222 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST14)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param223 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "OP METHOD(ST15)",      $ name
+                "",                     $ units
+                "",                     $ help string
+                1,2,1,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum223 = 
+                1, "ABSOLUTE",
+                2, "INCREMENT";
+        Param224 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED(ST15)",          $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param225 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "POSITION(ST15)",       $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,$ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param226 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCEL(ST15)",          $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param227 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCEL(ST15)",        $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param228 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "FORCE(ST15)",          $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param229 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESH(ST15)",         $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+$------------------------------------------------------------------------
+        Param300 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC6,                   $ Data Type(USINT)
+                1,                      $ Data Size in bytes
+                "STEP NUMBER CHOICE",   $ name
+                "",                     $ units
+                "",                     $ help string
+                0,15,0,                 $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum300 = 
+                0, "SETP 0 (MOTION)",
+                1, "STEP 1",
+                2, "STEP 2",
+                3, "STEP 3",
+                4, "STEP 4",
+                5, "STEP 5",
+                6, "STEP 6",
+                7, "STEP 7",
+                8, "STEP 8",
+                9, "STEP 9",
+                10, "STEP 10",
+                11, "STEP 11",
+                12, "STEP 12",
+                13, "STEP 13",
+                14, "STEP 14",
+                15, "STEP 15";
+        Param301 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "CONTROL FLAGS",        $ name
+                "",                     $ units
+                "",                     $ help string
+                0,255,0,                $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param302 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD2,                   $ Data Type(WORD)
+                2,                      $ Data Size in bytes
+                "ACT FLAGS",            $ name
+                "",                     $ units
+                "",                     $ help string
+                0,65535,0,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param303 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xD1,                   $ Data Type(BYTE)
+                1,                      $ Data Size in bytes
+                "EXECUTION FLAG",       $ name
+                "",                     $ units
+                "",                     $ help string
+                0,1,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param304 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0002,                 $ Descriptor(Enumed)
+                0xC6,                   $ Data Type(USINT)
+                1,                      $ Data Size in bytes
+                "OP METHOD",            $ name
+                "",                     $ units
+                "",                     $ help string
+                0,3,0,                  $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Enum304 = 
+                0, "---",
+                1, "ABSOLUTE",
+                2, "INCREMENT",
+                3, "---";
+        Param305 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "SPEED",                $ name
+                "mm/s",                 $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param306 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "TARGET POSITION",      $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param307 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "ACCELATION",           $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param308 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "DEACCELATION",         $ name
+                "mm/s2",                $ units
+                "",                     $ help string
+                1,65535,1,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param309 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "PUSHUING FORCE",       $ name
+                "%",                    $ units
+                "",                     $ help string
+                0,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param310 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "THRESHOLD",            $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param311 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "PUSHING SPEED",        $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param312 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0000,                 $ Descriptor()
+                0xC7,                   $ Data Type(UINT)
+                2,                      $ Data Size in bytes
+                "POSITIONING FORCE",      $ name
+                "%",                    $ units
+                "",                     $ help string
+                1,100,100,              $ min, max, default data values
+                ,,,,                    $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param313 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "AREA POINT 1",         $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param314 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "AREA POINT 2",         $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+        Param315 =
+                0,                      $ reserved, shall equal 0
+                ,,                      $ Link Path Size, Link Path
+                0x0004,                 $ Descriptor(Scaling)
+                0xC4,                   $ Data Type(DINT)
+                4,                      $ Data Size in bytes
+                "FIXED WIDTH",          $ name
+                "mm",                   $ units
+                "",                     $ help string
+                -2147483647,2147483647,0,
+                                        $ min, max, default data values
+                1,100,1,0,              $ mult, div, base, offset scaling
+                ,,,,                    $ mult, div, base, offset links
+                ;                       $ decimal places
+
+[Assembly]
+        Revision = 2;
+        Assem100 =
+                "General Purpose Produced Data",
+                "20 04 24 64 30 03",
+                ,
+                0x0000,
+                ,,
+                8,Param11,              $ STEP NUMBER REF
+                8,Param12,              $ STATUS SIGNAL
+                16,Param13,             $ STATUS FLAGS
+                32,Param14,             $ CURRENT POSITION
+                16,Param15,             $ CURRENT SPEED
+                16,Param16,             $ CURRENT FORCE
+                32,Param17,             $ TARGET POSITION
+                8,Param18,              $ ALARM 1
+                8,Param19,              $ ALARM 2
+                8,Param20,              $ ALARM 3
+                8,Param21,              $ ALARM 4
+                16,Param22,             $ RESERVED 1
+                16,Param23,             $ RESERVED 2
+                32,Param24,             $ RESERVED 3
+                32,Param25,             $ RESERVED 4
+                32,Param26;             $ RESERVED 5
+        Assem105 =
+                "Configuration Data",
+                "20 04 24 69 30 03",
+                ,
+                0x0000,
+                ,,
+                16,Param117,
+                16,Param118,            $ Stepdata #1
+                16,Param119,
+                32,Param120,
+                16,Param121,
+                16,Param122,
+                16,Param123,
+                16,Param124,
+                16,Param125,            $ Stepdata #2
+                16,Param126,
+                32,Param127,
+                16,Param128,
+                16,Param129,
+                16,Param130,
+                16,Param131,
+                16,Param132,            $ Stepdata #3
+                16,Param133,
+                32,Param134,
+                16,Param135,
+                16,Param136,
+                16,Param137,
+                16,Param138,
+                16,Param139,            $ Stepdata #4
+                16,Param140,
+                32,Param141,
+                16,Param142,
+                16,Param143,
+                16,Param144,
+                16,Param145,
+                16,Param146,            $ Stepdata #5
+                16,Param147,
+                32,Param148,
+                16,Param149,
+                16,Param150,
+                16,Param151,
+                16,Param152,
+                16,Param153,            $ Stepdata #6
+                16,Param154,
+                32,Param155,
+                16,Param156,
+                16,Param157,
+                16,Param158,
+                16,Param159,
+                16,Param160,            $ Stepdata #7
+                16,Param161,
+                32,Param162,
+                16,Param163,
+                16,Param164,
+                16,Param165,
+                16,Param166,
+                16,Param167,            $ Stepdata #8
+                16,Param168,
+                32,Param169,
+                16,Param170,
+                16,Param171,
+                16,Param172,
+                16,Param173,
+                16,Param174,            $ Stepdata #9
+                16,Param175,
+                32,Param176,
+                16,Param177,
+                16,Param178,
+                16,Param179,
+                16,Param180,
+                16,Param181,            $ Stepdata #10
+                16,Param182,
+                32,Param183,
+                16,Param184,
+                16,Param185,
+                16,Param186,
+                16,Param187,
+                16,Param188,            $ Stepdata #11
+                16,Param189,
+                32,Param190,
+                16,Param191,
+                16,Param192,
+                16,Param193,
+                16,Param194,
+                16,Param195,            $ Stepdata #12
+                16,Param196,
+                32,Param197,
+                16,Param198,
+                16,Param199,
+                16,Param200,
+                16,Param201,
+                16,Param202,            $ Stepdata #13
+                16,Param203,
+                32,Param204,
+                16,Param205,
+                16,Param206,
+                16,Param207,
+                16,Param208,
+                16,Param209,            $ Stepdata #14
+                16,Param210,
+                32,Param211,
+                16,Param212,
+                16,Param213,
+                16,Param214,
+                16,Param215,
+                16,Param216,            $ Stepdata #15
+                16,Param217,
+                32,Param218,
+                16,Param219,
+                16,Param220,
+                16,Param221,
+                16,Param222,
+                16,Param223,            $ Stepdata #16
+                16,Param224,
+                32,Param225,
+                16,Param226,
+                16,Param227,
+                16,Param228,
+                16,Param229;
+        Assem150 =
+                "Exclusive Owner Consumed Data",
+                "20 04 24 96 30 03",
+                ,
+                0x0000,
+                ,,
+                8,Param300,             $ STEP NUMBER CHOICE
+                8,Param301,             $ CONTROL FLAGS
+                16,Param302,            $ ACT FLAGS
+                8,Param303,             $ EXECUTION FLAG
+                8,Param304,             $ OP METHOD
+                16,Param305,            $ SPEED
+                32,Param306,            $ TARGET POSITION
+                16,Param307,            $ ACCELATION
+                16,Param308,            $ DEACCELATION
+                16,Param309,            $ PUSHING FORCE
+                16,Param310,            $ THRESHOLD
+                16,Param311,            $ PUSHING SPEED
+                16,Param312,            $ POSITIONING FORCE
+                32,Param313,            $ AREA POINT 1
+                32,Param314,            $ AREA POINT 2
+                32,Param315;            $ FIXED WIDTH
+        Assem151 =
+                "Listen Only Consumed Data",
+                "20 04 24 97 30 03",
+                ,
+                0x0000,
+                ,,
+                0,;
+        Assem152 =
+                "Input Only Consumed Data",
+                "20 04 24 98 30 03",
+                ,
+                0x0000,
+                ,,
+                0,;
+
+[Connection Manager]
+        Connection1 =
+                0x04010002,             $ 0-15  (supported transport classes)       = 2
+                                        $ 16    (trigger: cyclic)                   = 1
+                                        $ 17    (trigger: change of state)          = 0
+                                        $ 18    (trigger: application)              = 0
+                                        $ 19-23 (trigger: reserved)                 = 0
+                                        $ 24    (transport type: listen-only)       = 0
+                                        $ 25    (transport type: input-only)        = 0
+                                        $ 26    (transport type: exclusive-owner)   = 1
+                                        $ 27    (transport type: redundant-owner)   = 0
+                                        $ 28-30                                     = 0 (reserved)
+                                        $ 31    (Client / Server)                   = 0
+                0x4464040F,             $ 0     (O->T fixed size supported)         = 1
+                                        $ 1     (O->T variable size supported)      = 1
+                                        $ 2     (T->O fixed size supported)         = 1
+                                        $ 3     (T->O variable size supported)      = 1
+                                        $ 4-5   (O->T number of bytes per slot)     = 0 (obsolete)
+                                        $ 6-7   (T->O number of bytes per slot)     = 0 (obsolete)
+                                        $ 8-10  (O->T Real time transfer format)    = 4
+                                        $ 11                                        = 0 (reserved)  
+                                        $ 12-14 (T->O Real time transfer format)    = 0
+                                        $ 15                                        = 0 (reserved)
+                                        $ 16    (O->T connection type: NULL)        = 0
+                                        $ 17    (O->T connection type: MULTICAST)   = 0
+                                        $ 18    (O->T connection type: POINT2POINT) = 1
+                                        $ 19    (O->T connection type: reserved)    = 0
+                                        $ 20    (T->O connection type: NULL)        = 0
+                                        $ 21    (T->O connection type: MULTICAST)   = 1
+                                        $ 22    (T->O connection type: POINT2POINT) = 1
+                                        $ 23    (T->O connection type: reserved)    = 0
+                                        $ 24    (O->T priority: LOW)                = 0
+                                        $ 25    (O->T priority: HIGH)               = 0
+                                        $ 26    (O->T priority: SCHEDULED)          = 1
+                                        $ 27    (O->T priority: reserved)           = 0
+                                        $ 28    (T->O priority: LOW)                = 0
+                                        $ 29    (T->O priority: HIGH)               = 0
+                                        $ 30    (T->O priority: SCHEDULED)          = 1
+                                        $ 31    (T->O priority: reserved)           = 0
+                Param1,                 $ O->T RPI
+                Param2,                 $ O->T size
+                Assem150,               $ O->T format
+                Param1,                 $ T->O RPI
+                Param3,                 $ T->O size
+                Assem100,               $ T->O format
+                ,,                      $ config #1 size, format
+                258,Assem105,           $ config #2 size, format
+                "Exclusive Owner",      $ Connection Name
+                "",                     $ help string
+                "20 04 24 69 2C 96 2C 64";
+                                        $ Path
+        Connection2 =
+                0x01010002,             $ 0-15  (supported transport classes)       = 2
+                                        $ 16    (trigger: cyclic)                   = 1
+                                        $ 17    (trigger: change of state)          = 0
+                                        $ 18    (trigger: application)              = 0
+                                        $ 19-23 (trigger: reserved)                 = 0
+                                        $ 24    (transport type: listen-only)       = 1
+                                        $ 25    (transport type: input-only)        = 0
+                                        $ 26    (transport type: exclusive-owner)   = 0
+                                        $ 27    (transport type: redundant-owner)   = 0
+                                        $ 28-30                                     = 0 (reserved)
+                                        $ 31    (Client / Server)                   = 0
+                0x4464030F,             $ 0     (O->T fixed size supported)         = 1
+                                        $ 1     (O->T variable size supported)      = 1
+                                        $ 2     (T->O fixed size supported)         = 1
+                                        $ 3     (T->O variable size supported)      = 1
+                                        $ 4-5   (O->T number of bytes per slot)     = 0 (obsolete)
+                                        $ 6-7   (T->O number of bytes per slot)     = 0 (obsolete)
+                                        $ 8-10  (O->T Real time transfer format)    = 3
+                                        $ 11                                        = 0 (reserved)  
+                                        $ 12-14 (T->O Real time transfer format)    = 0
+                                        $ 15                                        = 0 (reserved)
+                                        $ 16    (O->T connection type: NULL)        = 0
+                                        $ 17    (O->T connection type: MULTICAST)   = 0
+                                        $ 18    (O->T connection type: POINT2POINT) = 1
+                                        $ 19    (O->T connection type: reserved)    = 0
+                                        $ 20    (T->O connection type: NULL)        = 0
+                                        $ 21    (T->O connection type: MULTICAST)   = 1
+                                        $ 22    (T->O connection type: POINT2POINT) = 1
+                                        $ 23    (T->O connection type: reserved)    = 0
+                                        $ 24    (O->T priority: LOW)                = 0
+                                        $ 25    (O->T priority: HIGH)               = 0
+                                        $ 26    (O->T priority: SCHEDULED)          = 1
+                                        $ 27    (O->T priority: reserved)           = 0
+                                        $ 28    (T->O priority: LOW)                = 0
+                                        $ 29    (T->O priority: HIGH)               = 0
+                                        $ 30    (T->O priority: SCHEDULED)          = 1
+                                        $ 31    (T->O priority: reserved)           = 0
+                Param1,0,Assem151,      $ O->T RPI, size, format
+                Param1,                 $ T->O RPI
+                Param3,                 $ T->O size
+                Assem100,               $ T->O format
+                ,,                      $ config #1 size, format
+                ,,                      $ config #2 size, format
+                "Listen Only",          $ Connection Name
+                "",                     $ help string
+                "20 04 24 97 2C 64";    $ Path
+        Connection3 =
+                0x02010002,             $ 0-15  (supported transport classes)       = 2
+                                        $ 16    (trigger: cyclic)                   = 1
+                                        $ 17    (trigger: change of state)          = 0
+                                        $ 18    (trigger: application)              = 0
+                                        $ 19-23 (trigger: reserved)                 = 0
+                                        $ 24    (transport type: listen-only)       = 0
+                                        $ 25    (transport type: input-only)        = 1
+                                        $ 26    (transport type: exclusive-owner)   = 0
+                                        $ 27    (transport type: redundant-owner)   = 0
+                                        $ 28-30                                     = 0 (reserved)
+                                        $ 31    (Client / Server)                   = 0
+                0x4464030F,             $ 0     (O->T fixed size supported)         = 1
+                                        $ 1     (O->T variable size supported)      = 1
+                                        $ 2     (T->O fixed size supported)         = 1
+                                        $ 3     (T->O variable size supported)      = 1
+                                        $ 4-5   (O->T number of bytes per slot)     = 0 (obsolete)
+                                        $ 6-7   (T->O number of bytes per slot)     = 0 (obsolete)
+                                        $ 8-10  (O->T Real time transfer format)    = 3
+                                        $ 11                                        = 0 (reserved)  
+                                        $ 12-14 (T->O Real time transfer format)    = 0
+                                        $ 15                                        = 0 (reserved)
+                                        $ 16    (O->T connection type: NULL)        = 0
+                                        $ 17    (O->T connection type: MULTICAST)   = 0
+                                        $ 18    (O->T connection type: POINT2POINT) = 1
+                                        $ 19    (O->T connection type: reserved)    = 0
+                                        $ 20    (T->O connection type: NULL)        = 0
+                                        $ 21    (T->O connection type: MULTICAST)   = 1
+                                        $ 22    (T->O connection type: POINT2POINT) = 1
+                                        $ 23    (T->O connection type: reserved)    = 0
+                                        $ 24    (O->T priority: LOW)                = 0
+                                        $ 25    (O->T priority: HIGH)               = 0
+                                        $ 26    (O->T priority: SCHEDULED)          = 1
+                                        $ 27    (O->T priority: reserved)           = 0
+                                        $ 28    (T->O priority: LOW)                = 0
+                                        $ 29    (T->O priority: HIGH)               = 0
+                                        $ 30    (T->O priority: SCHEDULED)          = 1
+                                        $ 31    (T->O priority: reserved)           = 0
+                Param1,0,Assem152,      $ O->T RPI, size, format
+                Param1,                 $ T->O RPI
+                Param3,                 $ T->O size
+                Assem100,               $ T->O format
+                ,,                      $ config #1 size, format
+                ,,                      $ config #2 size, format
+                "Input Only",           $ Connection Name
+                "",                     $ help string
+                "20 04 24 98 2C 64";    $ Path
+
+[Capacity]
+        MaxCIPConnections = 9;
+        TSpec1 = TxRx, 2, 1000;
+        TSpec2 = TxRx, 64, 1000;
+
+[DLR Class]
+        Revision = 3;
+        MaxInst = 1;
+        Number_Of_Static_Instances = 1;
+        Max_Number_Of_Dynamic_Instances = 0;
+        Ring_Supervisor_Capable = No;
+
+[TCP/IP Interface Class]
+        Revision = 2;
+        MaxInst = 1;
+        Number_Of_Static_Instances = 1;
+        Max_Number_Of_Dynamic_Instances = 0;
+        ENetQCT1 =
+                200,                    $ Ready for Connection Time
+                50;                     $ Accumulated CIP Connection Time
+
+[Ethernet Link Class]
+        Revision = 3;
+        MaxInst = 2;
+        Number_Of_Static_Instances = 2;
+        Max_Number_Of_Dynamic_Instances = 0;
+        InterfaceLabel1 = "ETH-PHY1";
+        InterfaceLabel2 = "ETH-PHY2";
+        InterfaceType1 = 2;
+        InterfaceType2 = 2;
+

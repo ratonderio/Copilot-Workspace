@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Calculates the required blower speed for a LPCDP type 3 air source.-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="Blower_Speed_Type3" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2009-04-20T16:06:25.421Z" ContainsContext="true" Owner="MAC Equipment, MAC Equipment" ExportDate="Fri Feb 05 14:26:26 2010" ExportOptions="References DecoratedData Context Dependencies AllProjDocTrans">
+<Controller Use="Context" Name="KC_Lab">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="Blower_Speed_Type3" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2009-03-06T20:39:26.566Z" CreatedBy="MACKCD1\hemmann" EditedDate="2009-04-20T16:06:25.421Z" EditedBy="MACKCD1\hemmann" SoftwareRevision="v17.00"
+>
+<Description>
+<![CDATA[Calculates the required blower speed for a LPCDP type 3 air source.]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Slip_At_1_PSI" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Slip at 1 PSI (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Amb_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Ambient Pressure - Usually 14.696 psig]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Convey_Temperature" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Convey Gas Temperature (deg F)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Convey_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Convey Pressure (PSIG)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Qbase" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Base Airflow (SCFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Qleak" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Leakage Airflow (SCFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Total_Speed" DataType="REAL" Usage="Output" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Blower Speed (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Maximum_Speed" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Maximum Blower Speed (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Minimum_Speed" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Minimum Blower Speed (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Blower_Volume" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Blower Volume (cubic feet / revolution)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="Slippage" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Blower Slipage at current pressure and temperature
+(RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Delivery" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Delivery RPM]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Inlet_Airflow" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Inlet Airflow
+(SCFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[CPT(Slippage,SQR((14.7 / Amb_Pressure) * ((Convey_Temperature + 460) / 528 ) * Convey_Pressure ) * Slip_At_1_PSI);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[CPT(Inlet_Airflow,(14.7 / Amb_Pressure) * ((Convey_Temperature + 460) / 528) * (Qbase + Qleak));]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[DIV(Inlet_Airflow,Blower_Volume,Delivery);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[ADD(Slippage,Delivery,Total_Speed);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[GRT(Total_Speed,Maximum_Speed)MOV(Maximum_Speed,Total_Speed);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Text>
+<![CDATA[LES(Total_Speed,Minimum_Speed)MOV(Minimum_Speed,Total_Speed);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

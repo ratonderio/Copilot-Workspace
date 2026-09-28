@@ -1,0 +1,18 @@
+Macturi AOI Installation Guide - revision list
+	
+Changing revision numbers now, because the Installation Guide has now been sent out to customers.
+	It's 'left the building'.
+
+2021-08-30 - rev.2
+Added clarification between rungs on page 15 - interface to JXC Controller;
+	and following rungs - interface between PLC/HMI process code and Macturi AOI.
+Fixed heading rung numbers for Interface rungs x of 7 were really rungs x of 9.
+
+2021-08-27 - rev.1
+Added more on using A-B's BootP to set IP Address - not done.
+	Later will add more instructions and different screenshots.
+	Revised IP Setup page 3. Added IP Setup page 4.
+
+
+
+

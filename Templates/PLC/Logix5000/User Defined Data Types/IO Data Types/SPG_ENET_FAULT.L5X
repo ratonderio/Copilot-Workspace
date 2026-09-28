@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Ethernet Fault
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_ENET_FAULT" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:59:17 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_ALARM" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Alarm UDT
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_ALARM0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="A" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset/Ack]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show alarm banner]]>
+</Description>
+</Member>
+<Member Name="Extra_Bit" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Extra bit]]>
+</Description>
+</Member>
+<Member Name="SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Setpoint]]>
+</Description>
+</Member>
+<Member Name="ATMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Time Setpoint (From HMI)]]>
+</Description>
+</Member>
+<Member Name="ATMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Timer]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+<DataType Name="SPG_ALARM_HOA_RESET_ACK" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Structure for Alarm and HOA
+Indication and Reset
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Alarm_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Array: If an alarm is active, the alarm logic increments the corresponding index value by 1
+ALARM_ARRAY[10] = SYSTEM #10 ALARM COUNTER]]>
+</Description>
+</Member>
+<Member Name="Ack_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Acknowledged Array: If an alarm is acknowledged, the alarm logic increments the corresponding index value by 1
+ALARM__ACK_ARRAY[10] = SYSTEM #10 ALARM ACKNOWLEDGE COUNTER]]>
+</Description>
+</Member>
+<Member Name="Reset" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to reset corresponding alarms.
+RESET_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to ACKNOWLEDGE corresponding alarms. ACK_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm_Banners" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on the screen who's alarm is indicated and reset]]>
+</Description>
+</Member>
+<Member Name="Total_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Global Alarm Count]]>
+</Description>
+</Member>
+<Member Name="Temp_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temp Global Alarm Count
+Used to determine when an alarm horn should sound]]>
+</Description>
+</Member>
+<Member Name="HOA_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="All2Auto" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Auto]]>
+</Description>
+</Member>
+<Member Name="All2Off" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Off]]>
+</Description>
+</Member>
+<Member Name="Show_HOA_Controls" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on a screen who's HOA control is indicated and set]]>
+</Description>
+</Member>
+<Member Name="Null_Array" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Null Array Used to Clear Alarm Bit Arrays]]>
+</Description>
+</Member>
+<Member Name="Null_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Finder_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Finder Timer]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Index]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Unfilled Elements]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Index]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Unfilled Elements]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_BOOL_ARRAY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ARRAY" DataType="BOOL" Dimension="1024" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="SPG_DI" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Digital Input V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_DI0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="MI" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_DI0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Mapped input]]>
+</Description>
+</Member>
+<Member Name="SIM" DataType="SPG_SIM" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Simulation Enabled]]>
+</Description>
+</Member>
+<Member Name="ALM" DataType="SPG_ALARM" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm]]>
+</Description>
+</Member>
+<Member Name="ALM_Rst" DataType="SPG_ALM_RST" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm reset control]]>
+</Description>
+</Member>
+<Member Name="High_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Above level or On timer]]>
+</Description>
+</Member>
+<Member Name="Low_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Below level or Off timer]]>
+</Description>
+</Member>
+<Member Name="High_TMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[High timer preset]]>
+</Description>
+</Member>
+<Member Name="Low_TMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Low timer preset]]>
+</Description>
+</Member>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number]]>
+</Description>
+</Member>
+<Member Name="LineStatus_Upstream" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Upstream line animation status for HMI]]>
+</Description>
+</Member>
+<Member Name="LineStatus_Downstream" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Downstream line animation status for HMI]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_SIM"/>
+<Dependency Type="DataType" Name="SPG_ALARM"/>
+<Dependency Type="AddOnInstructionDefinition" Name="SPG_ALM_RST"/>
+</Dependencies>
+</DataType>
+<DataType Use="Target" Name="SPG_ENET_FAULT" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Ethernet Fault
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Code" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Fault" DataType="SPG_DI" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_DI"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_FINDER" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Finder
+Used to find where active alarms or HOA controls are
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number of device]]>
+</Description>
+</Member>
+<Member Name="Program" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program that contains routine]]>
+</Description>
+</Member>
+<Member Name="Routine" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Routine that contains alarm]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_40"/>
+<Dependency Type="DataType" Name="STRING_40"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_SIM" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Simulation
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_SIM0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enabled" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SIM0" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="MI" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SIM0" BitNumber="1" ExternalAccess="Read/Write"/>
+<Member Name="Value" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="STRING_40" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 40 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="40" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="SPG_ALM_RST" Revision="3.1" Vendor="Schenck Process" ExecutePrescan="true" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2017-11-03T21:02:24.985Z" CreatedBy="SPG\pac00258" EditedDate="2020-09-14T15:49:57.278Z" EditedBy="SPG\D.Kourchenko" SoftwareRevision="v32.00"
+>
+<Description>
+<![CDATA[SPG
+Device Alarm Indication and Reset
+AOI]]>
+</Description>
+<RevisionNote>
+<![CDATA[-----------------------------------------------------
+REVISION 3.1 - 2020-09-14
+-----------------------------------------------------]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM" TagType="Base" DataType="SPG_ALARM" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm AOI]]>
+</Description>
+</Parameter>
+<Parameter Name="SYSTEM_NUMBER" TagType="Base" DataType="DINT" Usage="InOut" Radix="Decimal" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Device Alarm
+System Number]]>
+</Description>
+</Parameter>
+<Parameter Name="ALARM_HOA_RESET_ACK" TagType="Base" DataType="SPG_ALARM_HOA_RESET_ACK" Usage="InOut" Required="true" Visible="true" Constant="false">
+<Description>
+<![CDATA[Global Alarm Indication UDT]]>
+</Description>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="ArrayIndexMax" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Maximum allowable system number]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[9999]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="9999"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(ALARM.A)[LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.Alarm_Array[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.Alarm_Array[SYSTEM_NUMBER]) ,XIC(ALARM_HOA_RESET_ACK.Finder_TMR.DN) LES(ALARM_HOA_RESET_ACK.Alm_Finder_Index,ALARM_HOA_RESET_ACK.Alm_Finder_ArraySize) [MOV(SYSTEM_NUMBER,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].System_Number) ,GSV(Program,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Program) GSV(Routine,THIS,Name,ALARM_HOA_RESET_ACK.Alm_Finder_Array[ALARM_HOA_RESET_ACK.Alm_Finder_Index].Routine) ,ADD(ALARM_HOA_RESET_ACK.Alm_Finder_Index,1,ALARM_HOA_RESET_ACK.Alm_Finder_Index) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[[LES(SYSTEM_NUMBER,ArrayIndexMax) XIC(ALARM_HOA_RESET_ACK.Reset_Ack.ARRAY[SYSTEM_NUMBER]) OTL(ALARM.Reset_Ack) ,XIO(ALARM.A) OTU(ALARM.Reset_Ack) ,XIC(ALARM.Reset_Ack) LES(SYSTEM_NUMBER,ArrayIndexMax) ADD(ALARM_HOA_RESET_ACK.Ack_Array[SYSTEM_NUMBER],1,ALARM_HOA_RESET_ACK.Ack_Array[SYSTEM_NUMBER]) ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[LES(SYSTEM_NUMBER,ArrayIndexMax)[XIC(ALARM_HOA_RESET_ACK.Show_Alarm_Banners.ARRAY[SYSTEM_NUMBER]) ,EQU(SYSTEM_NUMBER,0) ]OTE(ALARM.Show_Alarm);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Prescan" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Find maximum size for array indices]]>
+</Comment>
+<Text>
+<![CDATA[SIZE(ALARM_HOA_RESET_ACK.Alarm_Array[0],0,ArrayIndexMax);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_ALARM"/>
+<Dependency Type="DataType" Name="SPG_ALARM_HOA_RESET_ACK"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

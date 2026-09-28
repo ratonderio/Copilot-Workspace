@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Calculates the Airlock Leakage-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="Airlock_Leakage" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2009-04-29T13:39:06.856Z" ContainsContext="true" Owner="MAC Equipment, MAC Equipment" ExportDate="Fri Feb 05 14:26:20 2010" ExportOptions="References DecoratedData Context Dependencies AllProjDocTrans">
+<Controller Use="Context" Name="KC_Lab">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="Airlock_Leakage" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2009-03-06T19:22:09.381Z" CreatedBy="MACKCD1\hemmann" EditedDate="2009-04-29T13:39:06.856Z" EditedBy="MACKCD1\hemmann" SoftwareRevision="v17.00"
+>
+<Description>
+<![CDATA[Calculates the Airlock Leakage]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Airlock_Perimeter" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Airlock Perimeter (inches)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Airlock_Clearance" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Airlock Clearance (inches)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Airlock_Orifice_Coeff" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Airlock Orifice Coefficient]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Convey_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Convey Pressure (psig)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Convey_Temperature" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Convey Gas Temperature (deg F)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Airlock_Inlet_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Airlock Inlet Pressure (PSIG)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Airlock_Leakage" DataType="REAL" Usage="Output" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Airlock Leakage - Return value from this routine]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Amb_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Ambient Pressure - 
+Normally is 14.696]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="Pressure_Ratio" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Pressure ratio = (P2+14.696) / (P1+14.696)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Abs_Temperature" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Absolute Temperature]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Critical_Constant" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Critical Leakage constant = (.5303*60) / 0.0749 = 424.806]]>
+</Description>
+<DefaultData>38 67 D4 43</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="424.8064"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="NonCritical_Constant" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Non-Critical leakage constant = (2.05*60)/0.0749= 1,642.1896]]>
+</Description>
+<DefaultData>11 46 CD 44</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="1642.1896"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Critical_Pressure" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[Critical Pressure to determine if Critical or Non-Critical leakage equation is used]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[CPT(Abs_Temperature,SQR(Convey_Temperature+460));]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[CPT(Critical_Pressure,(Airlock_Inlet_Pressure+Amb_Pressure)/0.528 - Amb_Pressure);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[CPT(Pressure_Ratio,(Airlock_Inlet_Pressure + Amb_Pressure) / (Convey_Pressure + Amb_Pressure));]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[GEQ(Convey_Pressure,Critical_Pressure)CPT(Airlock_Leakage,(Critical_Constant * (Convey_Pressure+Amb_Pressure) * (Airlock_Perimeter * Airlock_Clearance) * Airlock_Orifice_Coeff) / Abs_Temperature);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[LES(Convey_Pressure,Critical_Pressure)CPT(Airlock_Leakage,(NonCritical_Constant * (Airlock_Perimeter * Airlock_Clearance) * Airlock_Orifice_Coeff * (Convey_Pressure + Amb_Pressure) * SQR(Pressure_Ratio**1.43 - Pressure_Ratio**1.71)) / Abs_Temperature);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

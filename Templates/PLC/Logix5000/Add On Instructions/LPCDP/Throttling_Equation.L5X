@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Throttling Equation for the LPCDP Type 4-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="Throttling_Equation" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2009-10-12T20:09:14.069Z" ContainsContext="true" Owner="MAC Equipment, MAC Equipment" ExportDate="Fri Feb 05 14:26:40 2010" ExportOptions="References DecoratedData Context Dependencies AllProjDocTrans">
+<Controller Use="Context" Name="KC_Lab">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="Throttling_Equation" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2009-10-06T21:53:50.357Z" CreatedBy="MACKCD1\hemmann" EditedDate="2009-10-12T20:09:14.069Z" EditedBy="MACKCD1\hemmann" SoftwareRevision="v17.00"
+>
+<Description>
+<![CDATA[Throttling Equation for the LPCDP Type 4]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="Ambient_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Ambient Pressure (PSI)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="RPM" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Blower Speed (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Total_Airflow" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Total Airflow (SCFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="CFR" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Displacement volume of blower (CFR)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Slip" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Blower slippage @ 1 PSI (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Discharge_Pressure" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Discharge Pressure of blower (PSI Abs)
+- Convey Pressure -]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Inlet_Pressure" DataType="REAL" Usage="Output" Radix="Float" Required="true" Visible="true">
+<Description>
+<![CDATA[Inlet Pressure of blower (PSI Abs)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="Third" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[third parameter]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Second" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[second parameter]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="First" DataType="REAL" Radix="Float">
+<Description>
+<![CDATA[first parameter]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated"><DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[CPT(First,((RPM*Total_Airflow)/(CFR*Slip**2))+((Discharge_Pressure+Ambient_Pressure)/2));]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[CPT(Second,((((Discharge_Pressure+Ambient_Pressure)**2)/4)+(((RPM*Total_Airflow)/(CFR*Slip**2))*(Discharge_Pressure+Ambient_Pressure))-((Ambient_Pressure*Total_Airflow**2)/(CFR**2*Slip**2)))**.5);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[CPT(Third,((RPM**2)/(Ambient_Pressure*Slip**2))+1);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[CPT(Inlet_Pressure,2.036*(Ambient_Pressure - ((First+Second)/Third)));]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

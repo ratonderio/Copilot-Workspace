@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Screen Alarms & HOA
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_SCREEN_ALARM_HOA" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 11:00:07 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_SCREEN_ALARM_HOA" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Screen Alarms & HOA
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Total_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Total Screen Alarm Count]]>
+</Description>
+</Member>
+<Member Name="Total_AlarmAck_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Total Acknowledged Screen Alarm Count]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Show_Alarms_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show All the Alarm Banners on a Screen]]>
+</Description>
+</Member>
+<Member Name="Show_HOAs_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show all the HOA'd Devices on A Screen]]>
+</Description>
+</Member>
+<Member Name="Alarm_Horn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sound the alarm horn]]>
+</Description>
+</Member>
+<Member Name="Alarms_Present" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarms present on screen]]>
+</Description>
+</Member>
+<Member Name="Alarms_Acknowledged" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarms are present on screen but all have been acknowledged]]>
+</Description>
+</Member>
+<Member Name="Alarm_ResetAck_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Alarm_ResetAck_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Latched Memory Bit]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Silence Push Button
+Latched Bit]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN11" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Alarm_Silence_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN11" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Alarm_ResetAck_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Unlatch Timer for the
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="System_Number_01" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers
+.
+System 01]]>
+</Description>
+</Member>
+<Member Name="System_Number_02" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 02]]>
+</Description>
+</Member>
+<Member Name="System_Number_03" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 03]]>
+</Description>
+</Member>
+<Member Name="System_Number_04" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 04]]>
+</Description>
+</Member>
+<Member Name="System_Number_05" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 05]]>
+</Description>
+</Member>
+<Member Name="System_Number_06" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 06]]>
+</Description>
+</Member>
+<Member Name="System_Number_07" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 07]]>
+</Description>
+</Member>
+<Member Name="System_Number_08" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 08]]>
+</Description>
+</Member>
+<Member Name="System_Number_09" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 09]]>
+</Description>
+</Member>
+<Member Name="System_Number_10" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 10]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN25" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Sim_Present" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[An Input on the Screen is in SIM Mode]]>
+</Description>
+</Member>
+<Member Name="Sim_Found" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[An input on the screen has been found in the SIM mode]]>
+</Description>
+</Member>
+<Member Name="HOA_NotAllAuto" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not All Devices on a Screen are in Auto]]>
+</Description>
+</Member>
+<Member Name="HOA_NotAllAuto_Found" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[A Not All Devices on a Screen are in Auto Has Been Found]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto
+Latched Bit]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="Name_Long" DataType="STRING_50" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen Name
+LongText
+(Used for HMI)]]>
+</Description>
+</Member>
+<Member Name="Name_Short" DataType="STRING_20" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen Name
+Short Text
+(Used for HMI)]]>
+</Description>
+</Member>
+<Member Name="Temp_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temporary alarm count used to determine if a new alarm has occured]]>
+</Description>
+</Member>
+<Member Name="Temp2_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temporary alarm count used to determine if a new alarm has occured for acknowledge alarms]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_50"/>
+<Dependency Type="DataType" Name="STRING_20"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_20" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 20 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="20" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="STRING_50" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 50 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="50" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

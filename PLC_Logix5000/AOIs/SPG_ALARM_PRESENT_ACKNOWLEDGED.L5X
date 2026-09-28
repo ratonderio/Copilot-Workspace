@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Alarm Present and Acknowledged Logic
+for a Screen-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_ALARM_PRESENT_ACKNOWLEDGED" TargetType="AddOnInstructionDefinition" TargetRevision="3.1 " TargetLastEdited="2020-09-14T15:49:43.910Z" ContainsContext="true" ExportDate="Mon Sep 14 11:00:55 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_ALARM_HOA_RESET_ACK" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Structure for Alarm and HOA
+Indication and Reset
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Alarm_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Array: If an alarm is active, the alarm logic increments the corresponding index value by 1
+ALARM_ARRAY[10] = SYSTEM #10 ALARM COUNTER]]>
+</Description>
+</Member>
+<Member Name="Ack_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Acknowledged Array: If an alarm is acknowledged, the alarm logic increments the corresponding index value by 1
+ALARM__ACK_ARRAY[10] = SYSTEM #10 ALARM ACKNOWLEDGE COUNTER]]>
+</Description>
+</Member>
+<Member Name="Reset" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to reset corresponding alarms.
+RESET_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array latched by HMI to ACKNOWLEDGE corresponding alarms. ACK_ARRAY[10] = SYSTEM #10 ALARM RESET]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm_Banners" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on the screen who's alarm is indicated and reset]]>
+</Description>
+</Member>
+<Member Name="Total_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Global Alarm Count]]>
+</Description>
+</Member>
+<Member Name="Temp_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temp Global Alarm Count
+Used to determine when an alarm horn should sound]]>
+</Description>
+</Member>
+<Member Name="HOA_Array" DataType="DINT" Dimension="1000" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="All2Auto" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Auto]]>
+</Description>
+</Member>
+<Member Name="All2Off" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to set all devices on a screen to Off]]>
+</Description>
+</Member>
+<Member Name="Show_HOA_Controls" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BOOL array energized to display all the devices on a screen who's HOA control is indicated and set]]>
+</Description>
+</Member>
+<Member Name="Null_Array" DataType="SPG_BOOL_ARRAY" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Null Array Used to Clear Alarm Bit Arrays]]>
+</Description>
+</Member>
+<Member Name="Null_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="Finder_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Finder Timer]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Index]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Array]]>
+</Description>
+</Member>
+<Member Name="Alm_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Finder Unfilled Elements]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Index" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Index]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_ArraySize" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array Size]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Array" DataType="SPG_FINDER" Dimension="50" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Array]]>
+</Description>
+</Member>
+<Member Name="HOA_Finder_Remaining" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Finder Unfilled Elements]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_BOOL_ARRAY"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+<Dependency Type="DataType" Name="SPG_FINDER"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_BOOL_ARRAY" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG BOOL ARRAY
+Used for Alarm and HOA Indication and Reset
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ARRAY" DataType="BOOL" Dimension="1024" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="SPG_FINDER" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Finder
+Used to find where active alarms or HOA controls are
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="System_Number" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[System number of device]]>
+</Description>
+</Member>
+<Member Name="Program" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Program that contains routine]]>
+</Description>
+</Member>
+<Member Name="Routine" DataType="STRING_40" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Routine that contains alarm]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_40"/>
+<Dependency Type="DataType" Name="STRING_40"/>
+</Dependencies>
+</DataType>
+<DataType Name="SPG_SCREEN_ALARM_HOA" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Screen Alarms & HOA
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="Total_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Total Screen Alarm Count]]>
+</Description>
+</Member>
+<Member Name="Total_AlarmAck_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Total Acknowledged Screen Alarm Count]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN2" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Show_Alarms_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show All the Alarm Banners on a Screen]]>
+</Description>
+</Member>
+<Member Name="Show_HOAs_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show all the HOA'd Devices on A Screen]]>
+</Description>
+</Member>
+<Member Name="Alarm_Horn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sound the alarm horn]]>
+</Description>
+</Member>
+<Member Name="Alarms_Present" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarms present on screen]]>
+</Description>
+</Member>
+<Member Name="Alarms_Acknowledged" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarms are present on screen but all have been acknowledged]]>
+</Description>
+</Member>
+<Member Name="Alarm_ResetAck_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Alarm_ResetAck_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Latched Memory Bit]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN2" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Silence Push Button
+Latched Bit]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN11" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Alarm_Silence_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN11" BitNumber="0" ExternalAccess="Read/Write"/>
+<Member Name="Alarm_ResetAck_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset / Acknowledged
+Unlatch Timer for the
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="System_Number_01" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers
+.
+System 01]]>
+</Description>
+</Member>
+<Member Name="System_Number_02" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 02]]>
+</Description>
+</Member>
+<Member Name="System_Number_03" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 03]]>
+</Description>
+</Member>
+<Member Name="System_Number_04" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 04]]>
+</Description>
+</Member>
+<Member Name="System_Number_05" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 05]]>
+</Description>
+</Member>
+<Member Name="System_Number_06" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 06]]>
+</Description>
+</Member>
+<Member Name="System_Number_07" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 07]]>
+</Description>
+</Member>
+<Member Name="System_Number_08" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 08]]>
+</Description>
+</Member>
+<Member Name="System_Number_09" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 09]]>
+</Description>
+</Member>
+<Member Name="System_Number_10" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen System Numbers . System 10]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_SCREEN25" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Sim_Present" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[An Input on the Screen is in SIM Mode]]>
+</Description>
+</Member>
+<Member Name="Sim_Found" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[An input on the screen has been found in the SIM mode]]>
+</Description>
+</Member>
+<Member Name="HOA_NotAllAuto" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Not All Devices on a Screen are in Auto]]>
+</Description>
+</Member>
+<Member Name="HOA_NotAllAuto_Found" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[A Not All Devices on a Screen are in Auto Has Been Found]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto
+Latched Bit]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_SCREEN25" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToAuto_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to Auto
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="HOA_AllToOff_Unlatch_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set All Devices on a Screen to OFF
+Unlatch Timer]]>
+</Description>
+</Member>
+<Member Name="Name_Long" DataType="STRING_50" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen Name
+LongText
+(Used for HMI)]]>
+</Description>
+</Member>
+<Member Name="Name_Short" DataType="STRING_20" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Screen Name
+Short Text
+(Used for HMI)]]>
+</Description>
+</Member>
+<Member Name="Temp_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temporary alarm count used to determine if a new alarm has occured]]>
+</Description>
+</Member>
+<Member Name="Temp2_Alarm_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temporary alarm count used to determine if a new alarm has occured for acknowledge alarms]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_50"/>
+<Dependency Type="DataType" Name="STRING_20"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_20" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 20 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="20" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="STRING_40" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 40 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="40" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="STRING_50" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 50 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="50" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="SPG_ALARM_PRESENT_ACKNOWLEDGED" Revision="3.1" Vendor="Schenck Process" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2012-08-30T22:25:32.714Z" CreatedBy="MACPROCESSINC\schusterd" EditedDate="2020-09-14T15:49:43.910Z" EditedBy="SPG\D.Kourchenko"
+ SoftwareRevision="v32.00">
+<Description>
+<![CDATA[Alarm Present and Acknowledged Logic
+for a Screen]]>
+</Description>
+<RevisionNote>
+<![CDATA[-----------------------------------------------------
+REVISION 3.1 - 2020-09-14
+-----------------------------------------------------]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="SCREEN_UDT" TagType="Base" DataType="SPG_SCREEN_ALARM_HOA" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+<Parameter Name="ALARM_RESET_ACK" TagType="Base" DataType="SPG_ALARM_HOA_RESET_ACK" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags/>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[SCREEN ALARM PRESENT
+.
+If an element in the ALARM_ARRAY is greater than ZERO and a screen has been assigned that element to display alarms.
+.
+The alarm present bit is set to display on screen navigation
+]]>
+</Comment>
+<Text>
+<![CDATA[[MOV(SCREEN_UDT.System_Number_01,SCREEN_UDT.System_Number_01) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_01],0) ,MOV(SCREEN_UDT.System_Number_02,SCREEN_UDT.System_Number_02) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_02],0) ,MOV(SCREEN_UDT.System_Number_03,SCREEN_UDT.System_Number_03) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_03],0) ,MOV(SCREEN_UDT.System_Number_04,SCREEN_UDT.System_Number_04) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_04],0) ,MOV(SCREEN_UDT.System_Number_05,SCREEN_UDT.System_Number_05) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_05],0) ,MOV(SCREEN_UDT.System_Number_06,SCREEN_UDT.System_Number_06) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_06],0) ,MOV(SCREEN_UDT.System_Number_07,SCREEN_UDT.System_Number_07) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_07],0) ,MOV(SCREEN_UDT.System_Number_08,SCREEN_UDT.System_Number_08) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_08],0) ,MOV(SCREEN_UDT.System_Number_09,SCREEN_UDT.System_Number_09) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_09],0) ,MOV(SCREEN_UDT.System_Number_10,SCREEN_UDT.System_Number_10) GRT(ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_10],0) ]OTE(SCREEN_UDT.Alarms_Present);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[SCREEN ALARM ACKNOWLEDGED
+.
+If, for all system numbers on this screen, the number of acknowledged alarms is equal to the number of alarms present, indicate that all alarms on this screen are acknowledged.
+.
+The alarm acknowledged bit is set to display on screen navigation
+
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SCREEN_UDT.Alarms_Present)EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_01],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_01])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_02],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_02])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_03],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_03])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_04],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_04])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_05],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_05])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_06],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_06])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_07],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_07])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_08],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_08])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_09],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_09])EQU(ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_10],ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_10])OTE(SCREEN_UDT.Alarms_Acknowledged);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[The total number of alarms present on a screen are added up
+.
+]]>
+</Comment>
+<Text>
+<![CDATA[[NEQ(SCREEN_UDT.Total_Alarm_Count,SCREEN_UDT.Temp_Alarm_Count) MOV(SCREEN_UDT.Total_Alarm_Count,SCREEN_UDT.Temp_Alarm_Count) ,[MOV(0,SCREEN_UDT.Total_Alarm_Count) ,CPT(SCREEN_UDT.Total_Alarm_Count,ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_01] + ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_02]+ ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_03] +  ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_04] + ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_05] + ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_06] +  ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_07] + ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_08] + ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_09] +  ALARM_RESET_ACK.Alarm_Array[SCREEN_UDT.System_Number_10]) ,EQU(SCREEN_UDT.Total_Alarm_Count,0) MOV(0,SCREEN_UDT.Temp_Alarm_Count) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[The total number of acknowledged alarms present on a screen are added up
+.
+]]>
+</Comment>
+<Text>
+<![CDATA[[NEQ(SCREEN_UDT.Total_AlarmAck_Count,SCREEN_UDT.Temp2_Alarm_Count) MOV(SCREEN_UDT.Total_AlarmAck_Count,SCREEN_UDT.Temp2_Alarm_Count) ,[MOV(0,SCREEN_UDT.Total_AlarmAck_Count) ,CPT(SCREEN_UDT.Total_AlarmAck_Count,ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_01] + ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_02]+ ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_03] +  ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_04] + ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_05] + ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_06] +  ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_07] + ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_08] + ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_09] +  ALARM_RESET_ACK.Ack_Array[SCREEN_UDT.System_Number_10]) ,EQU(SCREEN_UDT.Total_AlarmAck_Count,0) MOV(0,SCREEN_UDT.Temp2_Alarm_Count) ] ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_ALARM_HOA_RESET_ACK"/>
+<Dependency Type="DataType" Name="SPG_SCREEN_ALARM_HOA"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

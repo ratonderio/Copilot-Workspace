@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG HOA Structure
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_HOA" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:59:39 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_HOA" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG HOA Structure
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="HOA" DataType="INT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Word]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_HOA1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="HA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Auto]]>
+</Description>
+</Member>
+<Member Name="HH" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand]]>
+</Description>
+</Member>
+<Member Name="HH2" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand Button2]]>
+</Description>
+</Member>
+<Member Name="HH3" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="HOA" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HOA Hand Button3]]>
+</Description>
+</Member>
+<Member Name="Show_HOA" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_HOA1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show HOA]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

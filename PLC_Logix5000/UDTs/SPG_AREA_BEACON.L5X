@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--SPG Area Beacon
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_AREA_BEACON" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:57:36 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_AREA_BEACON" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG Area Beacon
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_AREA_B0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Alarm_Horn" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AREA_B0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sound the Alarm Horn]]>
+</Description>
+</Member>
+<Member Name="Alarm_Horn_Found" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AREA_B0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Sound alarm horn found bit]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AREA_B0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Silence
+Push Button]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_Latch" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AREA_B0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Silence Push Button
+Latched Bit]]>
+</Description>
+</Member>
+<Member Name="Alarm_Silence_Scan_Index_0" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_AREA_B0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm silence the
+beacon or horn for an area
+The Scan Index has been set to 0]]>
+</Description>
+</Member>
+<Member Name="DI_Alarm_Mask" DataType="BOOL" Dimension="512" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Digital Alarm Mask]]>
+</Description>
+</Member>
+<Member Name="AI_Alarm_Mask" DataType="BOOL" Dimension="512" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Analog Alarm Mask]]>
+</Description>
+</Member>
+<Member Name="Alarm_DI_Horn_Silenced" DataType="BOOL" Dimension="512" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Horn or Beacon
+Silenced For DI
+Memory Bit Array]]>
+</Description>
+</Member>
+<Member Name="Alarm_AI_Horn_Silenced" DataType="BOOL" Dimension="512" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Horn or Beacon
+Silenced For AI
+Memory Bit Array]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

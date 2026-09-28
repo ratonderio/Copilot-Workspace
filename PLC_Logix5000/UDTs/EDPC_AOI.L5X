@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Enhanced Dilute Phase Control AOI-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="20.01" TargetName="EDPC_AOI" TargetType="AddOnInstructionDefinition" TargetRevision="1.0 " TargetLastEdited="2015-05-22T15:25:54.716Z" ContainsContext="true" Owner="Matt Kautz, Mac Process, Inc." ExportDate="Fri May 22 10:32:51 2015" ExportOptions="References DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="EDPC_AOI_TEST">
+<DataTypes Use="Context">
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="EDPC_AOI" Revision="1.0" Vendor="Schenck Process LLC" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2015-05-20T20:43:16.573Z" CreatedBy="SPG\pac00155" EditedDate="2015-05-22T15:25:54.716Z" EditedBy="SPG\PAC00155"
+ SoftwareRevision="v20.01">
+<Description>
+<![CDATA[Enhanced Dilute Phase Control AOI]]>
+</Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="CFR" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Internal Blower Volume
+(CFR)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="CL" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Airlock Clearance (Inches)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Dp" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Diameter of the Pipe
+(Inches)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Per" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Perimeter of the Airlock
+(Inches)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="P1" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Pressure Above the Airlock (PSIG)
+(Pressure System=0)
+(P1(psi)=
+Vac(inHg)/2.04)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="P2" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Pressure Below the Airlock (PSIG)
+(Vacuum System=0)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Patm" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Atmospheric Pressure (PSIA)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Slip" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Slip at 1 PSI for blower (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Sblower" TagType="Base" DataType="REAL" Usage="Output" Radix="Float" Required="true" Visible="true" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Blower Speed (RPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="T" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temperature (Deg F)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Vel_PU" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Desired Velocity at the Pick-Up Point (FPM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+<Parameter Name="Vac" TagType="Base" DataType="REAL" Usage="Input" Radix="Float" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Operating Vacuum (inHg)
+(Make value 999 if P1 is to be used instead of Vac for vacuum control)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="A" DataType="REAL" Radix="Float" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Airlock Leakage Area (FL2)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Qbase" DataType="REAL" Radix="Float" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Base Convey Airflow (CFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Qinlet" DataType="REAL" Radix="Float" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Inlet Airflow to the blower (CFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="Qncr" DataType="REAL" Radix="Float" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Non-Critical Leakage Airflow (CFM)]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="P1_int" DataType="REAL" Radix="Float" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[P1 Intermidate Float]]>
+</Description>
+<DefaultData>00 00 00 00</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Enhanced Dilute Phase Controls Add On Instruction
+Created on 05.21.2015 - MDK]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[Initialize Logic
+Patm can not = 0, or will fault PLC.
+The next rung lets someone put inHg into the AOI or a PSI.  If P1 is calculated to a PSI then instert into P1 and place Vac at 999.  If PSI place 999 in Vac to cause mapping to work...  (Look to modify, DO NOT LIKE THIS ARRAIGNMENT...]]>
+</Comment>
+<Text>
+<![CDATA[[EQU(Patm,0) MOV(0.01,Patm) ,[EQU(Vac,999) MOV(P1,P1) ,NEQ(Vac,999) DIV(Vac,2.04,P1) ] ];]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[Base Airflow Calculation:
+Qbase = Vel_PU * ( Dp / 2 * 12 )^2 * Pi * ( Patm / Patm + P2 )]]>
+</Comment>
+<Text>
+<![CDATA[CPT(Qbase,Vel_PU * ( Dp / ( 2 * 12 ))**2 * 3.14 * (( Patm + P2 ) /  Patm ));]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[Area Calculation of the Airlock for Leakage Calculation
+A = ( Per * CL ) / 144]]>
+</Comment>
+<Text>
+<![CDATA[CPT(A,( Per * CL ) / 144);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[Airlock Non-Critical Leakage Calulation
+Qncr = ( ( 2.05 * A * 0.62 * 144 * ( Patm + P2 ) * 60) / ( 0.0749 * SQR( T + 460 ) ) ) * SQR( ( ( Patm - P1 ) / ( Patm + P2 ) )**1.43 - ( ( Patm - P1 ) / ( Patm + P2) )**1.71 )]]>
+</Comment>
+<Text>
+<![CDATA[CPT(Qncr,( ( 2.05 * A * 0.62 * 144 * ( Patm + P2 ) * 60) / ( 0.0749 * SQR( T + 460 ) ) ) * SQR( ( ( Patm - P1 ) / ( Patm + P2 ) )**1.43 - ( ( Patm - P1 ) / ( Patm + P2) )**1.71 ));]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[Total Airflow Calculation
+Qinlet = ( Qbase + Qncr ) * ( Patm / ( Patm - P1) )]]>
+</Comment>
+<Text>
+<![CDATA[CPT(Qinlet,( Qbase + Qncr ) * ( Patm / ( Patm - P1) ));]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment>
+<![CDATA[Blower RPM Calculation
+Sblower = ( Qinlet / CFR ) + Slip * SQR( (P1+P2) * ( 14.69 / Patm ) )]]>
+</Comment>
+<Text>
+<![CDATA[CPT(Sblower,( Qinlet / CFR ) + Slip * SQR( (P1+P2) * ( 14.69 / Patm ) ));]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

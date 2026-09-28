@@ -1,0 +1,703 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.03" TargetName="MainRoutine" TargetType="Routine" TargetSubType="RLL" ContainsContext="true" Owner="Windows User" ExportDate="Thu Mar 04 10:57:23 2021" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="SPG_PLC_TIME" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[SPG PLC Date and Time
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ApplyDST" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Apply Daylight Savings Time 0 - do not adjust non 0 - adjust for it]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_PLC_TI1" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Enable_DayLighSavings_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_TI1" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Use Daylight Savings 1 - Use 0 - Don't Use]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_Array" DataType="DINT" Dimension="7" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Array from PLC]]>
+</Description>
+</Member>
+<Member Name="PLC_Year_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Year DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Month_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Month DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Day_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Day DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Hour_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Hour DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Minute_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Minute DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Second_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Seconds DINT Format]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_MM_DD_YYYY_24HR" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String 
+24 Hour Format
+MM-DD-YYYY HH:MM:SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_MM_DD_YYYY_AMPM" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String
+AM - PM Format
+MM-DD-YYYY HH:MM:SS AM or PM]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_YYYY_MM_DD_24HR" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String  24 Hour Format YYYY-MM-DD HH:MM:SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_YYYY_MM_DD_AMPM" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String AM - PM Format MM-DD-YYYY HH:MM:SS AM or PM]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_LOT_CODE" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String 
+24 Hour LOT CODE
+YYYY-MM-DD-HH-MM-SS]]>
+</Description>
+</Member>
+<Member Name="PLC_DateTime_STRING_SQL" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Date Time Combined String for SQL Database]]>
+</Description>
+</Member>
+<Member Name="PLC_Year_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Year STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Month_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Month STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Day_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Day STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Hour_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Hour STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Minute_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Minute STRING Format]]>
+</Description>
+</Member>
+<Member Name="PLC_Second_STRING" DataType="STRING_24" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC Seconds STRING Format]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_DateTime_Array" DataType="DINT" Dimension="7" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI Static Date and Time Array for Setting the PLC Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Year_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Year
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Month_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Month
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Day_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Day
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Hour_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Hour
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Minute_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Minute
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="HMI_Static_Second_DINT" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI
+Static Set
+Seconds
+Used to Set PLC and HMI Date Time]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_PLC_TI29" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Set_PLC_and_HMI_Date_Time" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_PLC_TI29" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Set the PLC and HMI Date and Time]]>
+</Description>
+</Member>
+<Member Name="Get_PLC_Time_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Delay Timer to Get PLC Date and Time]]>
+</Description>
+</Member>
+</Members>
+<Dependencies>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+<Dependency Type="DataType" Name="STRING_24"/>
+</Dependencies>
+</DataType>
+<DataType Name="STRING_24" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 24 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="24" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Name="SPG_DATE_TIME" Revision="3.1" Vendor="Schenck Process" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="false" CreatedDate="2002-05-04T08:40:16.452Z" CreatedBy="MACPROCESSINC\SchusterD" EditedDate="2020-09-14T15:50:03.639Z" EditedBy="SPG\D.Kourchenko" SoftwareRevision="v32.00"
+>
+<Description>
+<![CDATA[Retrieve the PLC Date-Time and format into several formats, also set the PLC time from HMI.]]>
+</Description>
+<RevisionNote>
+<![CDATA[-----------------------------------------------------
+REVISION 3.1 - 2020-09-14
+-----------------------------------------------------]]>
+</RevisionNote>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Input - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description>
+<![CDATA[Enable Output - System Defined Parameter]]>
+</Description>
+</Parameter>
+<Parameter Name="SPG_PLC_TIME" TagType="Base" DataType="SPG_PLC_TIME" Usage="InOut" Required="true" Visible="true" Constant="false"/>
+</Parameters>
+<LocalTags>
+<LocalTag Name="ZZ_EMPTY_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA[Empty String]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="0">
+<![CDATA['']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_0_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA["0" String Used to format Date-Time]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[1,'0$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="1">
+<![CDATA['0']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_DASH_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA["-" String Used for Formatting Date-Time]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[1,'-$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="1">
+<![CDATA['-']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_AMPM_TEMP_HOUR_DINT" DataType="DINT" Radix="Decimal" ExternalAccess="None">
+<Description>
+<![CDATA[Temporary Register
+Used to Format AM-PM
+Time Stamp]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[0]]>
+</DefaultData>
+<DefaultData Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_AMPM_TEMP_HOUR_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA[Temporary Register
+Used to Format AM-PM
+Time Stamp]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="0">
+<![CDATA['']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_AM_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA["AM" String]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[2,'AM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="2">
+<![CDATA['AM']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_PM_STRING" DataType="STRING" ExternalAccess="None">
+<Description>
+<![CDATA["PM" String]]>
+</Description>
+<DefaultData Format="L5K">
+<![CDATA[[2,'PM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="2">
+<![CDATA['PM']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_COLON_STRING" DataType="STRING" ExternalAccess="None">
+<DefaultData Format="L5K">
+<![CDATA[[1,':$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="1">
+<![CDATA[':']]>
+</DefaultData>
+</LocalTag>
+<LocalTag Name="ZZ_SPACE_STRING" DataType="STRING" ExternalAccess="None">
+<DefaultData Format="L5K">
+<![CDATA[[1,' $00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</DefaultData>
+<DefaultData Format="String" Length="1">
+<![CDATA[' ']]>
+</DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[Enable / Disable Daylight Savings in the PLC
+.
+.
+]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(SPG_PLC_TIME.Enable_DayLighSavings_PB) EQU(SPG_PLC_TIME.ApplyDST,0) MOV(1,SPG_PLC_TIME.ApplyDST) ,XIO(SPG_PLC_TIME.Enable_DayLighSavings_PB) EQU(SPG_PLC_TIME.ApplyDST,1) MOV(0,SPG_PLC_TIME.ApplyDST) ]SSV(WallClockTime,,ApplyDST,SPG_PLC_TIME.ApplyDST);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[One second timer used to update / capture the PLC's Date-Time
+.
+.
+]]>
+</Comment>
+<Text>
+<![CDATA[XIO(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)TON(SPG_PLC_TIME.Get_PLC_Time_TMR,1000,196);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[This GSV captures the LocalDateTime value from the PLC
+and stores it into an array.
+.
+This array is then separate out into individual DINT registers
+And 
+Into separate STRING registers
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[GSV(WallClockTime,,LocalDateTime,SPG_PLC_TIME.PLC_DateTime_Array[0]) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[0],SPG_PLC_TIME.PLC_Year_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[0],SPG_PLC_TIME.PLC_Year_STRING) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[1],SPG_PLC_TIME.PLC_Month_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[1],SPG_PLC_TIME.PLC_Month_STRING) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[2],SPG_PLC_TIME.PLC_Day_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[2],SPG_PLC_TIME.PLC_Day_STRING) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[3],SPG_PLC_TIME.PLC_Hour_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[3],SPG_PLC_TIME.PLC_Hour_STRING) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[4],SPG_PLC_TIME.PLC_Minute_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[4],SPG_PLC_TIME.PLC_Minute_STRING) ,MOV(SPG_PLC_TIME.PLC_DateTime_Array[5],SPG_PLC_TIME.PLC_Second_DINT) DTOS(SPG_PLC_TIME.PLC_DateTime_Array[5],SPG_PLC_TIME.PLC_Second_STRING) ];]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+24 Hour
+MM-DD-YYYY HH:MM:SS
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,1) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Year_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_24HR) ] ] ];]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+24 Hour
+YYYY-MM-DD HH:MM:SS
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,1) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Year_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_24HR) ] ] ];]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+AM - PM Format
+MM-DD-YYYY HH:MM:SS AM / PM
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,1) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Year_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,13) [SUB(SPG_PLC_TIME.PLC_Hour_DINT,12,ZZ_AMPM_TEMP_HOUR_DINT) DTOS(ZZ_AMPM_TEMP_HOUR_DINT,ZZ_AMPM_TEMP_HOUR_STRING) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_AMPM_TEMP_HOUR_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ,[EQU(SPG_PLC_TIME.PLC_Hour_DINT,12) ,EQU(SPG_PLC_TIME.PLC_Hour_DINT,11) ,EQU(SPG_PLC_TIME.PLC_Hour_DINT,10) ] CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,12) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_AM_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ,GEQ(SPG_PLC_TIME.PLC_Hour_DINT,12) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM,ZZ_PM_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_MM_DD_YYYY_AMPM) ];]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+AM - PM Format
+YYYY-MM-DD HH:MM:SS AM / PM
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,1) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Year_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,13) [SUB(SPG_PLC_TIME.PLC_Hour_DINT,12,ZZ_AMPM_TEMP_HOUR_DINT) DTOS(ZZ_AMPM_TEMP_HOUR_DINT,ZZ_AMPM_TEMP_HOUR_STRING) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_AMPM_TEMP_HOUR_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ,[EQU(SPG_PLC_TIME.PLC_Hour_DINT,12) ,EQU(SPG_PLC_TIME.PLC_Hour_DINT,11) ,EQU(SPG_PLC_TIME.PLC_Hour_DINT,10) ] CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,12) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_AM_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ,GEQ(SPG_PLC_TIME.PLC_Hour_DINT,12) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM,ZZ_PM_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_YYYY_MM_DD_AMPM) ];]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+SQL CODE
+YYYY-MM-DD HH:MM:SS (24HR version)
+
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL,1) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Year_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_DASH_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_SPACE_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ] ] ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_COLON_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_SQL,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_SQL) ] ] ];]]>
+</Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment>
+<![CDATA[The separate string registers are formatted into
+.
+24 Hour LOT CODE
+YYMMDDHHMMSS
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Get_PLC_Time_TMR.DN)[COP(ZZ_EMPTY_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,1) ,MID(SPG_PLC_TIME.PLC_Year_STRING,2,3,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,[GEQ(SPG_PLC_TIME.PLC_Month_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,LES(SPG_PLC_TIME.PLC_Month_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Month_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ] ] ,[GEQ(SPG_PLC_TIME.PLC_Day_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,LES(SPG_PLC_TIME.PLC_Day_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Day_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ] ] ,[GEQ(SPG_PLC_TIME.PLC_Hour_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,LES(SPG_PLC_TIME.PLC_Hour_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Hour_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ] ] ,[GEQ(SPG_PLC_TIME.PLC_Minute_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,LES(SPG_PLC_TIME.PLC_Minute_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Minute_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ] ] ,[GEQ(SPG_PLC_TIME.PLC_Second_DINT,10) CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,LES(SPG_PLC_TIME.PLC_Second_DINT,10) [CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,ZZ_0_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ,CONCAT(SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE,SPG_PLC_TIME.PLC_Second_STRING,SPG_PLC_TIME.PLC_DateTime_STRING_LOT_CODE) ] ] ];]]>
+</Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment>
+<![CDATA[When a push button is pressed on the HMI
+.
+The STATIC date and time registers that are set in the HMI
+Are transferred to an array of registers and then a SSV is used to set the PLC time.
+.
+The same push button tag is used in PanelView Plus Global Connections to set the PanelViews
+Time based on the values in the STATIC registers
+]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SPG_PLC_TIME.Set_PLC_and_HMI_Date_Time)[MOV(SPG_PLC_TIME.HMI_Static_Year_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[0]) ,MOV(SPG_PLC_TIME.HMI_Static_Month_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[1]) ,MOV(SPG_PLC_TIME.HMI_Static_Day_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[2]) ,MOV(SPG_PLC_TIME.HMI_Static_Hour_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[3]) ,MOV(SPG_PLC_TIME.HMI_Static_Minute_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[4]) ,MOV(SPG_PLC_TIME.HMI_Static_Second_DINT,SPG_PLC_TIME.HMI_Static_DateTime_Array[5]) ,SSV(WallClockTime,,LocalDateTime,SPG_PLC_TIME.HMI_Static_DateTime_Array[0]) ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+<Dependencies>
+<Dependency Type="DataType" Name="SPG_PLC_TIME"/>
+</Dependencies>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+<Tags Use="Context">
+<Tag Name="PLC_DateTime" TagType="Base" DataType="SPG_PLC_TIME" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0,0,[0,0,0,0,0,0,0],0,0,0,0,0,0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'],[0,0,0,0,0,0
+		,0],0,0,0,0,0,0,0,[0,0,0]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="SPG_PLC_TIME">
+<DataValueMember Name="ApplyDST" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Enable_DayLighSavings_PB" DataType="BOOL" Value="0"/>
+<ArrayMember Name="PLC_DateTime_Array" DataType="DINT" Dimensions="7" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+</ArrayMember>
+<DataValueMember Name="PLC_Year_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="PLC_Month_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="PLC_Day_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="PLC_Hour_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="PLC_Minute_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="PLC_Second_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="PLC_DateTime_STRING_MM_DD_YYYY_24HR" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_DateTime_STRING_MM_DD_YYYY_AMPM" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_DateTime_STRING_YYYY_MM_DD_24HR" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_DateTime_STRING_YYYY_MM_DD_AMPM" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_DateTime_STRING_LOT_CODE" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_DateTime_STRING_SQL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Year_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Month_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Day_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Hour_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Minute_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<StructureMember Name="PLC_Second_STRING" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<ArrayMember Name="HMI_Static_DateTime_Array" DataType="DINT" Dimensions="7" Radix="Decimal">
+<Element Index="[0]" Value="0"/>
+<Element Index="[1]" Value="0"/>
+<Element Index="[2]" Value="0"/>
+<Element Index="[3]" Value="0"/>
+<Element Index="[4]" Value="0"/>
+<Element Index="[5]" Value="0"/>
+<Element Index="[6]" Value="0"/>
+</ArrayMember>
+<DataValueMember Name="HMI_Static_Year_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="HMI_Static_Month_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="HMI_Static_Day_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="HMI_Static_Hour_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="HMI_Static_Minute_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="HMI_Static_Second_DINT" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Set_PLC_and_HMI_Date_Time" DataType="BOOL" Value="0"/>
+<StructureMember Name="Get_PLC_Time_TMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="SPG_PLC_DateTime_AOI" TagType="Base" DataType="SPG_DATE_TIME" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[1,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[1,'0$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[1,'-$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[2,'AM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[2,'PM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[1,':$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],[1,' $00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="SPG_DATE_TIME">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="zz_ArrayIndexMax" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Array Size for Alarm and HOA]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[1000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="1000"/>
+</Data>
+</Tag>
+</Tags>
+<Programs Use="Context">
+<Program Use="Context" Name="MainProgram">
+<Routines Use="Context">
+<Routine Use="Reference" Name="AA_Code_Documentation">
+</Routine>
+<Routine Use="Reference" Name="Alarm_and_HOA_Explination">
+</Routine>
+<Routine Use="Reference" Name="Alarm_Reset">
+</Routine>
+<Routine Use="Reference" Name="HOA_Reset">
+</Routine>
+<Routine Use="Reference" Name="IO_Status">
+</Routine>
+<Routine Use="Target" Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[
+Main Routine
+
+]]>
+</Comment>
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[Edit this instruction source value when changing the array size of the THC Code.]]>
+</Comment>
+<Text>
+<![CDATA[MOV(1000,zz_ArrayIndexMax);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[JSR(Alarm_Reset,0);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[JSR(HOA_Reset,0);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[JSR(IO_Status,0);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Text>
+<![CDATA[JSR(PLC_Status,0);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Text>
+<![CDATA[SPG_DATE_TIME(SPG_PLC_DateTime_AOI,PLC_DateTime);]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Text>
+<![CDATA[[JSR(AA_Code_Documentation,0) ,JSR(Alarm_and_HOA_Explination,0) ];]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Use="Reference" Name="PLC_Status">
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

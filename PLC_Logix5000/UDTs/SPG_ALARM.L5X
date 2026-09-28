@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--Alarm UDT
+V3.1 2020-09-14-->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.00" TargetName="SPG_ALARM" TargetType="DataType" ContainsContext="true" ExportDate="Mon Sep 14 10:57:22 2020" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Use="Target" Name="SPG_ALARM" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Alarm UDT
+V3.1 2020-09-14]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_ALARM0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="A" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm]]>
+</Description>
+</Member>
+<Member Name="Reset_Ack" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Reset/Ack]]>
+</Description>
+</Member>
+<Member Name="Show_Alarm" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Show alarm banner]]>
+</Description>
+</Member>
+<Member Name="Extra_Bit" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_ALARM0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Extra bit]]>
+</Description>
+</Member>
+<Member Name="SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Setpoint]]>
+</Description>
+</Member>
+<Member Name="ATMR_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Time Setpoint (From HMI)]]>
+</Description>
+</Member>
+<Member Name="ATMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Alarm Timer]]>
+</Description>
+</Member>
+</Members>
+</DataType>
+</DataTypes>
+</Controller>
+</RSLogix5000Content>

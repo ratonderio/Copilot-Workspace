@@ -1,0 +1,1442 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="30.01" TargetName="HMI_GLOBAL_TEXT" TargetType="Program" ContainsContext="true" ExportDate="Tue Feb 09 09:43:08 2021" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="LogixTemplate">
+<DataTypes Use="Context">
+<DataType Name="STRING_20" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 20 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="20" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="STRING_50" Family="StringFamily" Class="User">
+<Description>
+<![CDATA[A short string of up to 50 characters]]>
+</Description>
+<Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="50" Radix="ASCII" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+</DataTypes>
+<Programs Use="Context">
+<Program Use="Target" Name="HMI_GLOBAL_TEXT" TestEdits="false" MainRoutineName="MAINROUTINE" Disabled="false" UseAsFolder="false">
+<Tags>
+<Tag Name="AGT" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AGITATOR]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[8,'AGITATOR$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="8">
+<![CDATA['AGITATOR']]>
+</Data>
+</Tag>
+<Tag Name="ALK" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AIRLOCK]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[7,'AIRLOCK$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="7">
+<![CDATA['AIRLOCK']]>
+</Data>
+</Tag>
+<Tag Name="ALM" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ALARM]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'ALARM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['ALARM']]>
+</Data>
+</Tag>
+<Tag Name="AMP_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AMPS HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[9,'AMPS HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="9">
+<![CDATA['AMPS HIGH']]>
+</Data>
+</Tag>
+<Tag Name="AMP_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AMPS HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'AMPS HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['AMPS HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="AMP_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AMPS LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[8,'AMPS LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="8">
+<![CDATA['AMPS LOW']]>
+</Data>
+</Tag>
+<Tag Name="AMP_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AMPS LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[12,'AMPS LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="12">
+<![CDATA['AMPS LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="ATM" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ATM TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[3,'ATM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="3">
+<![CDATA['ATM']]>
+</Data>
+</Tag>
+<Tag Name="AUTO" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[AUTO TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[4,'AUTO$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="4">
+<![CDATA['AUTO']]>
+</Data>
+</Tag>
+<Tag Name="BFV" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BUTTERFLY VALVE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'BUTTERFLY VALVE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['BUTTERFLY VALVE']]>
+</Data>
+</Tag>
+<Tag Name="BLANK" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BLANK TEXT
+(LEAVE EMPTY FOR BLANK HOLDER)]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="0">
+<![CDATA['']]>
+</Data>
+</Tag>
+<Tag Name="BLP" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE BLOWER]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'PRESSURE BLOWER$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['PRESSURE BLOWER']]>
+</Data>
+</Tag>
+<Tag Name="BLV" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM BLOWER]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'VACUUM BLOWER$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['VACUUM BLOWER']]>
+</Data>
+</Tag>
+<Tag Name="CAPACITY" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING SCALE OVER CAPACITY]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'OVER CAPACITY$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['OVER CAPACITY']]>
+</Data>
+</Tag>
+<Tag Name="CE_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CONDUCTIVITY TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[29,'CONDUCTIVITY TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="29">
+<![CDATA['CONDUCTIVITY TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="CE_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CONDUCTIVITY TRANMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[28,'CONDUCTIVITY TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="28">
+<![CDATA['CONDUCTIVITY TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="CLOSE" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CLOSE TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'CLOSE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['CLOSE']]>
+</Data>
+</Tag>
+<Tag Name="COMM" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[COMMUNICATION FAULT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'COMMUNICATION FAULT$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['COMMUNICATION FAULT']]>
+</Data>
+</Tag>
+<Tag Name="DEVICE" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DEVICE ALARM]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[12,'DEVICE ALARM$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="12">
+<![CDATA['DEVICE ALARM']]>
+</Data>
+</Tag>
+<Tag Name="DIVERT" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DIVERT TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[6,'DIVERT$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="6">
+<![CDATA['DIVERT']]>
+</Data>
+</Tag>
+<Tag Name="DPT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DIFFERENTIAL PRESSURE HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[26,'DIFFERENTIAL PRESSURE HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="26">
+<![CDATA['DIFFERENTIAL PRESSURE HIGH']]>
+</Data>
+</Tag>
+<Tag Name="DPT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DIFFERENTIAL PRESSURE LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[25,'DIFFERENTIAL PRESSURE LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="25">
+<![CDATA['DIFFERENTIAL PRESSURE LOW']]>
+</Data>
+</Tag>
+<Tag Name="DS" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DOOR SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[11,'DOOR SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="11">
+<![CDATA['DOOR SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="EMPTY" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[EMTPY]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'EMPTY$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['EMPTY']]>
+</Data>
+</Tag>
+<Tag Name="ESTOP" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ESTOP]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'ESTOP$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['ESTOP']]>
+</Data>
+</Tag>
+<Tag Name="FBK_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FEEDBACK HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'FEEDBACK HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['FEEDBACK HIGH']]>
+</Data>
+</Tag>
+<Tag Name="FBK_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FEEDBACK HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'FEEDBACK HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['FEEDBACK HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="FBK_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FEEDBACK LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[12,'FEEDBACK LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="12">
+<![CDATA['FEEDBACK LOW']]>
+</Data>
+</Tag>
+<Tag Name="FBK_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FEEDBACK LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'FEEDBACK LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['FEEDBACK LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="FSH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FLOW SWITCH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'FLOW SWITCH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['FLOW SWITCH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="FSL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FLOW SWITCH LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'FLOW SWITCH LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['FLOW SWITCH LOW']]>
+</Data>
+</Tag>
+<Tag Name="FT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FLOW TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[21,'FLOW TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="21">
+<![CDATA['FLOW TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="FT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FLOW TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[20,'FLOW TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="20">
+<![CDATA['FLOW TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="FY" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SOLENOID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[8,'SOLENOID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="8">
+<![CDATA['SOLENOID']]>
+</Data>
+</Tag>
+<Tag Name="FYC" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CLOSE SOLENOID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'CLOSE SOLENOID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['CLOSE SOLENOID']]>
+</Data>
+</Tag>
+<Tag Name="FYD" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[DIVERT SOLENOID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'DIVERT SOLENOID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['DIVERT SOLENOID']]>
+</Data>
+</Tag>
+<Tag Name="FYO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OPEN SOLENOID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'OPEN SOLENOID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['OPEN SOLENOID']]>
+</Data>
+</Tag>
+<Tag Name="FYT" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[THRU SOLENOID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'THRU SOLENOID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['THRU SOLENOID']]>
+</Data>
+</Tag>
+<Tag Name="HAND" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HAND TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[4,'HAND$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="4">
+<![CDATA['HAND']]>
+</Data>
+</Tag>
+<Tag Name="HIGHRATE" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING HIGH RATE OF CHANGE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'HIGH RATE OF CHANGE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['HIGH RATE OF CHANGE']]>
+</Data>
+</Tag>
+<Tag Name="HITOL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING OVER TOLERANCE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'OVER TOLERANCE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['OVER TOLERANCE']]>
+</Data>
+</Tag>
+<Tag Name="INTERLOCK" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[INTERLOCK]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[9,'INTERLOCK$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="9">
+<![CDATA['INTERLOCK']]>
+</Data>
+</Tag>
+<Tag Name="KC" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[FILTER TIMER]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[12,'FILTER TIMER$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="12">
+<![CDATA['FILTER TIMER']]>
+</Data>
+</Tag>
+<Tag Name="KGV" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[KNIFE GATE VALVE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'KNIFE GATE VALVE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['KNIFE GATE VALVE']]>
+</Data>
+</Tag>
+<Tag Name="LD" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LOCAL DISCONNECT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'LOCAL DISCONNECT$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['LOCAL DISCONNECT']]>
+</Data>
+</Tag>
+<Tag Name="LODISCH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING SLOW DISCHARGE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'SLOW DISCHARGE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['SLOW DISCHARGE']]>
+</Data>
+</Tag>
+<Tag Name="LOFILL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING SCALE SLOW FILL]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[9,'SLOW FILL$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="9">
+<![CDATA['SLOW FILL']]>
+</Data>
+</Tag>
+<Tag Name="LORATE" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING LOW RATE OF CHANGE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'LOW RATE OF CHANGE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['LOW RATE OF CHANGE']]>
+</Data>
+</Tag>
+<Tag Name="LOTOL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SCALING SCALE UNDER TOLERANCE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'UNDER TOLERANCE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['UNDER TOLERANCE']]>
+</Data>
+</Tag>
+<Tag Name="LSH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL SWITCH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[17,'LEVEL SWITCH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="17">
+<![CDATA['LEVEL SWITCH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="LSHH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL SWITCH HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[22,'LEVEL SWITCH HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="22">
+<![CDATA['LEVEL SWITCH HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="LSL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL SWITCH LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'LEVEL SWITCH LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['LEVEL SWITCH LOW']]>
+</Data>
+</Tag>
+<Tag Name="LSLL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL SWITCH LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[20,'LEVEL SWITCH LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="20">
+<![CDATA['LEVEL SWITCH LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="LSM" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL SWITCH MID]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'LEVEL SWITCH MID$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['LEVEL SWITCH MID']]>
+</Data>
+</Tag>
+<Tag Name="LT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[22,'LEVEL TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="22">
+<![CDATA['LEVEL TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="LT_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL TRANSMITTER HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[27,'LEVEL TRANSMITTER HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="27">
+<![CDATA['LEVEL TRANSMITTER HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="LT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[21,'LEVEL TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="21">
+<![CDATA['LEVEL TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="LT_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LEVEL TRANSMITTER LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[25,'LEVEL TRANSMITTER LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="25">
+<![CDATA['LEVEL TRANSMITTER LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="M" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MOTOR STARTER COIL]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'MOTOR STARTER COIL$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['MOTOR STARTER COIL']]>
+</Data>
+</Tag>
+<Tag Name="MCY" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MOTOR STARTER AUXILIARY]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[23,'MOTOR STARTER AUXILIARY$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="23">
+<![CDATA['MOTOR STARTER AUXILIARY']]>
+</Data>
+</Tag>
+<Tag Name="MTS" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[MOTION SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'MOTION SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['MOTION SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="NO" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[NO TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[2,'NO$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="2">
+<![CDATA['NO']]>
+</Data>
+</Tag>
+<Tag Name="OC" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OVER CAPACITY]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'OVER CAPACITY$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['OVER CAPACITY']]>
+</Data>
+</Tag>
+<Tag Name="OFF" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OFF TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[3,'OFF$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="3">
+<![CDATA['OFF']]>
+</Data>
+</Tag>
+<Tag Name="OPEN" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[OPEN TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[4,'OPEN$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="4">
+<![CDATA['OPEN']]>
+</Data>
+</Tag>
+<Tag Name="POS" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[POSITION TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[3,'POS$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="3">
+<![CDATA['POS']]>
+</Data>
+</Tag>
+<Tag Name="PS" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[15,'PRESSURE SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="15">
+<![CDATA['PRESSURE SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="PSH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE SWITCH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[20,'PRESSURE SWITCH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="20">
+<![CDATA['PRESSURE SWITCH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="PSL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE SWITCH LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'PRESSURE SWITCH LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['PRESSURE SWITCH LOW']]>
+</Data>
+</Tag>
+<Tag Name="PT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[25,'PRESSURE TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="25">
+<![CDATA['PRESSURE TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="PT_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE TRANSMITTER HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[30,'PRESSURE TRANSMITTER HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="30">
+<![CDATA['PRESSURE TRANSMITTER HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="PT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[24,'PRESSURE TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="24">
+<![CDATA['PRESSURE TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="PT_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PRESSURE TRANSMITTER LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[28,'PRESSURE TRANSMITTER LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="28">
+<![CDATA['PRESSURE TRANSMITTER LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="PULSE" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PULSE TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'PULSE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['PULSE']]>
+</Data>
+</Tag>
+<Tag Name="PWR" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[CONTROL POWER]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'CONTROL POWER$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['CONTROL POWER']]>
+</Data>
+</Tag>
+<Tag Name="RESET" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[RESET TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'RESET$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['RESET']]>
+</Data>
+</Tag>
+<Tag Name="ROC_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[RATE OF CHANGE HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'RATE OF CHANGE HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['RATE OF CHANGE HIGH']]>
+</Data>
+</Tag>
+<Tag Name="ROC_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[RAIT OF CHANGE LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'RATE OF CHANGE LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['RATE OF CHANGE LOW']]>
+</Data>
+</Tag>
+<Tag Name="SD" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SLOW DISCHARGE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'SLOW DISCHARGE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['SLOW DISCHARGE']]>
+</Data>
+</Tag>
+<Tag Name="SEQ_RST" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SEQUENCE RESET TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'SEQUENCE RESET$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['SEQUENCE RESET']]>
+</Data>
+</Tag>
+<Tag Name="SF" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SLOW FILL]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[9,'SLOW FILL$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="9">
+<![CDATA['SLOW FILL']]>
+</Data>
+</Tag>
+<Tag Name="SPEED" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SPEED TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[5,'SPEED$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="5">
+<![CDATA['SPEED']]>
+</Data>
+</Tag>
+<Tag Name="SS" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SAFETY SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[12,'SPEED SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="12">
+<![CDATA['SPEED SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="STR_CMD" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[START COMMANT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'START COMMAND$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['START COMMAND']]>
+</Data>
+</Tag>
+<Tag Name="STR_FBK" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[START FEEDBACK]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'START FEEDBACK$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['START FEEDBACK']]>
+</Data>
+</Tag>
+<Tag Name="THRU" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TRHU TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[4,'THRU$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="4">
+<![CDATA['THRU']]>
+</Data>
+</Tag>
+<Tag Name="TOO_LONG_TO_CONVEY" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TOO LONG TO CONVEY]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'TOO LONG TO CONVEY$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['TOO LONG TO CONVEY']]>
+</Data>
+</Tag>
+<Tag Name="TOO_LONG_TO_FILL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TOO LONG TO FILL]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'TOO LONG TO FILL$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['TOO LONG TO FILL']]>
+</Data>
+</Tag>
+<Tag Name="TOR" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TOLERANCE OUT OF RANGE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[22,'TOLERANCE OUT OF RANGE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="22">
+<![CDATA['TOLERANCE OUT OF RANGE']]>
+</Data>
+</Tag>
+<Tag Name="TSH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE SWITCH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[23,'TEMPERATURE SWITCH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="23">
+<![CDATA['TEMPERATURE SWITCH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="TSL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE SWITCH LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[22,'TEMPERATURE SWITCH LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="22">
+<![CDATA['TEMPERATURE SWITCH LOW']]>
+</Data>
+</Tag>
+<Tag Name="TT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[28,'TEMPERATURE TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="28">
+<![CDATA['TEMPERATURE TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="TT_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE TRANSMITTER HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[33,'TEMPERATURE TRANSMITTER HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="33">
+<![CDATA['TEMPERATURE TRANSMITTER HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="TT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[27,'TEMPERATURE TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="27">
+<![CDATA['TEMPERATURE TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="TT_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[TEMPERATURE TRANSMITTER LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[31,'TEMPERATURE TRANSMITTER LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="31">
+<![CDATA['TEMPERATURE TRANSMITTER LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="VAC" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VAC TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[3,'VAC$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="3">
+<![CDATA['VAC']]>
+</Data>
+</Tag>
+<Tag Name="VBT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VIBRATION TRANSMITTER HIGHT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[26,'VIBRATION TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="26">
+<![CDATA['VIBRATION TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="VBT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VIBRATION TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[25,'VIBRATION TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="25">
+<![CDATA['VIBRATION TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="VFD_FLT" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VFD FAULT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[9,'VFD FAULT$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="9">
+<![CDATA['VFD FAULT']]>
+</Data>
+</Tag>
+<Tag Name="VIB" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VIBRATOR]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[8,'VIBRATOR$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="8">
+<![CDATA['VIBRATOR']]>
+</Data>
+</Tag>
+<Tag Name="VSH" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM SWITCH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[18,'VACUUM SWITCH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="18">
+<![CDATA['VACUUM SWITCH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="VSL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM SWITCH LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[17,'VACUUM SWITCH LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="17">
+<![CDATA['VACUUM SWITCH LOW']]>
+</Data>
+</Tag>
+<Tag Name="VT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM TRANSMITTER HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[23,'VACUUM TRANSMITTER HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="23">
+<![CDATA['VACUUM TRANSMITTER HIGH']]>
+</Data>
+</Tag>
+<Tag Name="VT_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM TRANSMITTER HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[28,'VACUUM TRANSMITTER HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="28">
+<![CDATA['VACUUM TRANSMITTER HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="VT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM TRANSMITTER LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[22,'VACUUM TRANSMITTER LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="22">
+<![CDATA['VACUUM TRANSMITTER LOW']]>
+</Data>
+</Tag>
+<Tag Name="VT_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[VACUUM TRANSMITTER  LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[26,'VACUUM TRANSMITTER LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="26">
+<![CDATA['VACUUM TRANSMITTER LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="WT_HI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[WEIGHT HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[11,'WEIGHT HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="11">
+<![CDATA['WEIGHT HIGH']]>
+</Data>
+</Tag>
+<Tag Name="WT_HIHI" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[WEIGHT HIGH HIGH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[16,'WEIGHT HIGH HIGH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="16">
+<![CDATA['WEIGHT HIGH HIGH']]>
+</Data>
+</Tag>
+<Tag Name="WT_LO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[WEIGHT LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[10,'WEIGHT LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="10">
+<![CDATA['WEIGHT LOW']]>
+</Data>
+</Tag>
+<Tag Name="WT_LOLO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[WEIGHT LOW LOW]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'WEIGHT LOW LOW$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['WEIGHT LOW LOW']]>
+</Data>
+</Tag>
+<Tag Name="YES" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[YES TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[3,'YES$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00']]]>
+</Data>
+<Data Format="String" Length="3">
+<![CDATA['YES']]>
+</Data>
+</Tag>
+<Tag Name="ZEROTOL" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[ZERO TOLERANCE]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[14,'ZERO TOLERANCE$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="14">
+<![CDATA['ZERO TOLERANCE']]>
+</Data>
+</Tag>
+<Tag Name="ZSC" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LIMIT SWITCH CLOSED TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'LIMIT SWITCH CLOSED$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['LIMIT SWITCH CLOSED']]>
+</Data>
+</Tag>
+<Tag Name="ZSD" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LIMIT SWITCH DIVERT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[19,'LIMIT SWITCH DIVERT$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="19">
+<![CDATA['LIMIT SWITCH DIVERT']]>
+</Data>
+</Tag>
+<Tag Name="ZSO" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LIMIT SWITCH OPEN TEXT]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[17,'LIMIT SWITCH OPEN$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="17">
+<![CDATA['LIMIT SWITCH OPEN']]>
+</Data>
+</Tag>
+<Tag Name="ZSP" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PROX SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[11,'PROX SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="11">
+<![CDATA['PROX SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="ZSS" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SAFETY SWITCH]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[13,'SAFETY SWITCH$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="13">
+<![CDATA['SAFETY SWITCH']]>
+</Data>
+</Tag>
+<Tag Name="ZST" TagType="Base" DataType="STRING_50" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[LIMIT SWITCH THRU]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[17,'LIMIT SWITCH THRU$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+					]]]>
+</Data>
+<Data Format="String" Length="17">
+<![CDATA['LIMIT SWITCH THRU']]>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MAINROUTINE" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[NOP();]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>
