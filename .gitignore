@@ -33,12 +33,6 @@ build/
 *.key
 *.pfx
 *.p12
-*password*
-*passwords*
-*credential*
-*credentials*
-*login*
-*logins*
 
 # Known sensitive workbook
 **/1100###### Customer HMI Logins.xlsx
