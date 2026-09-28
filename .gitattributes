@@ -1,0 +1,25 @@
+# Normalize text line endings in Git
+* text=auto
+
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.L5X text
+*.L5K text
+*.xml text
+*.csv text
+
+# Binary / office formats
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.xlsm binary
+*.pdf binary
+*.vsd binary
+*.vsdx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
