@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="0" positionY="0" securityCode="*" backColor="#475778" titleBar="false" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="false" size="specifySizeInPixels" width="1024" height="768" displayNumber="0" disableInitialInputFocus="false" startupMacro="zSCREEN_CLEAN" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <interlockedButton name="InterlockedPushButton2" height="100" width="100" left="924" top="668" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+        <states>
+            <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="2" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="2" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+        </states>
+        <animations>
+            <animateVisibility expression="zSPG_SCREEN_CLEAN = 1" expressionTrueState="visible"/>
+        </animations>
+        <connections>
+            <connection name="Value" expression="{zSPG_SCREEN_CLEAN}"/>
+        </connections>
+    </interlockedButton>
+    <interlockedButton name="InterlockedPushButton4" height="100" width="100" left="0" top="0" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+        <states>
+            <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="1" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="1" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+        </states>
+        <animations>
+            <animateVisibility expression="zSPG_SCREEN_CLEAN = 0" expressionTrueState="visible"/>
+        </animations>
+        <connections>
+            <connection name="Value" expression="{zSPG_SCREEN_CLEAN}"/>
+        </connections>
+    </interlockedButton>
+    <closeButton name="CloseDisplayButton3" height="60" width="200" left="389" top="688" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="14" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+        <animations>
+            <animateVisibility expression="zSPG_SCREEN_CLEAN = 0" expressionTrueState="visible"/>
+        </animations>
+    </closeButton>
+    <text name="Text2" height="330" width="800" left="125" top="210" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption=" Screen cleaning instructions:&#xA;&#xA; 1. Clean the blank area of the screen. When finished, press the #1 button&#xA;     if it has not already been pressed.&#xA;&#xA; 2. Continue this sequence by pressing the #2 button then the #3 button&#xA;     and the &quot;CLOSE&quot; button apears.&#xA;&#xA;&#xA;&#xA;&#xA;&#xA;&#xA; 3. When finished, the &quot;CLOSE&quot; button should now be visible to exit this screen.&#xA;&#xA; NOTE:  Cleaning should be done with a soft, damp cloth using only warm water with mild detergent/soap. &#xA;"/>
+    <interlockedButton name="InterlockedPushButton1" height="100" width="100" left="439" top="350" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+        <states>
+            <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="3" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="47" bold="false" italic="false" underline="false" strikethrough="false" caption="3" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+        </states>
+        <animations>
+            <animateVisibility expression="zSPG_SCREEN_CLEAN = 2" expressionTrueState="visible"/>
+        </animations>
+        <connections>
+            <connection name="Value" expression="{zSPG_SCREEN_CLEAN}"/>
+        </connections>
+    </interlockedButton>
+    <image name="Image1" height="34" width="140" left="864" top="21" visible="true" wallpaper="false" isReferenceObject="false" imageBackStyle="transparent" imageBackColor="white" imageColor="#475778" imageBlink="false" description="" imageName="Coperion_white_no_tagline"/>
+    <image name="Image3" height="34" width="140" left="20" top="714" visible="true" wallpaper="false" isReferenceObject="false" imageBackStyle="transparent" imageBackColor="white" imageColor="#475778" imageBlink="false" description="" imageName="Coperion_white_no_tagline"/>
+</gfx>

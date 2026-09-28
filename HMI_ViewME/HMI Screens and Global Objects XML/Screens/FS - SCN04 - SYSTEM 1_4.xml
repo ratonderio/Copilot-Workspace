@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="replace" securityCode="*" backColor="silver" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="true" width="1024" height="768" displayNumber="1" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <group name="DateTime" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.DateTime">
+        <rectangle name="Polygon3" height="20" width="155" left="0" top="62" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Polygon3" backStyle="transparent" backColor="black" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="Grp_TimeDate2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Grp_TimeDate2">
+            <text name="Time2" height="19" width="67" left="3" top="63" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Time2" backStyle="transparent" backColor="black" foreColor="#A0A0A4" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:2 system\Hour ZEROFILL DP:0*/:/*N:2 system\Minute ZEROFILL DP:0*/:/*N:2 system\Second ZEROFILL DP:0*/"/>
+            <text name="Date2" height="19" width="81" left="73" top="63" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Date2" backStyle="transparent" backColor="black" foreColor="#A0A0A4" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:2 system\Month ZEROFILL DP:0*///*N:2 system\DayOfMonth ZEROFILL DP:0*///*N:4 system\Year ZEROFILL DP:0*/"/>
+        </group>
+    </group>
+    <group name="SSTopMenu" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.SSTopMenu">
+        <rectangle name="Polygon2" height="62" width="1024" left="0" top="0" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Polygon2" backStyle="solid" backColor="#475778" foreColor="#475778" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <image name="Image4" height="34" width="140" left="576" top="14" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Image4" imageBackStyle="transparent" imageBackColor="white" imageColor="white" imageBlink="false" description="" imageName="Coperion_white_no_tagline"/>
+        <group name="Group6" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Group6">
+            <group name="Group4" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Group4">
+                <gotoButton name="Btn_Goto_Current_Alarms2" height="60" width="100" left="823" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Btn_Goto_Current_Alarms2" audio="true" backColor="#C00000" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#3F3F3F" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="1024x768 - PV15in [CURRENT ALARM]" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </gotoButton>
+                <multistateIndicator name="Msi_Current_Alarms2" height="60" width="100" left="823" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Msi_Current_Alarms2" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="4">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CURRENT&#xA;ALARMS" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="red" borderColor="#3F3F3F" patternColor="#F00000" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CURRENT&#xA;ALARMS" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CURRENT&#xA;ALARMS" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CURRENT&#xA;ALARMS" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_#2.ALARMS_PRESENT} + {[#1]zz_SCREEN_#2.ALARMS_ACKNOWLEDGED}*2"/>
+                    </connections>
+                </multistateIndicator>
+            </group>
+            <group name="Group5" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Group5">
+                <gotoButton name="Btn_Goto_Login1" height="60" width="100" left="723" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Btn_Goto_Login1" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="LOGIN&#xA; " color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </gotoButton>
+                <stringDisplay name="StringDisplay1" height="20" width="96" left="725" top="31" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.StringDisplay1" backColor="navy" backStyle="transparent" borderColor="navy" borderStyle="none" borderUsesBackColor="true" borderWidth="8" foreColor="black" alignment="middleCenter" blink="false" wordWrap="true" patternColor="white" patternStyle="none" description="" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="If system\User=&quot;DEFAULT&quot; Then &quot;Public&quot; Else system\User"/>
+                    </connections>
+                </stringDisplay>
+            </group>
+            <group name="Group2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Group2">
+                <momentaryButton name="Btn_M_Alarm_Reset2" height="60" width="100" left="923" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Btn_M_Alarm_Reset2" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="250" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Value" expression="{[#1]zz_SCREEN_#2.Alarm_RESETAck_PB}"/>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_#2.Alarms_Present}"/>
+                    </connections>
+                </momentaryButton>
+                <multistateIndicator name="Msi_Current_Alarms1" height="60" width="100" left="923" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Msi_Current_Alarms1" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="4">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="red" borderColor="#3F3F3F" patternColor="#F00000" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="ALARM&#xA;RESET" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_#2.ALARMS_PRESENT} + {[#1]zz_SCREEN_#2.ALARMS_ACKNOWLEDGED}*2"/>
+                    </connections>
+                </multistateIndicator>
+            </group>
+        </group>
+        <stringDisplay name="ScreenNameDisplay1" height="60" width="450" left="121" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.ScreenNameDisplay1" backColor="#475778" backStyle="transparent" borderColor="navy" borderStyle="none" borderUsesBackColor="true" borderWidth="1" foreColor="white" alignment="middleCenter" blink="false" wordWrap="true" patternColor="white" patternStyle="none" description="" fontFamily="Arial" fontSize="21" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <connections>
+                <connection name="Value" expression="{[#1]zz_SCREEN_#2.Name_Long}"/>
+            </connections>
+        </stringDisplay>
+        <group name="Group1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Group1">
+            <gotoButton name="Btn_Goto_Current_Alarms3" height="60" width="100" left="1" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Btn_Goto_Current_Alarms3" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="1024x768 - PV15in [SYSTEM STATUS]" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM&#xA;STATUS" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <multistateIndicator name="Msi_Current_Alarms3" height="60" width="100" left="1" top="1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Msi_Current_Alarms3" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM&#xA;STATUS" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="red" borderColor="#3F3F3F" patternColor="#F00000" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM&#xA;STATUS" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <connections>
+                    <connection name="Indicator" expression="{[#1]zz_SYSTEM_STATUS}"/>
+                </connections>
+            </multistateIndicator>
+            <text name="Text65" height="16" width="219" left="104" top="45" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - NAV.Text65" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="8" bold="false" italic="false" underline="false" strikethrough="false" caption="&lt;-- Aminated by: zz_SYSTEM_STATUS"/>
+        </group>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value="SPG_PLC01"/>
+            <parameter name="#2" description="Screen Number" value="4"/>
+        </parameters>
+    </group>
+    <group name="SCNMenu" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.SCNMenu">
+        <rectangle name="Polygon4" height="62" width="1024" left="0" top="706" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Polygon1" backStyle="solid" backColor="#475778" foreColor="#475778" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="Group3" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group7">
+            <panel name="Panel1" height="60" width="102" left="2" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel2" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel3" height="60" width="102" left="920" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel21" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel4" height="60" width="102" left="104" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel22" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel5" height="60" width="102" left="206" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel23" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel6" height="60" width="102" left="308" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel24" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel7" height="60" width="102" left="410" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel25" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel8" height="60" width="102" left="512" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel26" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel9" height="60" width="102" left="614" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel27" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel10" height="60" width="102" left="716" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel28" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <panel name="Panel11" height="60" width="102" left="818" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Panel29" backStyle="solid" patternStyle="none" backColor="silver" patternColor="white" blink="false" description="" borderColor="#A0A0A4" borderStyle="raised" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        </group>
+        <gotoButton name="NAV_Goto_GlobalCfg1" height="60" width="102" left="920" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_GlobalCfg2" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="1024x768 - PV15in [GLOBAL CFG]" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="GLOBAL&#xA;CONFIG" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+        </gotoButton>
+        <maintainedButton name="PB_Mntd_HOAViewEn2" height="60" width="102" left="818" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.PB_Mntd_HOAViewEn1" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA VIEW&#xA;ENABLE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="HOA VIEW&#xA;ENABLE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_ENABLE}"/>
+            </connections>
+        </maintainedButton>
+        <group name="Group8" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group9">
+            <momentaryButton name="PB_Mtry_HoaAllAuto2" height="60" width="102" left="716" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.PB_Mtry_HoaAllAuto1" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="1000" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="#0088C8" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="HOA&#xA;All to Auto" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="HOA&#xA;All to Auto" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <connections>
+                    <connection name="Value" expression="{[#1]zz_SCREEN_#2.HOA_ALLTOAUTO_PB}"/>
+                    <connection name="Indicator" expression="{[#1]zz_SCREEN_#2.HOA_NotAllAuto}"/>
+                </connections>
+            </momentaryButton>
+            <gotoButton name="NAV_Goto_Login2" height="60" width="102" left="716" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_Login1" audio="true" backColor="#0000C0" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#3F3F3F" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="HOA&#xA;All to Auto" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="NOT CurrentUserHasCode( E )" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <multistateIndicator name="MultistateIndicator2" height="60" width="102" left="716" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.MultistateIndicator1" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA&#xA;ALL TO AUTO" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="HOA&#xA;ALL TO AUTO" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <connections>
+                    <connection name="Indicator" expression="{[#1]zz_SCREEN_#2.HOA_NotAllAuto}"/>
+                </connections>
+            </multistateIndicator>
+        </group>
+        <group name="Group12" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group69">
+            <gotoButton name="NAV_Goto_System5" height="60" width="102" left="2" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_System31" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="FS - SCN00 - GLOBAL" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SCN1" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <group name="Group11" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group68">
+                <multistateIndicator name="IND_MtSt_System3" height="60" width="102" left="2" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.IND_MtSt_System30" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="8">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="4" value="4" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="5" value="5" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="6" value="6" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="7" value="7" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_Global.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_Global.HOA_NotAllAuto} + {[#1]zz_SCREEN_Global.ALARMS_PRESENT}*2 + {[#1]zz_SCREEN_Global.ALARMS_ACKNOWLEDGED}*4"/>
+                    </connections>
+                </multistateIndicator>
+                <text name="Text5" height="14" width="28" left="73" top="752" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Text43" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="8" bold="false" italic="true" underline="false" strikethrough="false" caption="GLBL"/>
+            </group>
+        </group>
+        <group name="Group15" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group15">
+            <gotoButton name="NAV_Goto_System2" height="60" width="102" left="104" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_System2" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="FS - SCN01 - SYSTEM 1_1" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SCN1" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <group name="Group10" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group10">
+                <multistateIndicator name="IND_MtSt_System4" height="60" width="102" left="104" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.IND_MtSt_System4" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="8">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="4" value="4" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="5" value="5" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="6" value="6" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="7" value="7" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_1.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_1.HOA_NotAllAuto} + {[#1]zz_SCREEN_1.ALARMS_PRESENT}*2 + {[#1]zz_SCREEN_1.ALARMS_ACKNOWLEDGED}*4"/>
+                    </connections>
+                </multistateIndicator>
+                <text name="Text1" height="14" width="28" left="175" top="752" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Text1" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="8" bold="false" italic="true" underline="false" strikethrough="false" caption="SCN1"/>
+            </group>
+        </group>
+        <group name="Group17" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group17">
+            <gotoButton name="NAV_Goto_System3" height="60" width="102" left="206" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_System3" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="FS - SCN02 - SYSTEM 1_2" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SCN2" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <group name="Group16" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group16">
+                <multistateIndicator name="IND_MtSt_System5" height="60" width="102" left="206" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.IND_MtSt_System5" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="8">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="4" value="4" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="5" value="5" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="6" value="6" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="7" value="7" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_2.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_2.HOA_NotAllAuto} + {[#1]zz_SCREEN_2.ALARMS_PRESENT}*2 + {[#1]zz_SCREEN_2.ALARMS_ACKNOWLEDGED}*4"/>
+                    </connections>
+                </multistateIndicator>
+                <text name="Text2" height="14" width="28" left="277" top="752" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Text2" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="8" bold="false" italic="true" underline="false" strikethrough="false" caption="SCN2"/>
+            </group>
+        </group>
+        <group name="Group19" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group19">
+            <gotoButton name="NAV_Goto_System6" height="60" width="102" left="308" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_System6" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="FS - SCN03 - SYSTEM 1_3" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SCN3" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <group name="Group18" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group18">
+                <multistateIndicator name="IND_MtSt_System6" height="60" width="102" left="308" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.IND_MtSt_System6" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="8">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="4" value="4" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="5" value="5" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="6" value="6" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="7" value="7" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_3.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_3.HOA_NotAllAuto} + {[#1]zz_SCREEN_3.ALARMS_PRESENT}*2 + {[#1]zz_SCREEN_3.ALARMS_ACKNOWLEDGED}*4"/>
+                    </connections>
+                </multistateIndicator>
+                <text name="Text3" height="14" width="28" left="379" top="752" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="8" bold="false" italic="true" underline="false" strikethrough="false" caption="SCN3"/>
+            </group>
+        </group>
+        <group name="Group21" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group21">
+            <gotoButton name="NAV_Goto_System7" height="60" width="102" left="410" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.NAV_Goto_System7" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="FS - SCN04 - SYSTEM 1_4" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SCN4" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </gotoButton>
+            <group name="Group20" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Group20">
+                <multistateIndicator name="IND_MtSt_System7" height="60" width="102" left="410" top="708" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.IND_MtSt_System7" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="8">
+                    <states>
+                        <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" value="1" backColor="yellow" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="2" value="2" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="3" value="3" backColor="red" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="4" value="4" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="5" value="5" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="6" value="6" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="7" value="7" backColor="#FF6800" borderColor="#3F3F3F" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]zz_SCREEN_4.Name_Short}*/" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <connections>
+                        <connection name="Indicator" expression="{[#1]zz_SCREEN_4.HOA_NotAllAuto} + {[#1]zz_SCREEN_4.ALARMS_PRESENT}*2 + {[#1]zz_SCREEN_4.ALARMS_ACKNOWLEDGED}*4"/>
+                    </connections>
+                </multistateIndicator>
+                <text name="Text4" height="14" width="28" left="481" top="752" visible="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - 15in Menu - SCN.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="8" bold="false" italic="true" underline="false" strikethrough="false" caption="SCN4"/>
+            </group>
+        </group>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value="SPG_PLC01"/>
+            <parameter name="#2" description="Screen Number" value="4"/>
+        </parameters>
+    </group>
+</gfx>

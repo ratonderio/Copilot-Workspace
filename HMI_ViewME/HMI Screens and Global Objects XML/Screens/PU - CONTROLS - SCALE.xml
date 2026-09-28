@@ -1,0 +1,915 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="true" positionX="350" positionY="100" securityCode="*" backColor="#475778" titleBar="false" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="true" size="specifySizeInPixels" width="374" height="650" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <group name="ParametersSet" visible="true" wallpaper="false" isReferenceObject="false">
+        <group name="Target_Weight2" visible="true" isReferenceObject="false">
+            <text name="Text42" height="16" width="229" left="37" top="145" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text43" height="16" width="133" left="25" top="145" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="DELIVERED WEIGHT "/>
+            <group name="BoxStyleIndicator" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+                <rectangle name="Polygon28" height="40" width="95" left="255" top="135" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text38" height="24" width="48" left="255" top="142" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text46" height="24" width="46" left="304" top="142" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="DINT/REAL Number" value="#12.WT.Net"/>
+                    <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Preact1_SP2" visible="true" isReferenceObject="false">
+            <text name="Text47" height="16" width="229" left="37" top="189" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text48" height="16" width="157" left="25" top="189" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="FAST TO SLOW WEIGHT"/>
+            <group name="BoxStyleIndicator1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+                <rectangle name="Polygon1" height="40" width="95" left="255" top="179" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text63" height="24" width="48" left="255" top="186" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text64" height="24" width="46" left="304" top="186" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="DINT/REAL Number" value="#12.PREACTS[0].WT_Diff"/>
+                    <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Preact2_SP2" visible="true" isReferenceObject="false">
+            <text name="Text51" height="16" width="229" left="37" top="233" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text52" height="16" width="159" left="25" top="233" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SLOW TO STOP WEIGHT"/>
+            <group name="BoxStyleIndicator2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+                <rectangle name="Polygon2" height="40" width="95" left="255" top="223" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text65" height="24" width="48" left="255" top="230" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text66" height="24" width="46" left="304" top="230" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="DINT/REAL Number" value="#12.PREACTS[1].WT_Diff"/>
+                    <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="High_Tol_SP2" visible="true" isReferenceObject="false">
+            <text name="Text55" height="16" width="229" left="37" top="277" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text56" height="16" width="171" left="25" top="277" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HIGH TOLERANCE WEIGHT"/>
+            <group name="BoxStyleIndicator3" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+                <rectangle name="Polygon3" height="40" width="95" left="255" top="267" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text67" height="24" width="48" left="255" top="274" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text68" height="24" width="46" left="304" top="274" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="DINT/REAL Number" value="#12.WT.High_Tol_WT"/>
+                    <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Low_Tol_SP2" visible="true" isReferenceObject="false">
+            <text name="Text59" height="16" width="229" left="37" top="321" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text60" height="16" width="170" left="25" top="321" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="LOW TOLERANCE WEIGHT"/>
+            <group name="BoxStyleIndicator4" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+                <rectangle name="Polygon4" height="40" width="95" left="255" top="311" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text69" height="24" width="48" left="255" top="318" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text70" height="24" width="46" left="304" top="318" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="DINT/REAL Number" value="#12.WT.Low_Tol_WT"/>
+                    <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <animations>
+            <animateVisibility expression="{[#1]#2.STATES.0} OR {[#1]#2.STATES.1}" expressionTrueState="invisible"/>
+        </animations>
+    </group>
+    <panel name="Panel1" height="650" width="374" left="0" top="0" visible="true" wallpaper="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="black" patternColor="white" blink="false" description="" borderColor="navy" borderStyle="line" borderWidth="2" borderUsesBackColor="true" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <closeButton name="CloseDisplayButton1" height="60" width="370" left="2" top="588" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+    <text name="SequenceTitle" height="23" width="370" left="2" top="16" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="14" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#13}*/"/>
+    <group name="SetParameters" visible="true" wallpaper="false" isReferenceObject="false">
+        <group name="Target_Weight" visible="true" isReferenceObject="false">
+            <text name="Text2" height="16" width="229" left="37" top="145" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text5" height="16" width="113" left="25" top="145" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="TARGET WEIGHT "/>
+            <group name="SetpointIndicatorPU" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.SetpointIndicatorPU">
+                <numericInputEnable name="NumericInputEnable6" height="40" width="95" left="255" top="135" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NumericInputEnable1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <connections>
+                        <connection name="Value" expression="{[#101]#102}"/>
+                        <connection name="Minimum" expression="{#103}"/>
+                        <connection name="Maximum" expression="{#104}"/>
+                    </connections>
+                </numericInputEnable>
+                <gotoButton name="NAV_Goto_Login6" height="40" width="95" left="255" top="135" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NAV_Goto_Login1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+                <text name="Text1" height="24" width="48" left="255" top="143" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text21" height="24" width="46" left="304" top="143" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="Setpoint Tag (PLC Tag)" value="#12.WT.Target"/>
+                    <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value="{zSPG_0}"/>
+                    <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value="{zSPG_9999}"/>
+                    <parameter name="#105" description="Setpoint Unit (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Preact1_SP" visible="true" isReferenceObject="false">
+            <text name="Text3" height="16" width="229" left="37" top="189" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text7" height="16" width="157" left="25" top="189" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="FAST TO SLOW PREACT"/>
+            <group name="SetpointIndicatorPU1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.SetpointIndicatorPU">
+                <numericInputEnable name="NumericInputEnable7" height="40" width="95" left="255" top="179" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NumericInputEnable1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <connections>
+                        <connection name="Value" expression="{[#101]#102}"/>
+                        <connection name="Minimum" expression="{#103}"/>
+                        <connection name="Maximum" expression="{#104}"/>
+                    </connections>
+                </numericInputEnable>
+                <gotoButton name="NAV_Goto_Login7" height="40" width="95" left="255" top="179" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NAV_Goto_Login1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+                <text name="Text22" height="24" width="48" left="255" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text23" height="24" width="46" left="304" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="Setpoint Tag (PLC Tag)" value="#12.PREACTS[0].SP"/>
+                    <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value="{zSPG_0}"/>
+                    <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value="{zSPG_999}"/>
+                    <parameter name="#105" description="Setpoint Unit (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Preact2_SP" visible="true" isReferenceObject="false">
+            <text name="Text8" height="16" width="229" left="37" top="233" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text11" height="16" width="159" left="25" top="233" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="SLOW TO STOP PREACT"/>
+            <group name="SetpointIndicatorPU2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.SetpointIndicatorPU">
+                <numericInputEnable name="NumericInputEnable8" height="40" width="95" left="255" top="223" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NumericInputEnable1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <connections>
+                        <connection name="Value" expression="{[#101]#102}"/>
+                        <connection name="Minimum" expression="{#103}"/>
+                        <connection name="Maximum" expression="{#104}"/>
+                    </connections>
+                </numericInputEnable>
+                <gotoButton name="NAV_Goto_Login8" height="40" width="95" left="255" top="223" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NAV_Goto_Login1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+                <text name="Text24" height="24" width="48" left="255" top="231" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text26" height="24" width="46" left="304" top="231" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="Setpoint Tag (PLC Tag)" value="#12.PREACTS[1].SP"/>
+                    <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value="{zSPG_0}"/>
+                    <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value="{zSPG_999}"/>
+                    <parameter name="#105" description="Setpoint Unit (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="High_Tol_SP" visible="true" isReferenceObject="false">
+            <text name="Text12" height="16" width="229" left="37" top="277" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text15" height="16" width="184" left="25" top="277" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HIGH TOLERANCE SETPOINT"/>
+            <group name="SetpointIndicatorPU3" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.SetpointIndicatorPU">
+                <numericInputEnable name="NumericInputEnable9" height="40" width="95" left="255" top="267" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NumericInputEnable1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <connections>
+                        <connection name="Value" expression="{[#101]#102}"/>
+                        <connection name="Minimum" expression="{#103}"/>
+                        <connection name="Maximum" expression="{#104}"/>
+                    </connections>
+                </numericInputEnable>
+                <gotoButton name="NAV_Goto_Login9" height="40" width="95" left="255" top="267" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NAV_Goto_Login1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+                <text name="Text27" height="24" width="48" left="255" top="275" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text28" height="24" width="46" left="304" top="275" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="Setpoint Tag (PLC Tag)" value="#12.WT.High_Tol_SP"/>
+                    <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value="{zSPG_0}"/>
+                    <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value="{zSPG_999}"/>
+                    <parameter name="#105" description="Setpoint Unit (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <group name="Low_Tol_SP" visible="true" isReferenceObject="false">
+            <text name="Text16" height="16" width="229" left="37" top="321" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+            <text name="Text20" height="16" width="183" left="25" top="321" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="LOW TOLERANCE SETPOINT"/>
+            <group name="SetpointIndicatorPU4" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.SetpointIndicatorPU">
+                <numericInputEnable name="NumericInputEnable10" height="40" width="95" left="255" top="311" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NumericInputEnable1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <connections>
+                        <connection name="Value" expression="{[#101]#102}"/>
+                        <connection name="Minimum" expression="{#103}"/>
+                        <connection name="Maximum" expression="{#104}"/>
+                    </connections>
+                </numericInputEnable>
+                <gotoButton name="NAV_Goto_Login10" height="40" width="95" left="255" top="311" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.NAV_Goto_Login1" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+                <text name="Text29" height="24" width="48" left="255" top="319" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+                <text name="Text30" height="24" width="46" left="304" top="319" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text4" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+                <parameters>
+                    <parameter name="#101" description="Shortcut" value="#1"/>
+                    <parameter name="#102" description="Setpoint Tag (PLC Tag)" value="#12.WT.Low_Tol_SP"/>
+                    <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value="{zSPG_0}"/>
+                    <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value="{zSPG_999}"/>
+                    <parameter name="#105" description="Setpoint Unit (Literal String)" value="lbs"/>
+                </parameters>
+            </group>
+        </group>
+        <animations>
+            <animateVisibility expression="{[#1]#2.STATES.0} OR {[#1]#2.STATES.1}" expressionTrueState="visible"/>
+        </animations>
+    </group>
+    <group name="Seq_Start_PB" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Start_PB">
+        <gotoButton name="btnButton_Goto_Login20" height="60" width="102" left="78" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login20" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group51" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group51">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__12" height="60" width="102" left="78" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__12" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#105}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__12" height="60" width="102" left="78" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__12" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C ) AND {[#101]#103}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="Group52" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group52">
+            <multistateIndicator name="msiStatus_Start_ggfxA__27" height="60" width="102" left="78" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__27" backStyle="solid" borderStyle="inset" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  START" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Start" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  START" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Start" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+            <multistateIndicator name="msiStatus_Start_ggfxA__28" height="60" width="102" left="78" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__28" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  START" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Start" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  START" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Start" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+        </group>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Start_PB"/>
+            <parameter name="#103" description="PB Availability PLC Tag (SEQ.ENABLED)" value="#2.STATES.0"/>
+            <parameter name="#104" description="Confirmation Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#105" description="Literal String Confirmation Text" value="START SEQUENCE?"/>
+        </parameters>
+    </group>
+    <group name="Seq_Stop_PB" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Stop_PB">
+        <gotoButton name="btnButton_Goto_Login11" height="60" width="102" left="193" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login11" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group33" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group13">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__10" height="60" width="102" left="193" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__10" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#105}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__11" height="60" width="102" left="193" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__11" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C ) AND {[#101]#103}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="Group34" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group31">
+            <multistateIndicator name="msiStatus_Start_ggfxA__25" height="60" width="102" left="193" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__25" backStyle="solid" borderStyle="inset" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  STOP" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Stop" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  STOP" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Stop" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+            <multistateIndicator name="msiStatus_Start_ggfxA__26" height="60" width="102" left="193" top="367" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__26" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="  START" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  STOP" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Stop" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  STOP" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Stop" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+        </group>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Stop_PB"/>
+            <parameter name="#103" description="PB Availability PLC Tag (SEQ.ENABLED)" value="#2.Enabled"/>
+            <parameter name="#104" description="Confirmationg Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#105" description="Literal String Confirmation Text" value="STOP SEQUENCE?"/>
+        </parameters>
+    </group>
+    <group name="StateIndicator" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.StateIndicator">
+        <localMessageDisplay name="LocalMessageDisplay6" height="20" width="250" left="62" top="55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.LocalMessageDisplay6" backColor="#F00000" backStyle="solid" foreColor="white" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" borderColor="white" borderStyle="line" borderUsesBackColor="false" borderWidth="1" patternColor="white" patternStyle="none" blink="false" description="" messageFile="" UseVariableMesssageFile="true" wordWrap="true" alignment="middleCenter" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" UseEchoMessage="false">
+            <animations>
+                <animateVisibility expression="{[#101]#102.STATES.#109} OR {[#101]#102.STATES.#110}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.STATE_WORD}"/>
+                <connection name="Message File" expression="{#111}"/>
+            </connections>
+        </localMessageDisplay>
+        <localMessageDisplay name="LocalMessageDisplay5" height="20" width="250" left="62" top="55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.LocalMessageDisplay5" backColor="lime" backStyle="solid" foreColor="black" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" borderColor="black" borderStyle="line" borderUsesBackColor="false" borderWidth="1" patternColor="white" patternStyle="none" blink="false" description="" messageFile="" UseVariableMesssageFile="true" wordWrap="true" alignment="middleCenter" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" UseEchoMessage="false">
+            <animations>
+                <animateVisibility expression="{[#101]#102.STATES.#107} OR {[#101]#102.STATES.#108}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.STATE_WORD}"/>
+                <connection name="Message File" expression="{#111}"/>
+            </connections>
+        </localMessageDisplay>
+        <localMessageDisplay name="LocalMessageDisplay3" height="20" width="250" left="62" top="55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.LocalMessageDisplay3" backColor="cyan" backStyle="solid" foreColor="black" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" borderColor="black" borderStyle="line" borderUsesBackColor="false" borderWidth="1" patternColor="white" patternStyle="none" blink="false" description="" messageFile="" UseVariableMesssageFile="true" wordWrap="true" alignment="middleCenter" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" UseEchoMessage="false">
+            <animations>
+                <animateVisibility expression="{[#101]#102.STATES.#105} OR {[#101]#102.STATES.#106}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.STATE_WORD}"/>
+                <connection name="Message File" expression="{#111}"/>
+            </connections>
+        </localMessageDisplay>
+        <localMessageDisplay name="LocalMessageDisplay2" height="20" width="250" left="62" top="55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.LocalMessageDisplay2" backColor="#E0E0E0" backStyle="solid" foreColor="black" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" borderColor="black" borderStyle="line" borderUsesBackColor="false" borderWidth="1" patternColor="white" patternStyle="none" blink="false" description="" messageFile="" UseVariableMesssageFile="true" wordWrap="true" alignment="middleCenter" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" UseEchoMessage="false">
+            <animations>
+                <animateVisibility expression="{[#101]#102.STATES.#103} OR {[#101]#102.STATES.#104} OR {[#101]#102.STATES.#105} OR {[#101]#102.STATES.#106} OR {[#101]#102.STATES.#107} OR {[#101]#102.STATES.#108} OR {[#101]#102.STATES.#109} OR {[#101]#102.STATES.#110}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.STATE_WORD}"/>
+                <connection name="Message File" expression="{#111}"/>
+            </connections>
+        </localMessageDisplay>
+        <localMessageDisplay name="LocalMessageDisplay1" height="20" width="250" left="62" top="55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.LocalMessageDisplay1" backColor="#A0A0A4" backStyle="solid" foreColor="#3F3F3F" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" borderColor="black" borderStyle="line" borderUsesBackColor="false" borderWidth="1" patternColor="white" patternStyle="none" blink="false" description="" messageFile="" UseVariableMesssageFile="true" wordWrap="true" alignment="middleCenter" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" UseEchoMessage="false">
+            <animations>
+                <animateVisibility expression="{[#101]#102.STATES.#103} OR {[#101]#102.STATES.#104}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.STATE_WORD}"/>
+                <connection name="Message File" expression="{#111}"/>
+            </connections>
+        </localMessageDisplay>
+        <ellipse name="Ellipse2" height="15" width="15" left="65" top="57" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - State Logic Indicator.Ellipse2" backStyle="solid" backColor="#A0A0A4" foreColor="#3F3F3F" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <animations>
+                <animateColor expression="{[#101]#102.ENABLED}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </ellipse>
+        <parameters>
+            <parameter name="#101" description="SHORTCUT" value="#1"/>
+            <parameter name="#102" description="SEQUENCE PLC TAG" value="#2"/>
+            <parameter name="#103" description="Off State 1 (e.x. 0 or 1)" value="#3"/>
+            <parameter name="#104" description="Off State 2 (e.x. 0 or 1)" value="#4"/>
+            <parameter name="#105" description="Operator State 1 (e.x. 2, 3, 4, etc.)" value="#5"/>
+            <parameter name="#106" description="Operator State 2 (e.x. 2, 3, 4, etc.)" value="#6"/>
+            <parameter name="#107" description="Main Active State 1 (e.x. 2, 3, 4, etc.)" value="#7"/>
+            <parameter name="#108" description="Main Active State 2 (e.x. 2, 3, 4, etc.)" value="#8"/>
+            <parameter name="#109" description="Alarm State 1 (e.x. 2, 3, 4, etc.)" value="#9"/>
+            <parameter name="#110" description="Alarm State 2 (e.x. 2, 3, 4, etc.)" value="#10"/>
+            <parameter name="#111" description="Sequence Local Message File" value="#11"/>
+        </parameters>
+    </group>
+    <group name="Seq_Pause_PB" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Pause_PB">
+        <gotoButton name="btnButton_Goto_Login21" height="60" width="102" left="21" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login21" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group54" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group54">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__13" height="60" width="102" left="21" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__13" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#105}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__13" height="60" width="102" left="21" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__13" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C ) AND {[#101]#103}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="Group55" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group55">
+            <multistateIndicator name="msiStatus_Start_ggfxA__29" height="60" width="102" left="21" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__29" backStyle="solid" borderStyle="inset" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  PAUSE" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Pause" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  PAUSE" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Pause" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+            <multistateIndicator name="msiStatus_Start_ggfxA__30" height="60" width="102" left="21" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__30" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  PAUSE" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Pause" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  PAUSE" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Pause" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+        </group>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Pause_PB"/>
+            <parameter name="#103" description="PB Availability PLC Tag (SEQ.ENABLED)" value="#2.Enabled"/>
+            <parameter name="#104" description="Confirmationg Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#105" description="Literal String Confirmation Text" value="PAUSE SEQUENCE?"/>
+        </parameters>
+    </group>
+    <group name="Seq_Resume_PB" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Resume_PB">
+        <gotoButton name="btnButton_Goto_Login22" height="60" width="102" left="136" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login22" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group57" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group57">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__14" height="60" width="102" left="136" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__14" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#105}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__14" height="60" width="102" left="136" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__14" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#104 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C ) AND {[#101]#103}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="Group58" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group58">
+            <multistateIndicator name="msiStatus_Start_ggfxA__31" height="60" width="102" left="136" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__31" backStyle="solid" borderStyle="inset" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RESUME" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Restart" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RESUME" color="gray" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Restart" alignment="middleRight" backStyle="transparent" color="gray" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+            <multistateIndicator name="msiStatus_Start_ggfxA__32" height="60" width="102" left="136" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__32" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RESUME" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Restart" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RESUME" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="SPG_Restart" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="{[#101]#103}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Indicator" expression="{[#101]#102}"/>
+                </connections>
+            </multistateIndicator>
+        </group>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Resume_PB"/>
+            <parameter name="#103" description="PB Availability PLC Tag (SEQ.ENABLED)" value="#2.Paused"/>
+            <parameter name="#104" description="Confirmationg Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#105" description="Literal String Confirmation Text" value="RESUME SEQUENCE?"/>
+        </parameters>
+    </group>
+    <group name="Target_Weight1" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text4" height="16" width="229" left="37" top="100" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="........................................................."/>
+        <text name="Text6" height="16" width="108" left="25" top="100" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="GROSS WEIGHT "/>
+        <group name="BoxStyleIndicator5" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.BoxStyleIndicator">
+            <rectangle name="Polygon5" height="40" width="95" left="255" top="90" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Polygon28" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="Text9" height="24" width="48" left="255" top="97" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text38" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+            <text name="Text10" height="24" width="46" left="304" top="97" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Setpoints.Text46" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+            <parameters>
+                <parameter name="#101" description="Shortcut" value="#1"/>
+                <parameter name="#102" description="DINT/REAL Number" value="#12.WT.Gross"/>
+                <parameter name="#103" description="Units (Literal String)" value="lbs"/>
+            </parameters>
+        </group>
+    </group>
+    <group name="Seq_Abort_PB1" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Abort_PB1">
+        <gotoButton name="btnButton_Goto_Login17" height="60" width="102" left="193" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login17" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group34">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__23" height="60" width="102" left="193" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__23" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#104}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__23" height="60" width="102" left="193" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__23" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="msiStatus_Start_ggfxA__44" height="60" width="102" left="193" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__44" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  ABORT" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Abort" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  ABORT" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Abort" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <connections>
+                <connection name="Indicator" expression="{[#101]#102}"/>
+            </connections>
+        </multistateIndicator>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Abort_PB"/>
+            <parameter name="#103" description="Confirmation Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#104" description="Literal String Confirmation Text" value="ABORT SCALING?"/>
+        </parameters>
+    </group>
+    <group name="Seq_Accept_PB1" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Accept_PB1">
+        <gotoButton name="btnButton_Goto_Login16" height="60" width="102" left="78" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login16" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group32" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group32">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__19" height="60" width="102" left="78" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__19" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#104}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__19" height="60" width="102" left="78" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__19" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="msiStatus_Start_ggfxA__42" height="60" width="102" left="78" top="434" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__42" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption=" ACCEPT" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Acknowledge" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption=" ACCEPT" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Acknowledge" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <connections>
+                <connection name="Indicator" expression="{[#101]#102}"/>
+            </connections>
+        </multistateIndicator>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Accept_PB"/>
+            <parameter name="#103" description="Confirmation Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#104" description="Literal String Confirmation Text" value="ACCEPT TOLERANCE?"/>
+        </parameters>
+    </group>
+    <group name="Seq_Reset_PB1" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Seq_Reset_PB1">
+        <gotoButton name="btnButton_Goto_Login18" height="60" width="102" left="250" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Goto_Login18" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <group name="Group36" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.Group36">
+            <gotoButton name="btnButton_Confirm_Start_ggfxA__24" height="60" width="102" left="250" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Confirm_Start_ggfxA__24" audio="false" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - LITERAL STRING TEXT" parameterFile="" parameterList="{[#101]#102},{#104}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="visible"/>
+                </animations>
+            </gotoButton>
+            <momentaryButton name="btnButton_Start_ggfxA__24" height="60" width="102" left="250" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.btnButton_Start_ggfxA__24" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="500" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+                <states>
+                    <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                    <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="#A0A0A4" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    </state>
+                </states>
+                <animations>
+                    <animateVisibility expression="#103 = &quot;YES&quot;" expressionTrueState="invisible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#101]#102}"/>
+                </connections>
+            </momentaryButton>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( C )" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="msiStatus_Start_ggfxA__46" height="60" width="102" left="250" top="501" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Control Buttons.msiStatus_Start_ggfxA__46" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" shape="rectangle" triggerType="value" currentStateId="0" captionOnBorder="false" setLastStateId="2">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="ERROR" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Reset" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="#E0E0E0" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="  RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="SPG_Reset" alignment="middleRight" backStyle="transparent" color="black" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <connections>
+                <connection name="Indicator" expression="{[#101]#102}"/>
+            </connections>
+        </multistateIndicator>
+        <parameters>
+            <parameter name="#101" description="Shotcut" value="#1"/>
+            <parameter name="#102" description="PB Value PLC Tag (SEQ.START_PB)" value="#2.Seq_Rst_PB"/>
+            <parameter name="#103" description="Confirmation Required HMI Tag (zSPG_YES)" value="{zSPG_YES}"/>
+            <parameter name="#104" description="Literal String Confirmation Text" value="ARE YOU SURE YOU WANT TO RESET THE SEQUENCE?"/>
+        </parameters>
+    </group>
+</gfx>

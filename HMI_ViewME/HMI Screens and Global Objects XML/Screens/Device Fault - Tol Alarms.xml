@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="170" positionY="70" securityCode="B" backColor="#475778" titleBar="false" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="true" size="specifySizeInPixels" width="420" height="360" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <rectangle name="Polygon2" height="360" width="420" left="0" top="0" visible="true" wallpaper="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="#2E394D" lineStyle="solid" lineWidth="2" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <closeButton name="CloseDisplayButton3" height="60" width="416" left="2" top="298" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+    <group name="DeviceName" visible="true" wallpaper="false" isReferenceObject="false">
+        <stringInputEnable name="StringInputEnable2" height="20" width="416" left="2" top="3" visible="true" isReferenceObject="false" audio="true" backColor="#475778" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="#475778" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="8" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#1]#2_HMI_Info.Name}"/>
+            </connections>
+        </stringInputEnable>
+        <text name="Text15" height="20" width="417" left="2" top="3" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]#2_HMI_Info.Name}*/"/>
+    </group>
+    <group name="DeviceDesc" visible="true" wallpaper="false" isReferenceObject="false">
+        <stringInputEnable name="StringInputEnable1" height="20" width="416" left="2" top="23" visible="true" isReferenceObject="false" audio="true" backColor="#475778" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="#475778" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="8" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#1]#2_HMI_Info.Desc}"/>
+            </connections>
+        </stringInputEnable>
+        <text name="Text14" height="20" width="415" left="2" top="23" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]#2_HMI_Info.Desc}*/"/>
+    </group>
+    <group name="AlarmDescriptionControl1" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AlarmDescriptionControl1">
+        <rectangle name="PolygonAlarm1" height="53" width="410" left="5" top="183" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.PolygonAlarm1" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="StatusAlarm1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.StatusAlarm1">
+            <polyline name="FaultStatusAlarm1" height="25" width="25" left="10" top="197" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.FaultStatusAlarm1" backStyle="solid" backColor="red" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" path="10 221 34 221 22 197 10 221 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.A}" expressionTrueState="visible"/>
+                </animations>
+            </polyline>
+            <rectangle name="AckStatusAlarm1" height="25" width="25" left="10" top="197" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AckStatusAlarm1" backStyle="solid" backColor="#FF8000" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="visible"/>
+                </animations>
+            </rectangle>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm1" height="45" width="53" left="108" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetMaintainedPushButtonAlarm1" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#105}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <text name="TextTagAlarm2" height="19" width="246" left="167" top="214" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.TextTagAlarm2" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#102}*/"/>
+        <group name="ResetAfterAckAlarm1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetAfterAckAlarm1">
+            <rectangle name="ResetPolygonAlarm1" height="45" width="53" left="108" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetPolygonAlarm1" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm1" height="15" width="49" left="110" top="202" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetTextAlarm1" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="AlarmDescription1" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AlarmDescription1">
+            <stringInputEnable name="DescriptionStringInputAlarm1" height="23" width="247" left="165" top="189" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.DescriptionStringInputAlarm1" audio="true" backColor="#E0E0E0" backStyle="transparent" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="40" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{::[#101]Program:HMI_GLOBAL_TEXT.#103}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="TextTagAlarm3" height="19" width="246" left="167" top="191" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.TextTagAlarm3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/"/>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm2" height="45" width="53" left="40" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetMaintainedPushButtonAlarm2" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#104}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <group name="ResetAfterAckAlarm2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetAfterAckAlarm2">
+            <rectangle name="ResetPolygonAlarm2" height="45" width="53" left="40" top="187" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetPolygonAlarm2" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm2" height="15" width="48" left="43" top="202" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetTextAlarm2" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <animations>
+            <animateVisibility expression="({::[#101]Program:HMI_GLOBAL_TEXT.#103}=&quot;&quot;)" expressionTrueState="invisible"/>
+        </animations>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value="#1"/>
+            <parameter name="#102" description="Alarm Tag" value="#3.HITOLALM"/>
+            <parameter name="#103" description="Alarm Description Tag" value="#4"/>
+            <parameter name="#104" description="Alarm Reject PB" value="#5"/>
+            <parameter name="#105" description="Alarm Accept PB" value="#6"/>
+        </parameters>
+    </group>
+    <group name="AlarmDescriptionControl2" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AlarmDescriptionControl1">
+        <rectangle name="PolygonAlarm2" height="53" width="410" left="5" top="239" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.PolygonAlarm1" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="StatusAlarm2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.StatusAlarm1">
+            <polyline name="FaultStatusAlarm2" height="25" width="25" left="10" top="253" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.FaultStatusAlarm1" backStyle="solid" backColor="red" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" path="10 277 34 277 22 253 10 277 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.A}" expressionTrueState="visible"/>
+                </animations>
+            </polyline>
+            <rectangle name="AckStatusAlarm2" height="25" width="25" left="10" top="253" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AckStatusAlarm1" backStyle="solid" backColor="#FF8000" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="visible"/>
+                </animations>
+            </rectangle>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm3" height="45" width="53" left="108" top="243" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetMaintainedPushButtonAlarm1" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#105}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <text name="TextTagAlarm1" height="19" width="246" left="167" top="270" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.TextTagAlarm2" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#102}*/"/>
+        <group name="ResetAfterAckAlarm3" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetAfterAckAlarm1">
+            <rectangle name="ResetPolygonAlarm3" height="45" width="53" left="108" top="243" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetPolygonAlarm1" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm3" height="15" width="49" left="110" top="258" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetTextAlarm1" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="AlarmDescription2" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.AlarmDescription1">
+            <stringInputEnable name="DescriptionStringInputAlarm2" height="23" width="247" left="165" top="245" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.DescriptionStringInputAlarm1" audio="true" backColor="#E0E0E0" backStyle="transparent" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="40" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{::[#101]Program:HMI_GLOBAL_TEXT.#103}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="TextTagAlarm4" height="19" width="246" left="167" top="247" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.TextTagAlarm3" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/"/>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm4" height="45" width="53" left="40" top="243" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetMaintainedPushButtonAlarm2" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#104}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <group name="ResetAfterAckAlarm4" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetAfterAckAlarm2">
+            <rectangle name="ResetPolygonAlarm4" height="45" width="53" left="40" top="243" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetPolygonAlarm2" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm4" height="15" width="48" left="43" top="258" visible="true" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.ResetTextAlarm2" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <animations>
+            <animateVisibility expression="({::[#101]Program:HMI_GLOBAL_TEXT.#103}=&quot;&quot;)" expressionTrueState="invisible"/>
+        </animations>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value="#1"/>
+            <parameter name="#102" description="Alarm Tag" value="#3.LOTOLALM"/>
+            <parameter name="#103" description="Alarm Description Tag" value="#7"/>
+            <parameter name="#104" description="Alarm Reject PB" value="#8"/>
+            <parameter name="#105" description="Alarm Accept PB" value="#9"/>
+        </parameters>
+    </group>
+    <group name="ToleranceIndicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Actual" height="20" width="175" left="8" top="100" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Actual: /*N:8 {[#1]#3.WT.Net} NOFILL DP:1*/ /*LS:0 {#10}*/"/>
+        <text name="HighTol" height="20" width="175" left="235" top="55" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Hi Tol: /*N:8 {[#1]#3.HITOLALM.SP} NOFILL DP:1*/ /*LS:0 {#10}*/"/>
+        <text name="Target" height="20" width="175" left="232" top="100" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Target: /*N:8 {[#1]#3.WT.Target} NOFILL DP:1*/ /*LS:0 {#10}*/"/>
+        <text name="LowTol" height="20" width="175" left="233" top="145" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Lo Tol: /*N:8 {[#1]#3.LOTOLALM.SP} NOFILL DP:1*/ /*LS:0 {#10}*/"/>
+        <group name="BelowTol" visible="true" isReferenceObject="false">
+            <arc name="Ellipse1" height="39" width="130" left="90" top="129" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" lineStyle="solid" lineWidth="3" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.31441105890715" endAngle="4.70790470550987"/>
+            <line name="Line1" height="8" width="9" left="214" top="161" visible="true" isReferenceObject="false" line="215 162 221 167 " backStyle="solid" lineStyle="solid" lineWidth="3" backColor="white" foreColor="white"/>
+            <line name="Line2" height="8" width="9" left="214" top="166" visible="true" isReferenceObject="false" line="221 167 215 172 " backStyle="solid" lineStyle="solid" lineWidth="3" backColor="white" foreColor="white"/>
+            <animations>
+                <animateVisibility expression="{[#1]#3.LOTOLALM.A}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="AboveTol" visible="true" isReferenceObject="false">
+            <arc name="Ellipse2" height="40" width="130" left="90" top="51" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" lineStyle="solid" lineWidth="3" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.31441105890715" endAngle="4.70790470550987">
+                <transform scaleWidth="129.330276489258" scaleHeight="-44.4425315856934" shearWidth="0" shearHeight="0" offsetWidth="218" offsetHeight="96.8678283691406"/>
+            </arc>
+            <line name="Line3" height="8" width="9" left="214" top="51" visible="true" isReferenceObject="false" line="221 52 215 57 " backStyle="solid" lineStyle="solid" lineWidth="3" backColor="white" foreColor="white"/>
+            <line name="Line4" height="8" width="9" left="214" top="46" visible="true" isReferenceObject="false" line="215 47 221 52 " backStyle="solid" lineStyle="solid" lineWidth="3" backColor="white" foreColor="white"/>
+            <animations>
+                <animateVisibility expression="{[#1]#3.HITOLALM.A}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+    </group>
+</gfx>

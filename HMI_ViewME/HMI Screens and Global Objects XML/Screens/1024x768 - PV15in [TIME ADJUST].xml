@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="0" positionY="0" securityCode="B" backColor="#475778" titleBar="false" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="true" size="specifySizeInPixels" width="1024" height="768" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <closeButton name="CloseDisplayButton1" height="60" width="1024" left="0" top="708" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+    <momentaryButton name="MomentaryPushButton2" height="50" width="200" left="525" top="385" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" buttonAction="normallyOpen" description="" holdTime="2000" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" currentStateId="0" captionOnBorder="false">
+        <states>
+            <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Set PLC and HMI&#xA;Date and Time" color="black" backColor="#3F3F3F" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Set PLC &amp; HMI Date &amp; Time" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+        </states>
+        <connections>
+            <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.Set_PLC_and_HMI_Date_Time}"/>
+        </connections>
+    </momentaryButton>
+    <text name="Text2" height="24" width="44" left="218" top="282" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Year"/>
+    <text name="Text3" height="24" width="61" left="200" top="321" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Month"/>
+    <text name="Text4" height="24" width="37" left="225" top="360" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Day"/>
+    <text name="Text5" height="24" width="47" left="215" top="399" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Hour"/>
+    <text name="Text6" height="24" width="35" left="228" top="438" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Min"/>
+    <group name="Group27" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputCursorPoint name="NumericInputCursorPoint7" height="35" width="120" left="269" top="273" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="2000" maxValue="9999" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Year_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+        <numericInputCursorPoint name="NumericInputCursorPoint8" height="35" width="120" left="269" top="312" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="1" maxValue="12" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Month_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+        <numericInputCursorPoint name="NumericInputCursorPoint9" height="35" width="120" left="269" top="351" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="1" maxValue="31" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Day_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+        <numericInputCursorPoint name="NumericInputCursorPoint10" height="35" width="120" left="269" top="390" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="0" maxValue="23" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Hour_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+        <numericInputCursorPoint name="NumericInputCursorPoint11" height="35" width="120" left="269" top="429" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="0" maxValue="59" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Minute_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+        <numericInputCursorPoint name="NumericInputCursorPoint12" height="35" width="120" left="269" top="468" visible="true" isReferenceObject="false" alignment="middleCenter" audio="true" backStyle="solid" backColor="silver" foreColor="black" blink="false" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" touch="true" horizontalMargin="0" verticalMargin="0" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" digitsAfterDecimalPoint="0" numberOfDigits="4" decimalPlaces="0" fixedPosition="stripped" fillLeftWith="none" numericPopup="keypad" fontFamily="Arial" fontSize="16.5" bold="true" italic="false" underline="false" strikethrough="false" rampValue="0" useVariableMinMax="false" captionOnPad="" minValue="0" maxValue="59" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <connections>
+                <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.HMI_Static_Second_DINT}"/>
+            </connections>
+        </numericInputCursorPoint>
+    </group>
+    <text name="Text9" height="24" width="39" left="225" top="477" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="11" bold="true" italic="false" underline="false" strikethrough="false" caption="Sec"/>
+    <group name="Group18" visible="true" wallpaper="false" isReferenceObject="false">
+        <group name="Group16" visible="true" isReferenceObject="false">
+            <group name="Group5" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay1" height="25" width="67" left="403" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Year_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text16" height="19" width="35" left="419" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Year"/>
+            </group>
+            <group name="Group2" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay4" height="25" width="67" left="472" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Month_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text19" height="19" width="49" left="481" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Month"/>
+            </group>
+            <group name="Group4" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay5" height="25" width="67" left="541" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Day_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text20" height="19" width="31" left="559" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Day"/>
+            </group>
+            <group name="Group6" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay6" height="25" width="67" left="610" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Hour_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text21" height="19" width="39" left="624" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Hour"/>
+            </group>
+            <group name="Group7" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay7" height="25" width="67" left="679" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Minute_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text22" height="19" width="52" left="686" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Minute"/>
+            </group>
+            <group name="Group8" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay8" height="25" width="67" left="748" top="319" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.PLC_Second_DINT}"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text23" height="19" width="69" left="747" top="300" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Seconds"/>
+            </group>
+        </group>
+        <text name="Text30" height="24" width="260" left="474" top="272" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Current PLC Date and Time"/>
+    </group>
+    <group name="Group19" visible="true" wallpaper="false" isReferenceObject="false">
+        <group name="Group17" visible="true" isReferenceObject="false">
+            <group name="Group9" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay9" height="25" width="67" left="403" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\Year"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text24" height="19" width="35" left="419" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Year"/>
+            </group>
+            <group name="Group10" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay10" height="25" width="67" left="472" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\Month"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text25" height="19" width="49" left="481" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Month"/>
+            </group>
+            <group name="Group11" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay11" height="25" width="67" left="541" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\DayOfMonth"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text26" height="19" width="31" left="559" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Day"/>
+            </group>
+            <group name="Group12" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay12" height="25" width="67" left="610" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\Hour"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text27" height="19" width="39" left="624" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Hour"/>
+            </group>
+            <group name="Group13" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay13" height="25" width="67" left="679" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\Minute"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text28" height="19" width="52" left="686" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="19" charWidth="8" bold="true" italic="false" underline="false" strikethrough="false" caption="Minute"/>
+            </group>
+            <group name="Group14" visible="true" isReferenceObject="false">
+                <numericDisplay name="NumericDisplay14" height="25" width="67" left="748" top="528" visible="true" isReferenceObject="false" backColor="white" backStyle="transparent" borderColor="navy" borderStyle="line" borderUsesBackColor="true" borderWidth="2" foreColor="white" alignment="middleCenter" blink="false" patternColor="white" patternStyle="none" description="" decimalPlaces="0" numberOfDigits="4" fillLeftWith="none" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <connections>
+                        <connection name="Value" expression="system\Second"/>
+                    </connections>
+                </numericDisplay>
+                <text name="Text29" height="19" width="69" left="747" top="509" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Seconds"/>
+            </group>
+        </group>
+        <text name="Text31" height="24" width="257" left="475" top="482" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="24" charWidth="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Current HMI Date and Time"/>
+    </group>
+    <group name="Group1" visible="true" wallpaper="false" isReferenceObject="false">
+        <line name="Line8" height="1" width="27" left="472" top="407" visible="true" isReferenceObject="false" line="472 407 498 407 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <polyline name="Polyline6" height="43" width="36" left="485" top="388" visible="true" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="520 409 485 388 497 409 485 430 520 409 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <line name="Line9" height="1" width="27" left="472" top="411" visible="true" isReferenceObject="false" line="472 411 498 411 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <line name="Line10" height="1" width="27" left="472" top="409" visible="true" isReferenceObject="false" line="472 409 498 409 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+    </group>
+    <line name="Line1" height="5" width="117" left="393" top="407" visible="true" wallpaper="false" isReferenceObject="false" line="395 409 507 409 " backStyle="solid" lineStyle="solid" lineWidth="5" backColor="#475778" foreColor="white"/>
+    <group name="Group15" visible="true" wallpaper="false" isReferenceObject="false">
+        <line name="Line11" height="16" width="1" left="623" top="357" visible="true" isReferenceObject="false" line="623 372 623 357 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <polyline name="Polyline8" height="21" width="43" left="604" top="344" visible="true" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="625 344 604 364 625 358 646 364 625 344 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <line name="Line12" height="16" width="1" left="627" top="357" visible="true" isReferenceObject="false" line="627 372 627 357 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <line name="Line13" height="16" width="1" left="625" top="357" visible="true" isReferenceObject="false" line="625 372 625 357 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+    </group>
+    <line name="Line2" height="28" width="5" left="623" top="356" visible="true" wallpaper="false" isReferenceObject="false" line="625 381 625 358 " backStyle="solid" lineStyle="solid" lineWidth="5" backColor="#475778" foreColor="white"/>
+    <group name="Group20" visible="true" wallpaper="false" isReferenceObject="false">
+        <line name="Line3" height="16" width="1" left="623" top="453" visible="true" isReferenceObject="false" line="623 453 623 468 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <polyline name="Polyline1" height="21" width="43" left="604" top="460" visible="true" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="625 480 604 460 625 467 646 460 625 480 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <line name="Line4" height="16" width="1" left="627" top="453" visible="true" isReferenceObject="false" line="627 453 627 468 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+        <line name="Line5" height="16" width="1" left="625" top="453" visible="true" isReferenceObject="false" line="625 453 625 468 " backStyle="solid" lineStyle="solid" lineWidth="1" backColor="white" foreColor="white"/>
+    </group>
+    <line name="Line6" height="33" width="5" left="623" top="436" visible="true" wallpaper="false" isReferenceObject="false" line="625 466 625 438 " backStyle="solid" lineStyle="solid" lineWidth="5" backColor="#475778" foreColor="white"/>
+    <text name="Text33" height="69" width="424" left="291" top="130" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="21" bold="true" italic="false" underline="false" strikethrough="false" caption="PLC and HMI&#xA;Date and Time Set"/>
+    <group name="Group3" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text15" height="72" width="147" left="315" top="197" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="- Step 1 -&#xA;Enter New Date&#xA;and Time"/>
+        <roundedRectangle name="RoundedRectangle1" height="68" width="136" left="320" top="199" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#475778" foreColor="red" lineStyle="solid" lineWidth="3" patternStyle="none" patternColor="black" roundingWidth="66" roundingHeight="32" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    </group>
+    <text name="Text14" height="72" width="193" left="529" top="200" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#0088C8" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="- Step 2 -&#xA;Press Button to Set the PLC's and HMI's Time"/>
+    <roundedRectangle name="RoundedRectangle3" height="68" width="215" left="516" top="202" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="#475778" foreColor="red" lineStyle="solid" lineWidth="3" patternStyle="none" patternColor="black" roundingWidth="106" roundingHeight="32" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <maintainedButton name="MaintainedPushButton1" height="47" width="199" left="192" top="512" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+        <states>
+            <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="0" value="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Day Light Savings&#xA;- DISABLED -" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+            <state stateId="1" value="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="Day Light Savings&#xA;- ENABLED -" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            </state>
+        </states>
+        <connections>
+            <connection name="Value" expression="{[SPG_PLC01]PLC_DateTime.Enable_DayLighSavings_PB}"/>
+        </connections>
+    </maintainedButton>
+</gfx>

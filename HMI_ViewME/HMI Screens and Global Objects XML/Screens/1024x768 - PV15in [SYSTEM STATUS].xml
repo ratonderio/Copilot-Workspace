@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="0" positionY="0" securityCode="*" backColor="#475778" titleBar="false" maximumTagUpdateRate="0.25" focusHighlightColor="lime" disableFocusHighlight="true" size="specifySizeInPixels" width="640" height="400" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <panel name="Panel3" height="400" width="640" left="0" top="0" visible="true" wallpaper="true" isReferenceObject="false" backStyle="solid" patternStyle="none" backColor="#475778" patternColor="white" blink="false" description="" borderColor="black" borderStyle="line" borderWidth="2" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <closeButton name="CloseDisplayButton" height="60" width="1280" left="0" top="740" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" keyAssignment="F4">
+        <caption fontFamily="Arial" fontSize="14" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+    <text name="Text1" height="35" width="640" left="0" top="5" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="20" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM STATUS"/>
+    <group name="Group1" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text3" height="20" width="300" left="98" top="181" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM CONTROL POWER:"/>
+        <ellipse name="Ellipse1" height="16" width="16" left="402" top="183" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <animations>
+                <animateColor expression="{[SPG_PLC01]X00PNL01_CP.MI}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </ellipse>
+    </group>
+    <image name="Image1" height="34" width="140" left="491" top="10" visible="true" wallpaper="false" isReferenceObject="false" imageBackStyle="transparent" imageBackColor="white" imageColor="#475778" imageBlink="false" description="" imageName="Coperion_white_no_tagline"/>
+    <group name="Group17" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text4" height="20" width="590" left="23" top="50" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="|---------------------------------------------------------------------------------------------------------------------------------------------|"/>
+        <text name="Text8" height="20" width="146" left="238" top="50" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="  PLC INFORMATION  "/>
+    </group>
+    <text name="Text25" height="20" width="300" left="26" top="105" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="PLC REVISION:  /*N:2 {[SPG_PLC01]PLC_INFO.Major_Rev} NOFILL DP:0*/./*N:3 {[SPG_PLC01]PLC_INFO.Minor_Rev} ZEROFILL DP:0*/"/>
+    <text name="Text26" height="20" width="300" left="26" top="80" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="PROGRAM NAME:  /*S:0 {[SPG_PLC01]PLC_INFO.Program_Name}*/"/>
+    <text name="Text27" height="20" width="300" left="314" top="81" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="PLC MODE:"/>
+    <text name="Text28" height="20" width="300" left="314" top="106" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="KEYSWITCH POSITION:"/>
+    <group name="Group18" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon1" height="20" width="40" left="449" top="81" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text29" height="20" width="40" left="449" top="81" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="RUN"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Run_Mode}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group19" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon2" height="20" width="40" left="488" top="81" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text31" height="20" width="40" left="488" top="81" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="PROG"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Program_Mode}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group20" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon3" height="20" width="40" left="410" top="81" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text32" height="20" width="40" left="410" top="81" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="FAULT"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Faulted}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group21" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon4" height="20" width="40" left="503" top="106" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text33" height="20" width="40" left="503" top="106" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="RUN"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Keyswitch_Run_Pos}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group22" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon5" height="20" width="40" left="542" top="106" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text34" height="20" width="40" left="542" top="106" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="REM"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Keyswitch_Remote_Pos}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group23" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon6" height="20" width="40" left="581" top="106" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text35" height="20" width="40" left="581" top="106" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="PROG"/>
+        <animations>
+            <animateColor expression="{[SPG_PLC01]PLC_INFO.Status_Keyswitch_Program_Pos}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+    </group>
+    <group name="Group30" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text2" height="20" width="590" left="23" top="150" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="|---------------------------------------------------------------------------------------------------------------------------------------------|"/>
+        <text name="Text43" height="20" width="126" left="245" top="150" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="  SAFETY ZONES  "/>
+    </group>
+    <group name="Group31" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text5" height="20" width="590" left="23" top="280" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="|---------------------------------------------------------------------------------------------------------------------------------------------|"/>
+        <text name="Text45" height="20" width="140" left="235" top="281" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="  COMMUNICATIONS  "/>
+    </group>
+    <group name="Group2" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="Text6" height="20" width="300" left="98" top="201" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="SYSTEM PANEL E-STOP:"/>
+        <ellipse name="Ellipse2" height="16" width="16" left="402" top="203" visible="true" isReferenceObject="false" backStyle="solid" backColor="lime" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <animations>
+                <animateColor expression="{[SPG_PLC01]X00PNL01_ASIL.MI}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </ellipse>
+    </group>
+    <group name="Alarm3Indicator5" visible="true" wallpaper="false" isReferenceObject="true" linkSize="false" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.Alarm3Indicator">
+        <gotoButton name="Alarm3ResetGotoDisplay1" height="40" width="40" left="441" top="184" visible="true" isReferenceObject="true" linkSize="true" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.Alarm3ResetGotoDisplay1" audio="true" backColor="#FF8000" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 3 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND {[#1]#7.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Top Position" expression="{#9}"/>
+                <connection name="Left Position" expression="{#10}"/>
+            </connections>
+        </gotoButton>
+        <group name="Alarm3GotoDisplay1" visible="true" isReferenceObject="true" linkSize="true" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.Alarm3GotoDisplay1">
+            <polyline name="Alarm3Triang1" height="40" width="40" left="441" top="184" visible="true" isReferenceObject="true" linkSize="true" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.Alarm3Triang1" backStyle="solid" backColor="red" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="441 223 480 223 460 184 441 223 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <gotoButton name="Alarm3Goto1" height="40" width="40" left="441" top="184" visible="true" isReferenceObject="true" linkSize="true" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.Alarm3Goto1" audio="true" backColor="red" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 3 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="bottomCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <connections>
+                    <connection name="Top Position" expression="{#9}"/>
+                    <connection name="Left Position" expression="{#10}"/>
+                </connections>
+            </gotoButton>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND NOT {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND NOT {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND NOT {[#1]#7.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="MultistateIndicator3" height="29" width="26" left="449" top="195" visible="true" isReferenceObject="true" linkSize="true" linkConnections="true" linkAnimations="linkWithExpression" linkBaseObject="SPG - Alarms.MultistateIndicator3" backStyle="transparent" borderStyle="none" borderUsesBackColor="true" borderWidth="8" description="" shape="rectangle" triggerType="value" currentStateId="3" captionOnBorder="false" setLastStateId="4">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="#" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="0" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="1" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="2" value="2" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="2" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="3" value="3" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="3" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Indicator" expression="{[#1]#3.A}+{[#1]#5.A}+{[#1]#7.A}"/>
+            </connections>
+        </multistateIndicator>
+        <animations>
+            <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value="SPG_PLC01"/>
+            <parameter name="#2" description="Device Info - PLC Tag (Basetag used for Basetag_HMI_Info Tag, ex. X01ALK01 for X01ALK01_HMI_Info)" value="X00PNL01"/>
+            <parameter name="#3" description="Alarm 1 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM)" value="X00PNL01_CP.ALM"/>
+            <parameter name="#4" description="Alarm 1 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc.)" value="PWR"/>
+            <parameter name="#5" description="Alarm 2 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value="X00PNL01_ASIL.ALM"/>
+            <parameter name="#6" description="Alarm 2 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value="ESTOP"/>
+            <parameter name="#7" description="Alarm 3 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value="BLANK_DI.ALM"/>
+            <parameter name="#8" description="Alarm 3 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value="BLANK"/>
+            <parameter name="#9" description="HOA Y Position - HMI Tag (ex. zSPG_HOA_Y_POS)" value="zSPG_ALARM_Y_POS"/>
+            <parameter name="#10" description="HOA X Position - HMI Tag (ex. zSPG_HOA3POS_X_POS_LEFT, zSPG_HOA3POS_X_POS_RIGHT)" value="zSPG_ALARM_X_POS_LEFT"/>
+        </parameters>
+    </group>
+    <closeButton name="CloseDisplayButton1" height="60" width="636" left="2" top="338" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+</gfx>

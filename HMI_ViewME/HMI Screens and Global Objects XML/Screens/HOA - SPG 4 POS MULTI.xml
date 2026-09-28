@@ -1,0 +1,1067 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="120" positionY="100" securityCode="*" backColor="silver" titleBar="false" maximumTagUpdateRate="1" focusHighlightColor="lime" disableFocusHighlight="false" size="specifySizeInPixels" width="498" height="512" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <rectangle name="Polygon18" height="512" width="498" left="0" top="0" visible="true" wallpaper="true" isReferenceObject="false" backStyle="transparent" backColor="#475778" foreColor="#2E394D" lineStyle="solid" lineWidth="2" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <group name="Grp_AccentColor" visible="true" wallpaper="true" isReferenceObject="false">
+        <rectangle name="Polygon2" height="508" width="105" left="2" top="2" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="#2E394D" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <rectangle name="Polygon1" height="61" width="495" left="2" top="2" visible="true" isReferenceObject="false" backStyle="solid" backColor="#475778" foreColor="#2E394D" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    </group>
+    <closeButton name="CloseDisplayButton" height="50" width="494" left="2" top="460" visible="true" wallpaper="false" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" closeValue="0" writeOnClose="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CLOSE" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+    </closeButton>
+    <group name="Grp_SideTab2_DataLog" visible="true" wallpaper="false" isReferenceObject="false">
+        <interlockedButton name="InterlockedPushButton22" height="60" width="100" left="6" top="194" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Data Log" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Data Log" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 2" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+        <interlockedButton name="InterlockedPushButton23" height="60" width="100" left="6" top="194" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="1" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Data Log" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Data Log" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 2" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+        <animations>
+            <animateVisibility expression="{#13}=zSPG_NO" expressionTrueState="invisible"/>
+        </animations>
+    </group>
+    <group name="Grp_SideTab1_Setups" visible="true" wallpaper="false" isReferenceObject="false">
+        <interlockedButton name="InterlockedPushButton17" height="60" width="100" left="6" top="128" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="1" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Setups" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Setups" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 1" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+        <interlockedButton name="InterlockedPushButton16" height="60" width="100" left="6" top="128" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Setups" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Setups" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 1" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+    </group>
+    <group name="Grp_SideTab0_HOA" visible="true" wallpaper="false" isReferenceObject="false">
+        <interlockedButton name="InterlockedPushButton2" height="60" width="100" left="6" top="62" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="#475778" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 0" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+        <interlockedButton name="InterlockedPushButton13" height="60" width="100" left="6" top="62" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="none" borderUsesBackColor="false" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="0" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" backColor="silver" borderColor="#A0A0A4" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HOA" color="#475778" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="zSPG_HOA_PG = 0" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{zSPG_HOA_PG}"/>
+            </connections>
+        </interlockedButton>
+    </group>
+    <group name="Grp_Pg2_DataLog" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Grp_Pg2_Background" height="187" width="385" left="111" top="74" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="Grp_DataLog" visible="true" isReferenceObject="false">
+            <text name="Grp_Diag_LastReset" height="40" width="80" left="327" top="201" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]#14.Previous_Date_Time}*/"/>
+            <group name="Grp_Diag_Reset" visible="true" isReferenceObject="false">
+                <gotoButton name="Goto_PU_Comfirmation" height="40" width="100" left="207" top="210" visible="true" isReferenceObject="false" audio="true" backColor="silver" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="#A0A0A4" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - CONFIRM - TAG TEXT" parameterFile="" parameterList="{[#1]#14.History_Reset_PB},{zSPG_HISTORY_RESET}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </gotoButton>
+                <gotoButton name="NAV_Goto_Login9" height="40" width="100" left="207" top="210" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_Diag_PrevCyc" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon4" height="40" width="100" left="317" top="160" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text29" height="38" width="98" left="318" top="161" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:5 {[#1]#14.Cycles_Previous} NOFILL DP:0*/"/>
+            </group>
+            <group name="Grp_Diag_CurCyc" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon7" height="40" width="100" left="207" top="160" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text28" height="38" width="98" left="208" top="161" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:5 {[#1]#14.Cycles_Counter.ACC} NOFILL DP:0*/"/>
+            </group>
+            <group name="Grp_Diag_CurRun" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon6" height="40" width="100" left="317" top="110" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text26" height="38" width="98" left="318" top="111" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:5 {[#1]#14.Hours_Previous} NOFILL DP:0*/:/*N:2 {[#1]#14.Min_Previous} NOFILL DP:0*/"/>
+            </group>
+            <group name="Grp_Diag_PrevRun" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon5" height="40" width="100" left="207" top="110" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text24" height="38" width="98" left="208" top="111" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:5 {[#1]#14.Hours_Current} NOFILL DP:0*/:/*N:2 {[#1]#14.Min_Current} NOFILL DP:0*/"/>
+            </group>
+            <group name="Grp_Diag_Labels" visible="true" isReferenceObject="false">
+                <text name="Text10" height="40" width="64" left="133" top="110" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="RUNTIME&#xA;(hrs:min)"/>
+                <text name="Text16" height="16" width="62" left="226" top="90" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CURRENT"/>
+                <text name="Text23" height="16" width="68" left="333" top="90" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="PREVIOUS"/>
+                <text name="Text27" height="40" width="64" left="133" top="160" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="CYCLE&#xA;(count)"/>
+            </group>
+        </group>
+        <animations>
+            <animateVisibility expression="zSPG_HOA_PG = 2" expressionTrueState="visible"/>
+        </animations>
+    </group>
+    <group name="Grp_Pg1_Setups" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Grp_Pg1_Background" height="386" width="385" left="111" top="74" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="Grp_DO3_SP" visible="true" isReferenceObject="false">
+            <group name="Grp_DO3_DelayTMR4" visible="true" isReferenceObject="false">
+                <group name="DO3_DelayTMR_Label4" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon17" height="30" width="120" left="124" top="420" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text47" height="15" width="63" left="153" top="428" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Delay Time"/>
+                </group>
+                <group name="DO3_DelayTMR_SP4" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable11" height="30" width="100" left="243" top="420" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#7.Delay_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login33" height="30" width="100" left="243" top="420" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text48" height="30" width="56" left="245" top="420" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#7.Delay_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text49" height="30" width="44" left="299" top="420" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO3_OffTMR4" visible="true" isReferenceObject="false">
+                <group name="DO3_OffTMR_Label4" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon19" height="30" width="120" left="124" top="391" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text50" height="15" width="50" left="159" top="399" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Off Timer"/>
+                </group>
+                <group name="DO3_OffTMR_SP4" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable12" height="30" width="100" left="243" top="391" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#7.Off_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login34" height="30" width="100" left="243" top="391" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text51" height="30" width="56" left="245" top="391" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#7.Off_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text52" height="30" width="44" left="299" top="391" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO3_OnTMR4" visible="true" isReferenceObject="false">
+                <group name="DO3_OnTMR_Label4" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon21" height="30" width="120" left="124" top="362" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text53" height="15" width="51" left="159" top="370" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="On Timer"/>
+                </group>
+                <group name="DO3_OnTMR_SP4" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable14" height="30" width="100" left="243" top="362" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#7.On_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login35" height="30" width="100" left="243" top="362" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text55" height="30" width="56" left="245" top="362" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#7.On_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text56" height="30" width="44" left="299" top="362" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <text name="Grp_DO3_Desc4" height="16" width="220" left="124" top="330" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#8}*/"/>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#8}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_DO2_SP" visible="true" isReferenceObject="false">
+            <group name="Grp_DO2_DelayTMR3" visible="true" isReferenceObject="false">
+                <group name="DO2_DelayTMR_Label3" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon13" height="30" width="120" left="124" top="293" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text38" height="15" width="63" left="153" top="301" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Delay Time"/>
+                </group>
+                <group name="DO2_DelayTMR_SP3" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable8" height="30" width="100" left="243" top="293" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#5.Delay_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login30" height="30" width="100" left="243" top="293" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text39" height="30" width="56" left="245" top="293" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#5.Delay_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text40" height="30" width="44" left="299" top="293" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO2_OffTMR3" visible="true" isReferenceObject="false">
+                <group name="DO2_OffTMR_Label3" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon14" height="30" width="120" left="124" top="264" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text41" height="15" width="50" left="159" top="272" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Off Timer"/>
+                </group>
+                <group name="DO2_OffTMR_SP3" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable9" height="30" width="100" left="243" top="264" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#5.Off_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login31" height="30" width="100" left="243" top="264" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text42" height="30" width="56" left="245" top="264" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#5.Off_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text43" height="30" width="44" left="299" top="264" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO2_OnTMR3" visible="true" isReferenceObject="false">
+                <group name="DO2_OnTMR_Label3" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon15" height="30" width="120" left="124" top="235" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text44" height="15" width="51" left="159" top="243" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="On Timer"/>
+                </group>
+                <group name="DO2_OnTMR_SP3" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable10" height="30" width="100" left="243" top="235" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#5.On_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login32" height="30" width="100" left="243" top="235" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text45" height="30" width="56" left="245" top="235" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#5.On_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text46" height="30" width="44" left="299" top="235" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <text name="Grp_DO2_Desc3" height="16" width="220" left="124" top="203" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#6}*/"/>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#6}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_DO1_SP" visible="true" isReferenceObject="false">
+            <group name="Grp_DO1_DelayTMR" visible="true" isReferenceObject="false">
+                <group name="DO1_DelayTMR_Label" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon22" height="30" width="120" left="124" top="166" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text74" height="15" width="63" left="153" top="174" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Delay Time"/>
+                </group>
+                <group name="DO1_DelayTMR_SP" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable42" height="30" width="100" left="243" top="166" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#3.Delay_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login48" height="30" width="100" left="243" top="166" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text130" height="30" width="56" left="245" top="166" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#3.Delay_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text131" height="30" width="44" left="299" top="166" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO1_OffTMR" visible="true" isReferenceObject="false">
+                <group name="DO1_OffTMR_Label" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon20" height="30" width="120" left="124" top="137" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text68" height="15" width="50" left="159" top="145" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="Off Timer"/>
+                </group>
+                <group name="DO1_OffTMR_SP" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable31" height="30" width="100" left="243" top="137" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#3.Off_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login37" height="30" width="100" left="243" top="137" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text107" height="30" width="56" left="245" top="137" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#3.Off_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text108" height="30" width="44" left="299" top="137" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <group name="Grp_DO1_OnTMR" visible="true" isReferenceObject="false">
+                <group name="DO1_OnTMR_Label" visible="true" isReferenceObject="false">
+                    <rectangle name="Polygon16" height="30" width="120" left="124" top="108" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                    <text name="Text54" height="15" width="51" left="159" top="116" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" charHeight="15" charWidth="6" bold="false" italic="false" underline="false" strikethrough="false" caption="On Timer"/>
+                </group>
+                <group name="DO1_OnTMR_SP" visible="true" isReferenceObject="false">
+                    <numericInputEnable name="NumericInputEnable1" height="30" width="100" left="243" top="108" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                        <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <connections>
+                            <connection name="Value" expression="{[#1]#3.On_Time_SP}"/>
+                            <connection name="Minimum" expression="{zSPG_0}"/>
+                            <connection name="Maximum" expression="{zSPG_99999}"/>
+                        </connections>
+                    </numericInputEnable>
+                    <gotoButton name="NAV_Goto_Login3" height="30" width="100" left="243" top="108" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                        <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                        <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        <animations>
+                            <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+                        </animations>
+                    </gotoButton>
+                    <text name="Text8" height="30" width="56" left="245" top="108" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:6 {[#1]#3.On_Time_SP} NOFILL DP:0*/"/>
+                    <text name="Text9" height="30" width="44" left="299" top="108" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="sec"/>
+                </group>
+            </group>
+            <text name="Grp_DO1_Desc" height="16" width="220" left="124" top="76" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#4}*/"/>
+        </group>
+        <animations>
+            <animateVisibility expression="zSPG_HOA_PG = 1" expressionTrueState="visible"/>
+        </animations>
+    </group>
+    <group name="Grp_Pg0_HOA" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Grp_Pg0_Background" height="386" width="385" left="111" top="74" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="Grp_DO3" visible="true" isReferenceObject="false">
+            <text name="Text5" height="16" width="250" left="148" top="434" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#8}*/"/>
+            <text name="Text6" height="16" width="22" left="405" top="434" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="MO"/>
+            <ellipse name="Ellipse3" height="16" width="16" left="433" top="433" visible="true" isReferenceObject="false" backStyle="solid" backColor="#A0A0A4" foreColor="#3F3F3F" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <transform scaleWidth="-7.5" scaleHeight="7.5" shearWidth="0" shearHeight="0" offsetWidth="440.5" offsetHeight="440.5"/>
+                <animations>
+                    <animateColor expression="{[#1]#7.MO}" blinkRate="2">
+                        <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                        <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    </animateColor>
+                </animations>
+            </ellipse>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#8}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_HOA3_PBs" visible="true" isReferenceObject="false">
+            <group name="Grp_HOA_Hand2" visible="true" isReferenceObject="false">
+                <panel name="Panel7" height="66" width="106" left="134" top="360" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton15" height="60" width="100" left="137" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="1" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton18" height="60" width="100" left="137" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 2" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login18" height="66" width="106" left="134" top="360" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Off2" visible="true" isReferenceObject="false">
+                <panel name="Panel8" height="66" width="106" left="250" top="360" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton19" height="60" width="100" left="253" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton20" height="60" width="100" left="253" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 0" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login19" height="66" width="106" left="250" top="360" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Auto2" visible="true" isReferenceObject="false">
+                <panel name="Panel9" height="66" width="106" left="366" top="360" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton21" height="60" width="100" left="369" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton24" height="60" width="100" left="369" top="363" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#7.HOA.HOA} = 1" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#7.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login20" height="66" width="106" left="366" top="360" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="InterlockBanner2" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon9" height="22" width="129" left="122" top="397" visible="true" isReferenceObject="false" backStyle="solid" backColor="yellow" foreColor="yellow" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text11" height="20" width="130" left="121" top="398" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="INTERLOCK NOT OK"/>
+                <animations>
+                    <animateVisibility expression="{[#1]#7.Interlock}" expressionTrueState="invisible"/>
+                </animations>
+            </group>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#8}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_DO2" visible="true" isReferenceObject="false">
+            <text name="Text2" height="16" width="250" left="148" top="339" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#6}*/"/>
+            <text name="Text3" height="16" width="22" left="405" top="339" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="MO"/>
+            <ellipse name="Ellipse2" height="16" width="16" left="433" top="338" visible="true" isReferenceObject="false" backStyle="solid" backColor="#A0A0A4" foreColor="#3F3F3F" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <transform scaleWidth="-7.5" scaleHeight="7.5" shearWidth="0" shearHeight="0" offsetWidth="440.5" offsetHeight="345.5"/>
+                <animations>
+                    <animateColor expression="{[#1]#5.MO}" blinkRate="2">
+                        <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                        <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    </animateColor>
+                </animations>
+            </ellipse>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#6}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_HOA2_PBs" visible="true" isReferenceObject="false">
+            <group name="Grp_HOA_Hand3" visible="true" isReferenceObject="false">
+                <panel name="Panel10" height="66" width="106" left="134" top="265" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton25" height="60" width="100" left="137" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="1" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton26" height="60" width="100" left="137" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 2" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login21" height="66" width="106" left="134" top="265" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Off3" visible="true" isReferenceObject="false">
+                <panel name="Panel11" height="66" width="106" left="250" top="265" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton27" height="60" width="100" left="253" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton28" height="60" width="100" left="253" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 0" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login22" height="66" width="106" left="250" top="265" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Auto3" visible="true" isReferenceObject="false">
+                <panel name="Panel12" height="66" width="106" left="366" top="265" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton29" height="60" width="100" left="369" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton30" height="60" width="100" left="369" top="268" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#5.HOA.HOA} = 1" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#5.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login23" height="66" width="106" left="366" top="265" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="InterlockBanner1" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon8" height="22" width="129" left="122" top="303" visible="true" isReferenceObject="false" backStyle="solid" backColor="yellow" foreColor="yellow" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text7" height="20" width="130" left="121" top="304" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="INTERLOCK NOT OK"/>
+                <animations>
+                    <animateVisibility expression="{[#1]#5.Interlock}" expressionTrueState="invisible"/>
+                </animations>
+            </group>
+            <animations>
+                <animateVisibility expression="{::[#1]Program:HMI_GLOBAL_TEXT.#6}=&quot;&quot;" expressionTrueState="invisible"/>
+            </animations>
+        </group>
+        <group name="Grp_DO1" visible="true" isReferenceObject="false">
+            <text name="Text1" height="16" width="250" left="148" top="244" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#4}*/"/>
+            <text name="Text4" height="16" width="22" left="405" top="244" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="MO"/>
+            <ellipse name="Ellipse1" height="16" width="16" left="433" top="243" visible="true" isReferenceObject="false" backStyle="solid" backColor="#A0A0A4" foreColor="#3F3F3F" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <transform scaleWidth="-7.5" scaleHeight="7.5" shearWidth="0" shearHeight="0" offsetWidth="440.5" offsetHeight="250.5"/>
+                <animations>
+                    <animateColor expression="{[#1]#3.MO}" blinkRate="2">
+                        <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                        <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    </animateColor>
+                </animations>
+            </ellipse>
+        </group>
+        <group name="Grp_HOA1_PBs" visible="true" isReferenceObject="false">
+            <group name="Grp_HOA_Hand1" visible="true" isReferenceObject="false">
+                <panel name="Panel1" height="66" width="106" left="134" top="170" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton5" height="60" width="100" left="137" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="1" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 2" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton6" height="60" width="100" left="137" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="2" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#11}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 2" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login15" height="66" width="106" left="134" top="170" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Off1" visible="true" isReferenceObject="false">
+                <panel name="Panel2" height="66" width="106" left="250" top="170" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton10" height="60" width="100" left="253" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 0" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton11" height="60" width="100" left="253" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="0" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="lime" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#10}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 0" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login16" height="66" width="106" left="250" top="170" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="Grp_HOA_Auto1" visible="true" isReferenceObject="false">
+                <panel name="Panel6" height="66" width="106" left="366" top="170" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton12" height="60" width="100" left="369" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 1" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton14" height="60" width="100" left="369" top="173" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="1" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#9}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 1" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login17" height="66" width="106" left="366" top="170" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+            <group name="InterlockBanner" visible="true" isReferenceObject="false">
+                <rectangle name="Polygon3" height="22" width="129" left="122" top="207" visible="true" isReferenceObject="false" backStyle="solid" backColor="yellow" foreColor="yellow" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+                <text name="Text12" height="20" width="130" left="121" top="208" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="INTERLOCK NOT OK"/>
+                <animations>
+                    <animateVisibility expression="{[#1]#3.Interlock}" expressionTrueState="invisible"/>
+                </animations>
+            </group>
+        </group>
+        <group name="Grp_Interlock" visible="true" isReferenceObject="false">
+            <group name="Group9" visible="true" isReferenceObject="false">
+                <text name="Text19" height="16" width="125" left="302" top="149" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="#3F3F3F" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="INTERLOCK OK"/>
+                <ellipse name="Ellipse5" height="16" width="16" left="433" top="148" visible="true" isReferenceObject="false" backStyle="solid" backColor="#A0A0A4" foreColor="#3F3F3F" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <transform scaleWidth="-7.5" scaleHeight="7.5" shearWidth="0" shearHeight="0" offsetWidth="440.5" offsetHeight="155.5"/>
+                    <animations>
+                        <animateColor expression="{[#1]#3.Interlock}" blinkRate="2">
+                            <color value="0" foreBehavior="solid" foreColor1="#3F3F3F" foreColor2="#3F3F3F" backBehavior="solid" backColor1="#A0A0A4" backColor2="#A0A0A4" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                            <color value="1" foreBehavior="solid" foreColor1="black" foreColor2="black" backBehavior="solid" backColor1="lime" backColor2="lime" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                        </animateColor>
+                    </animations>
+                </ellipse>
+            </group>
+            <numericInputEnable name="NumericInputEnable13" height="19" width="30" left="459" top="147" visible="true" isReferenceObject="false" audio="true" backColor="#F0F0F0" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="gray" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="false" takeFocusOnPress="false" minValue="0" maxValue="2147483647" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:3 {[#1]#3.System_Number} NOFILL DP:0*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[#1]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#1]#3.System_Number}"/>
+                </connections>
+            </numericInputEnable>
+        </group>
+        <group name="Grp_HH2_PB" visible="true" isReferenceObject="false">
+            <group name="Grp_HOA_Auto" visible="true" isReferenceObject="false">
+                <panel name="Panel3" height="66" width="106" left="366" top="75" visible="true" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="navy" patternColor="white" blink="false" description="" borderColor="lime" borderStyle="line" borderWidth="3" borderUsesBackColor="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 4" expressionTrueState="visible"/>
+                    </animations>
+                </panel>
+                <interlockedButton name="InterlockedPushButton3" height="60" width="100" left="369" top="78" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="inset" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="4" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#12}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#12}*/" color="gray" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 4" expressionTrueState="visible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <interlockedButton name="InterlockedPushButton1" height="60" width="100" left="369" top="78" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" buttonValue="4" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                    <states>
+                        <state stateId="0" backColor="silver" borderColor="#C0C000" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#12}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                        <state stateId="1" backColor="silver" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#1]Program:HMI_GLOBAL_TEXT.#12}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                        </state>
+                    </states>
+                    <animations>
+                        <animateVisibility expression="{[#1]#3.HOA.HOA} = 4" expressionTrueState="invisible"/>
+                    </animations>
+                    <connections>
+                        <connection name="Value" expression="{[#1]#3.HOA.HOA}"/>
+                    </connections>
+                </interlockedButton>
+                <gotoButton name="NAV_Goto_Login2" height="66" width="106" left="366" top="75" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                    <animations>
+                        <animateVisibility expression="CurrentUserHasCode( E )" expressionTrueState="invisible"/>
+                    </animations>
+                </gotoButton>
+            </group>
+        </group>
+        <animations>
+            <animateVisibility expression="zSPG_HOA_PG = 0" expressionTrueState="visible"/>
+        </animations>
+    </group>
+    <group name="Grp_TitleSection" visible="true" wallpaper="false" isReferenceObject="false">
+        <group name="Grp_TitleDesc" visible="true" isReferenceObject="false">
+            <stringInputEnable name="StringInputEnable1" height="25" width="492" left="3" top="34" visible="true" isReferenceObject="false" audio="true" backColor="#475778" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="#475778" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="50" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[#1]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#1]#2_HMI_Info.Desc}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="Text14" height="25" width="480" left="12" top="33" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]#2_HMI_Info.Desc}*/"/>
+        </group>
+        <group name="Grp_TitleName" visible="true" isReferenceObject="false">
+            <stringInputEnable name="StringInputEnable2" height="30" width="492" left="3" top="4" visible="true" isReferenceObject="false" audio="true" backColor="#475778" backStyle="solid" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="#475778" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="20" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[#1]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{[#1]#2_HMI_Info.Name}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="Text15" height="30" width="480" left="11" top="4" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="17" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#1]#2_HMI_Info.Name}*/"/>
+        </group>
+    </group>
+</gfx>

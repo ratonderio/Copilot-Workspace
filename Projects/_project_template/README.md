@@ -4,23 +4,45 @@
 
 Describe the system/project briefly.
 
-## Current authoritative source
+## Current source
 
-Identify the exact current PLC/HMI export or project snapshot.
+`current/` contains the stable filenames representing the promoted current PLC/HMI source.
 
-## Current status
+See `current/SOURCE.md`.
 
-State whether this is design, simulation, commissioning, production support, etc.
+## Source authority
 
-## Important constraints
+See `docs/SOURCE_AUTHORITY.md`.
 
-Record project-specific constraints that override generic templates.
+## Current decisions
 
-## Documentation
+See `docs/CURRENT_DECISIONS.md`.
 
-- `docs/SEQUENCE_OF_OPERATIONS.md`
-- `docs/ARCHITECTURE.md`
-- `docs/DECISIONS.md`
-- `docs/COMMISSIONING_NOTES.md`
-- `docs/KNOWN_ISSUES.md`
-- `tests/TEST_MATRIX.md`
+## Recommended project layout
+
+```text
+project/
+├── README.md
+├── .gitignore
+├── current/
+│   └── SOURCE.md
+├── docs/
+│   ├── SOURCE_AUTHORITY.md
+│   ├── CURRENT_DECISIONS.md
+│   ├── ARCHITECTURE.md
+│   ├── SEQUENCE_OF_OPERATIONS.md
+│   ├── COMMISSIONING_NOTES.md
+│   └── KNOWN_ISSUES.md
+├── reference/
+│   ├── README.md
+│   ├── raw/        # ignored
+│   └── derived/    # tracked
+├── history/        # ignored
+├── analysis/
+└── tests/
+    └── TEST_MATRIX.md
+```
+
+Promote exactly one working source representation into `current/`.
+
+Use Git history for the evolution of `current/`. Use `history/` only for local dated snapshots/forensics.

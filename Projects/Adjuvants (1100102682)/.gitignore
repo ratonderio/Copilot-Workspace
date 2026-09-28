@@ -1,0 +1,8 @@
+# Keep dated source snapshots locally; Git tracks promoted current/.
+history/
+
+# Keep raw drawings/screenshots locally; track derived notes instead.
+reference/raw/
+
+# Generated/transient analysis output
+analysis/generated/

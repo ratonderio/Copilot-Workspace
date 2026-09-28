@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="0" positionY="0" securityCode="*" backColor="#7F8EA9" titleBar="false" maximumTagUpdateRate="1" focusHighlightColor="lime" disableFocusHighlight="false" size="specifySizeInPixels" width="1280" height="800" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <panel name="Panel1" height="56" width="271" left="367" top="210" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" patternStyle="none" backColor="black" patternColor="white" blink="false" description="" borderColor="black" borderStyle="line" borderWidth="2" borderUsesBackColor="true" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <text name="Text16" height="30" width="300" left="62" top="57" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="14" bold="true" italic="false" underline="false" strikethrough="false" caption="TEXT HEADER SIZE"/>
+    <group name="SetpointIndicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable5" height="50" width="100" left="370" top="213" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#1]#2}"/>
+                <connection name="Minimum" expression="{#3}"/>
+                <connection name="Maximum" expression="{#4}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login5" height="50" width="100" left="370" top="213" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text18" height="30" width="50" left="370" top="223" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#1]#2} NOFILL DP:1*/"/>
+        <text name="Text25" height="30" width="48" left="422" top="223" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#5}*/"/>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#3" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#4" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#5" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text2" height="30" width="300" left="67" top="222" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text1" height="30" width="300" left="67" top="222" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="MAINT LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorPU" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable1" height="50" width="100" left="372" top="584" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#101]#102}"/>
+                <connection name="Minimum" expression="{#103}"/>
+                <connection name="Maximum" expression="{#104}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login1" height="50" width="100" left="372" top="584" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( F )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text3" height="30" width="50" left="372" top="594" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text4" height="30" width="48" left="424" top="594" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#105" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text5" height="30" width="300" left="69" top="593" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text6" height="30" width="300" left="69" top="593" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="MAINT LEVEL SETPOINT"/>
+    <text name="Text42" height="32" width="315" left="78" top="17" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="---------- (GLOBAL OBJECTS - TO BE COPIED          &#xA;           AND PASTED ON SET UP SCREENS) ----------"/>
+    <text name="Text7" height="32" width="320" left="78" top="412" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="---------- (GLOBAL OBJECTS - TO BE COPIED &amp;         &#xA;           USED FOR CONTROLS POP UPS) ----------"/>
+    <group name="BoxStyleIndicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon28" height="50" width="100" left="490" top="470" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text38" height="30" width="50" left="490" top="479" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text46" height="30" width="48" left="542" top="479" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#103}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="DINT/REAL Number" value=""/>
+            <parameter name="#103" description="Units (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <group name="BoxStyleIndicator1" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon3" height="35" width="35" left="626" top="481" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text9" height="27" width="29" left="629" top="484" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:2 {[#101]#102} NOFILL DP:0*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="DINT/REAL Number" value=""/>
+        </parameters>
+    </group>
+    <group name="BoxStyleIndicator2" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon1" height="35" width="72" left="663" top="481" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text8" height="27" width="57" left="669" top="484" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="DINT/REAL Number" value=""/>
+        </parameters>
+    </group>
+    <group name="BoxStyleIndicator3" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="Polygon2" height="35" width="140" left="737" top="481" visible="true" isReferenceObject="false" backStyle="solid" backColor="black" foreColor="white" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <text name="Text10" height="27" width="132" left="741" top="484" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {[#101]#102}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="DINT/REAL Number" value=""/>
+        </parameters>
+    </group>
+    <text name="Text11" height="32" width="216" left="631" top="415" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="---------- (GLOBAL OBJECTS - FOR &#xA;SCALE HISTORY POP UPS) ----------"/>
+    <group name="SetpointIndicatorB" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable2" height="50" width="100" left="370" top="156" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#1]#2}"/>
+                <connection name="Minimum" expression="{#3}"/>
+                <connection name="Maximum" expression="{#4}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login2" height="50" width="100" left="370" top="156" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( B )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text12" height="30" width="50" left="370" top="166" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#1]#2} NOFILL DP:1*/"/>
+        <text name="Text13" height="30" width="48" left="422" top="166" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#5}*/"/>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#3" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#4" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#5" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text14" height="30" width="300" left="67" top="165" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text15" height="30" width="300" left="67" top="165" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="OPERATOR LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorPU_B" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable3" height="50" width="100" left="372" top="527" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#101]#102}"/>
+                <connection name="Minimum" expression="{#103}"/>
+                <connection name="Maximum" expression="{#104}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login3" height="50" width="100" left="372" top="527" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( B )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text17" height="30" width="50" left="372" top="537" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text19" height="30" width="48" left="424" top="537" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#105" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text20" height="30" width="300" left="69" top="536" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text21" height="30" width="300" left="69" top="536" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="OPERATOR LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorA" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable4" height="50" width="100" left="370" top="99" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#1]#2}"/>
+                <connection name="Minimum" expression="{#3}"/>
+                <connection name="Maximum" expression="{#4}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login4" height="50" width="100" left="370" top="99" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( A )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text22" height="30" width="50" left="370" top="109" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#1]#2} NOFILL DP:1*/"/>
+        <text name="Text23" height="30" width="48" left="422" top="109" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#5}*/"/>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#3" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#4" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#5" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text24" height="30" width="300" left="67" top="108" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text26" height="30" width="300" left="67" top="108" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="PUBLIC LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorPU_A" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable6" height="50" width="100" left="372" top="470" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#101]#102}"/>
+                <connection name="Minimum" expression="{#103}"/>
+                <connection name="Maximum" expression="{#104}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login6" height="50" width="100" left="372" top="470" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( A )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text27" height="30" width="50" left="372" top="480" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text28" height="30" width="48" left="424" top="480" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#105" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text29" height="30" width="300" left="69" top="479" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text30" height="30" width="300" left="69" top="479" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="PUBLIC LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorP" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable7" height="50" width="100" left="370" top="327" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#1]#2}"/>
+                <connection name="Minimum" expression="{#3}"/>
+                <connection name="Maximum" expression="{#4}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login7" height="50" width="100" left="370" top="327" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( P )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text31" height="30" width="50" left="370" top="337" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#1]#2} NOFILL DP:1*/"/>
+        <text name="Text32" height="30" width="48" left="422" top="337" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#5}*/"/>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#3" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#4" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#5" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text33" height="30" width="300" left="67" top="336" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text34" height="30" width="300" left="67" top="336" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RECIPE LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorG" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable8" height="50" width="100" left="370" top="270" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#1]#2}"/>
+                <connection name="Minimum" expression="{#3}"/>
+                <connection name="Maximum" expression="{#4}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login8" height="50" width="100" left="370" top="270" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( G )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text35" height="30" width="50" left="370" top="280" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#1]#2} NOFILL DP:1*/"/>
+        <text name="Text36" height="30" width="48" left="422" top="280" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#5}*/"/>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#3" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#4" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#5" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text37" height="30" width="300" left="67" top="279" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text39" height="30" width="300" left="67" top="279" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="ADMIN LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorPU_P" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable9" height="50" width="100" left="372" top="698" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#101]#102}"/>
+                <connection name="Minimum" expression="{#103}"/>
+                <connection name="Maximum" expression="{#104}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login9" height="50" width="100" left="372" top="698" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( P )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text40" height="30" width="50" left="372" top="708" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text41" height="30" width="48" left="424" top="708" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#105" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text43" height="30" width="300" left="69" top="707" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text44" height="30" width="300" left="69" top="707" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="RECIPE LEVEL SETPOINT"/>
+    <group name="SetpointIndicatorPU_G" visible="true" wallpaper="false" isReferenceObject="false">
+        <numericInputEnable name="NumericInputEnable10" height="50" width="100" left="372" top="641" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="true" decimalPoint="implicit" numericPopup="keypad" rampValue="0" useVariableMinMax="true" takeFocusOnPress="false" minValue="0" maxValue="9999" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Group_ManualOperation" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <connections>
+                <connection name="Value" expression="{[#101]#102}"/>
+                <connection name="Minimum" expression="{#103}"/>
+                <connection name="Maximum" expression="{#104}"/>
+            </connections>
+        </numericInputEnable>
+        <gotoButton name="NAV_Goto_Login10" height="50" width="100" left="372" top="641" visible="true" isReferenceObject="false" audio="true" backColor="white" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="false" display="PU - Login" parameterFile="" parameterList="" parameterType="parameterFile" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="CurrentUserHasCode( G )" expressionTrueState="invisible"/>
+            </animations>
+        </gotoButton>
+        <text name="Text45" height="30" width="50" left="372" top="651" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleRight" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*N:7 {[#101]#102} NOFILL DP:1*/"/>
+        <text name="Text47" height="30" width="48" left="424" top="651" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#105}*/"/>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Setpoint Tag (PLC Tag)" value=""/>
+            <parameter name="#103" description="Setpoint Minimum (HMI Tag)" value=""/>
+            <parameter name="#104" description="Setpoint Maximum (HMI Tag)" value=""/>
+            <parameter name="#105" description="Setpoint Unit (Literal String)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text48" height="30" width="300" left="69" top="650" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="..........................................................................."/>
+    <text name="Text49" height="30" width="300" left="69" top="650" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#7F8EA9" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="11" bold="true" italic="false" underline="false" strikethrough="false" caption="ADMIN LEVEL SETPOINT"/>
+    <text name="Text50" height="24" width="152" left="477" top="226" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="15" bold="true" italic="false" underline="false" strikethrough="false" caption="*** DEFAULT ***"/>
+</gfx>

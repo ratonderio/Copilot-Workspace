@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="onTop" cannotBeReplaced="false" positionX="0" positionY="0" securityCode="*" backColor="silver" titleBar="false" maximumTagUpdateRate="1" focusHighlightColor="lime" disableFocusHighlight="false" size="specifySizeInPixels" width="1280" height="800" displayNumber="0" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="#475778" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <text name="Txt_KnfiegateValves2" height="16" width="56" left="82" top="93" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="3 Alarms"/>
+    <text name="Txt_KnfiegateValves4" height="16" width="56" left="154" top="93" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="6 Alarms"/>
+    <text name="Txt_KnfiegateValves7" height="16" width="56" left="226" top="93" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="9 Alarms"/>
+    <group name="AlarmDescriptionControl" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="PolygonAlarm" height="53" width="340" left="25" top="230" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="StatusAlarm" visible="true" isReferenceObject="false">
+            <polyline name="FaultStatusAlarm" height="25" width="25" left="30" top="244" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" path="30 268 54 268 42 244 30 268 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.A}" expressionTrueState="visible"/>
+                </animations>
+            </polyline>
+            <rectangle name="AckStatusAlarm" height="25" width="25" left="30" top="244" visible="true" isReferenceObject="false" backStyle="solid" backColor="#FF8000" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="visible"/>
+                </animations>
+            </rectangle>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm" height="45" width="53" left="60" top="234" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="RESET" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="RESET" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#102.RESET_ACK}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <text name="TextTagAlarm" height="20" width="246" left="117" top="260" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#102}*/"/>
+        <group name="ResetAfterAckAlarm" visible="true" isReferenceObject="false">
+            <rectangle name="ResetPolygonAlarm" height="45" width="53" left="60" top="234" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm" height="16" width="44" left="65" top="249" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="RESET"/>
+            <animations>
+                <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="AlarmDescription" visible="true" isReferenceObject="false">
+            <stringInputEnable name="DescriptionStringInputAlarm" height="23" width="247" left="115" top="236" visible="true" isReferenceObject="false" audio="true" backColor="#E0E0E0" backStyle="transparent" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="40" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{::[#101]Program:HMI_GLOBAL_TEXT.#103}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="TextTagAlarm1" height="19" width="246" left="117" top="238" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/"/>
+        </group>
+        <animations>
+            <animateVisibility expression="({::[#101]Program:HMI_GLOBAL_TEXT.#103}=&quot;&quot;)" expressionTrueState="invisible"/>
+        </animations>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Alarm Tag" value=""/>
+            <parameter name="#103" description="Alarm Description Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="Txt_KnfiegateValves1" height="16" width="110" left="125" top="59" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="GLOBAL OBJECT"/>
+    <group name="Group50" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm9" height="34" width="64" left="563" top="208" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low&#xA; AMP ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm10" height="34" width="64" left="563" top="208" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High&#xA; AMP ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm11" height="34" width="64" left="563" top="208" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="MotorFaultWideAlarm1" height="20" width="82" left="650" top="196" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Flow Fault ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="MotorFaultWideAlarm" height="20" width="82" left="650" top="93" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Motor Fault ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="MotorFaultTallAlarm3" height="35" width="45" left="563" top="100" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Motor &#xA;Fault">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="LocalDisconnectWideAlarm" height="17" width="80" left="650" top="116" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Local Disc ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="LocalDisconnectWideAlarm2" height="17" width="80" left="650" top="136" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Door Fault ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="LocalDisconnectWideAlarm3" height="17" width="80" left="650" top="156" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Low Level ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="LocalDisconnectWideAlarm4" height="17" width="80" left="650" top="176" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" High Level ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <group name="Group13" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="ValveOpenProofAlarm" height="35" width="42" left="569" top="244" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Open &#xA;Fail">
+            <animations>
+                <animateVisibility expression="{[#1]#3.ALM.A} OR {[#1]#3.ALM.RESET_ACK} OR {[#1]#3.ALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#3.ALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="ValveClosedProofAlarm" height="35" width="44" left="569" top="244" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Close &#xA;Fail">
+            <animations>
+                <animateVisibility expression="{[#1]#4.ALM.A} OR {[#1]#4.ALM.RESET_ACK} OR {[#1]#4.ALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#4.ALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Open Solenoid" value=""/>
+            <parameter name="#3" description="Open Limit Switch" value=""/>
+            <parameter name="#4" description="Closed Limit Switch" value=""/>
+        </parameters>
+    </group>
+    <group name="Group48" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="ValveOpenProofAlarm2" height="35" width="42" left="563" top="64" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Open &#xA;Fail">
+            <animations>
+                <animateVisibility expression="{[#1]#3.ALM.A} OR {[#1]#3.ALM.RESET_ACK} OR {[#1]#3.ALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#3.ALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="ValveClosedProofAlarm2" height="35" width="44" left="563" top="64" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Close &#xA;Fail">
+            <animations>
+                <animateVisibility expression="{[#1]#4.ALM.A} OR {[#1]#4.ALM.RESET_ACK} OR {[#1]#4.ALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#4.ALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="ValveClosedProofAlarm3" height="35" width="42" left="563" top="64" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Pres &#xA;Fail">
+            <animations>
+                <animateVisibility expression="{[#1]#5.ALM.A} OR {[#1]#5.ALM.RESET_ACK} OR {[#1]#5.ALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#5.ALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Open Solenoid" value=""/>
+            <parameter name="#3" description="Open Limit Switch" value=""/>
+            <parameter name="#4" description="Closed Limit Switch" value=""/>
+            <parameter name="#5" description="Seal Pressure Switch" value=""/>
+        </parameters>
+    </group>
+    <group name="Group46" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm3" height="34" width="64" left="563" top="136" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low&#xA; Weight ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm4" height="34" width="64" left="563" top="136" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High&#xA; Weight  ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm5" height="34" width="64" left="563" top="136" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="Txt_Fans9" height="16" width="53" left="512" top="147" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="WEIGHT"/>
+    <group name="Group49" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm6" height="34" width="64" left="563" top="172" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low&#xA; Temp ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm7" height="34" width="64" left="563" top="172" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High&#xA; Temp ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm8" height="34" width="64" left="563" top="172" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="Txt_Fans11" height="16" width="37" left="528" top="183" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="TEMP"/>
+    <text name="Txt_Fans1" height="16" width="44" left="521" top="256" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="VALVE"/>
+    <text name="Txt_Fans2" height="16" width="30" left="535" top="220" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="AMP"/>
+    <group name="Group36" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm1" height="34" width="64" left="568" top="280" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low Diff&#xA; Pressure ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm" height="34" width="64" left="568" top="280" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High Diff&#xA; Pressure ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm2" height="34" width="64" left="568" top="280" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="Txt_Fans3" height="16" width="61" left="504" top="290" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="DIF PRES"/>
+    <group name="Group52" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm15" height="34" width="64" left="567" top="316" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low&#xA; Vacuum ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm16" height="34" width="64" left="567" top="316" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High&#xA; Vacuum ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm17" height="34" width="64" left="567" top="316" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <text name="LocalDisconnectWideAlarm5" height="17" width="90" left="650" top="219" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" High Vac Sw ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+        </parameters>
+    </text>
+    <text name="Txt_Fans4" height="16" width="57" left="508" top="333" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="VACUUM"/>
+    <text name="Txt_KnfiegateValves3" height="16" width="133" left="569" top="25" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="NO GLOBAL OBJECT"/>
+    <text name="LocalDisconnectWideAlarm1" height="23" width="69" left="651" top="63" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" /*LS:0 {#3}*/ ">
+        <animations>
+            <animateVisibility expression="{[#1]#2.ALM.A} OR {[#1]#2.ALM.RESET_ACK} OR {[#1]#2.ALM.SHOWALARM}" expressionTrueState="visible"/>
+            <animateColor expression="{[#1]#2.ALM.RESET_ACK}" blinkRate="2">
+                <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+            </animateColor>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Digital Input - Tag" value=""/>
+            <parameter name="#3" description="Fault - Indicator Words" value=""/>
+        </parameters>
+    </text>
+    <text name="Txt_Fans6" height="16" width="90" left="476" top="362" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="% POS VALVE"/>
+    <group name="Group51" visible="true" wallpaper="false" isReferenceObject="false">
+        <text name="HighDiffPressureAlarm12" height="34" width="64" left="567" top="352" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Low&#xA; Position ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.LOALM.A} OR {[#1]#2.LOALM.RESET_ACK} OR {[#1]#2.LOALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.LOALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm13" height="34" width="64" left="567" top="352" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="High&#xA; Postion ">
+            <animations>
+                <animateVisibility expression="{[#1]#2.HIALM.A} OR {[#1]#2.HIALM.RESET_ACK} OR {[#1]#2.HIALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.HIALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <text name="HighDiffPressureAlarm14" height="34" width="64" left="567" top="352" visible="true" isReferenceObject="false" backStyle="solid" backColor="#F00000" foreColor="white" wordWrap="true" sizeToFit="false" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption=" Device &#xA;Fault">
+            <animations>
+                <animateVisibility expression="{[#1]#2.DEVICEALM.A} OR {[#1]#2.DEVICEALM.RESET_ACK} OR {[#1]#2.DEVICEALM.SHOWALARM}" expressionTrueState="visible"/>
+                <animateColor expression="{[#1]#2.DEVICEALM.RESET_ACK}" blinkRate="2">
+                    <color value="0" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="red" backColor2="red" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                    <color value="1" foreBehavior="solid" foreColor1="white" foreColor2="white" backBehavior="solid" backColor1="#FF6800" backColor2="#FF6800" fillColorMode="2" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" fillEndColor="white" fillGradientStop="50" fillGradientDirection="gradientDirectionHorizontal" fillGradientShadingStyle="gradientHorizontalFromRight"/>
+                </animateColor>
+            </animations>
+        </text>
+        <parameters>
+            <parameter name="#1" description="Shortcut" value=""/>
+            <parameter name="#2" description="Analog Input - Tag" value=""/>
+        </parameters>
+    </group>
+    <group name="Alarm3Indicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <gotoButton name="Alarm3ResetGotoDisplay1" height="40" width="40" left="90" top="120" visible="true" isReferenceObject="false" audio="true" backColor="#FF8000" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 3 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND {[#1]#7.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Top Position" expression="{#9}"/>
+                <connection name="Left Position" expression="{#10}"/>
+            </connections>
+        </gotoButton>
+        <group name="Alarm3GotoDisplay1" visible="true" isReferenceObject="false">
+            <polyline name="Alarm3Triang1" height="40" width="40" left="90" top="120" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="90 159 129 159 109 120 90 159 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <gotoButton name="Alarm3Goto1" height="40" width="40" left="90" top="120" visible="true" isReferenceObject="false" audio="true" backColor="red" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 3 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="bottomCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <connections>
+                    <connection name="Top Position" expression="{#9}"/>
+                    <connection name="Left Position" expression="{#10}"/>
+                </connections>
+            </gotoButton>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND NOT {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND NOT {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND NOT {[#1]#7.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="MultistateIndicator3" height="29" width="26" left="98" top="131" visible="true" isReferenceObject="false" backStyle="transparent" borderStyle="none" borderUsesBackColor="true" borderWidth="8" description="" shape="rectangle" triggerType="value" currentStateId="3" captionOnBorder="false" setLastStateId="4">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="#" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="0" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="1" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="2" value="2" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="2" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="3" value="3" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="3" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Indicator" expression="{[#1]#3.A}+{[#1]#5.A}+{[#1]#7.A}"/>
+            </connections>
+        </multistateIndicator>
+        <animations>
+            <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value=""/>
+            <parameter name="#2" description="Device Info - PLC Tag (Basetag used for Basetag_HMI_Info Tag, ex. X01ALK01 for X01ALK01_HMI_Info)" value=""/>
+            <parameter name="#3" description="Alarm 1 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM)" value=""/>
+            <parameter name="#4" description="Alarm 1 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc.)" value=""/>
+            <parameter name="#5" description="Alarm 2 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#6" description="Alarm 2 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#7" description="Alarm 3 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#8" description="Alarm 3 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#9" description="HOA Y Position - HMI Tag (ex. zSPG_HOA_Y_POS)" value=""/>
+            <parameter name="#10" description="HOA X Position - HMI Tag (ex. zSPG_HOA3POS_X_POS_LEFT, zSPG_HOA3POS_X_POS_RIGHT)" value=""/>
+        </parameters>
+    </group>
+    <group name="Alarm6Indicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <gotoButton name="Alarm6ResetGotoDisplay1" height="40" width="40" left="162" top="120" visible="true" isReferenceObject="false" audio="true" backColor="#FF8000" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 6 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12},{#13},{#14},{#15},{#16}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND {[#1]#7.Reset_Ack}) OR ({[#1]#9.A} AND {[#1]#9.Reset_Ack}) OR ({[#1]#11.A} AND {[#1]#11.Reset_Ack}) OR ({[#1]#13.A} AND {[#1]#13.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Top Position" expression="{#15}"/>
+                <connection name="Left Position" expression="{#16}"/>
+            </connections>
+        </gotoButton>
+        <group name="Alarm6GotoDisplay1" visible="true" isReferenceObject="false">
+            <polyline name="Alarm6Triang1" height="40" width="40" left="162" top="120" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="162 159 201 159 181 120 162 159 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <gotoButton name="Alarm6Goto1" height="40" width="40" left="162" top="120" visible="true" isReferenceObject="false" audio="true" backColor="red" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 6 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12},{#13},{#14},{#15},{#16}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="bottomCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <connections>
+                    <connection name="Top Position" expression="{#15}"/>
+                    <connection name="Left Position" expression="{#16}"/>
+                </connections>
+            </gotoButton>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND NOT {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND NOT {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND NOT {[#1]#7.Reset_Ack}) OR ({[#1]#9.A} AND NOT {[#1]#9.Reset_Ack}) OR ({[#1]#11.A} AND NOT {[#1]#11.Reset_Ack}) OR ({[#1]#13.A} AND NOT {[#1]#13.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="MultistateIndicator4" height="29" width="26" left="170" top="131" visible="true" isReferenceObject="false" backStyle="transparent" borderStyle="none" borderUsesBackColor="true" borderWidth="8" description="" shape="rectangle" triggerType="value" currentStateId="6" captionOnBorder="false" setLastStateId="7">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="#" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="0" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="1" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="2" value="2" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="false" italic="false" underline="false" strikethrough="false" caption="2" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="3" value="3" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="3" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="4" value="4" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="4" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="5" value="5" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="5" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="6" value="6" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="6" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#9.A} OR {[#1]#11.A} OR {[#1]#13.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Indicator" expression="{[#1]#3.A}+{[#1]#5.A}+{[#1]#7.A}+{[#1]#9.A}+{[#1]#11.A}+{[#1]#13.A}"/>
+            </connections>
+        </multistateIndicator>
+        <animations>
+            <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#9.A} OR {[#1]#11.A} OR {[#1]#13.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm}" expressionTrueState="visible"/>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value=""/>
+            <parameter name="#2" description="Device Info - PLC Tag (Basetag used for Basetag_HMI_Info Tag, ex. X01ALK01 for X01ALK01_HMI_Info)" value=""/>
+            <parameter name="#3" description="Alarm 1 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM)" value=""/>
+            <parameter name="#4" description="Alarm 1 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc.)" value=""/>
+            <parameter name="#5" description="Alarm 2 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#6" description="Alarm 2 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#7" description="Alarm 3 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#8" description="Alarm 3 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#9" description="Alarm 4 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM)" value=""/>
+            <parameter name="#10" description="Alarm 4 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc.)" value=""/>
+            <parameter name="#11" description="Alarm 5 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#12" description="Alarm 5 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#13" description="Alarm 6 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#14" description="Alarm 6 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#15" description="HOA Y Position - HMI Tag (ex. zSPG_HOA_Y_POS)" value=""/>
+            <parameter name="#16" description="HOA X Position - HMI Tag (ex. zSPG_HOA3POS_X_POS_LEFT, zSPG_HOA3POS_X_POS_RIGHT)" value=""/>
+        </parameters>
+    </group>
+    <group name="Alarm9Indicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <gotoButton name="Alarm6ResetGotoDisplay2" height="40" width="40" left="234" top="120" visible="true" isReferenceObject="false" audio="true" backColor="#FF8000" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 9 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12},{#13},{#14},{#15},{#16},{#17},{#18},{#19},{#20},{#21},{#22}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND {[#1]#7.Reset_Ack}) OR ({[#1]#9.A} AND {[#1]#9.Reset_Ack}) OR ({[#1]#11.A} AND {[#1]#11.Reset_Ack}) OR ({[#1]#13.A} AND {[#1]#13.Reset_Ack}) OR ({[#1]#15.A} AND {[#1]#15.Reset_Ack}) OR ({[#1]#17.A} AND {[#1]#17.Reset_Ack}) OR ({[#1]#19.A} AND {[#1]#19.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm} OR {[#1]#15.Show_Alarm} OR {[#1]#17.Show_Alarm} OR {[#1]#19.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Top Position" expression="{#21}"/>
+                <connection name="Left Position" expression="{#22}"/>
+            </connections>
+        </gotoButton>
+        <group name="Alarm6GotoDisplay2" visible="true" isReferenceObject="false">
+            <polyline name="Alarm6Triang2" height="40" width="40" left="234" top="120" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="234 159 273 159 253 120 234 159 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <gotoButton name="Alarm6Goto2" height="40" width="40" left="234" top="120" visible="true" isReferenceObject="false" audio="true" backColor="red" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - 9 Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12},{#13},{#14},{#15},{#16},{#17},{#18},{#19},{#20},{#21},{#22}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="bottomCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <connections>
+                    <connection name="Top Position" expression="{#21}"/>
+                    <connection name="Left Position" expression="{#22}"/>
+                </connections>
+            </gotoButton>
+            <animations>
+                <animateVisibility expression="({[#1]#3.A} AND NOT {[#1]#3.Reset_Ack}) OR ({[#1]#5.A} AND NOT {[#1]#5.Reset_Ack}) OR ({[#1]#7.A} AND NOT {[#1]#7.Reset_Ack}) OR ({[#1]#9.A} AND NOT {[#1]#9.Reset_Ack}) OR ({[#1]#11.A} AND NOT {[#1]#11.Reset_Ack}) OR ({[#1]#13.A} AND NOT {[#1]#13.Reset_Ack}) OR ({[#1]#15.A} AND NOT {[#1]#15.Reset_Ack}) OR ({[#1]#17.A} AND NOT {[#1]#17.Reset_Ack}) OR ({[#1]#19.A} AND NOT {[#1]#19.Reset_Ack}) OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm} OR {[#1]#15.Show_Alarm} OR {[#1]#17.Show_Alarm} OR {[#1]#19.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="MultistateIndicator1" height="29" width="26" left="242" top="131" visible="true" isReferenceObject="false" backStyle="transparent" borderStyle="none" borderUsesBackColor="true" borderWidth="8" description="" shape="rectangle" triggerType="value" currentStateId="9" captionOnBorder="false" setLastStateId="10">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="#" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="0" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="1" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="2" value="2" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="false" italic="false" underline="false" strikethrough="false" caption="2" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="3" value="3" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="3" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="4" value="4" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="4" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="5" value="5" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="5" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="6" value="6" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="6" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="7" value="7" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="7" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="8" value="8" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="8" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="9" value="9" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="9" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#9.A} OR {[#1]#11.A} OR {[#1]#13.A} OR {[#1]#15.A} OR {[#1]#17.A} OR {[#1]#19.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm} OR {[#1]#15.Show_Alarm} OR {[#1]#17.Show_Alarm} OR {[#1]#19.Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Indicator" expression="{[#1]#3.A}+{[#1]#5.A}+{[#1]#7.A}+{[#1]#9.A}+{[#1]#11.A}+{[#1]#13.A}+{[#1]#15.A}+{[#1]#17.A}+{[#1]#19.A}"/>
+            </connections>
+        </multistateIndicator>
+        <animations>
+            <animateVisibility expression="{[#1]#3.A} OR {[#1]#5.A} OR {[#1]#7.A} OR {[#1]#9.A} OR {[#1]#11.A} OR {[#1]#13.A} OR {[#1]#15.A} OR {[#1]#17.A} OR {[#1]#19.A} OR {[#1]#3.Show_Alarm} OR {[#1]#5.Show_Alarm} OR {[#1]#7.Show_Alarm} OR {[#1]#9.Show_Alarm} OR {[#1]#11.Show_Alarm} OR {[#1]#13.Show_Alarm} OR {[#1]#15.Show_Alarm} OR {[#1]#17.Show_Alarm} OR {[#1]#19.Show_Alarm}" expressionTrueState="visible"/>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value=""/>
+            <parameter name="#2" description="Device Info - PLC Tag (Basetag used for Basetag_HMI_Info Tag, ex. X01ALK01 for X01ALK01_HMI_Info)" value=""/>
+            <parameter name="#3" description="Alarm 1 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM)" value=""/>
+            <parameter name="#4" description="Alarm 1 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc.)" value=""/>
+            <parameter name="#5" description="Alarm 2 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#6" description="Alarm 2 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#7" description="Alarm 3 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#8" description="Alarm 3 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#9" description="Alarm 4 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#10" description="Alarm 4 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#11" description="Alarm 5 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#12" description="Alarm 5 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#13" description="Alarm 6 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#14" description="Alarm 6 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#15" description="Alarm 7 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#16" description="Alarm 7 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#17" description="Alarm 8 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#18" description="Alarm 8 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#19" description="Alarm 9 Tag - PLC Tag SPG_ALARM UDT (ex. X01ALK01_MCY.ALM, BLANK_DI.ALM if none)" value=""/>
+            <parameter name="#20" description="Alarm 9 Description - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. MCY, LD, ZSS, etc., BLANK if none)" value=""/>
+            <parameter name="#21" description="HOA Y Position - HMI Tag (ex. zSPG_HOA_Y_POS)" value=""/>
+            <parameter name="#22" description="HOA X Position - HMI Tag (ex. zSPG_HOA3POS_X_POS_LEFT, zSPG_HOA3POS_X_POS_RIGHT)" value=""/>
+        </parameters>
+    </group>
+    <text name="Text7" height="32" width="320" left="34" top="179" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="---------- (GLOBAL OBJECTS - TO BE COPIED &amp;         &#xA;           USED FOR ALARM POP UPS) ----------"/>
+    <text name="Text42" height="32" width="321" left="35" top="14" visible="true" wallpaper="false" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="---------- (GLOBAL OBJECTS - TO BE COPIED          &#xA;           AND PASTED ON SYSTEM SCREENS) ----------"/>
+    <text name="Txt_KnfiegateValves5" height="16" width="58" left="298" top="93" visible="true" wallpaper="false" isReferenceObject="false" backStyle="solid" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="Hi/Lo Tol"/>
+    <group name="AlarmTolIndicator" visible="true" wallpaper="false" isReferenceObject="false">
+        <gotoButton name="Alarm3ResetGotoDisplay2" height="40" width="40" left="306" top="120" visible="true" isReferenceObject="false" audio="true" backColor="#FF8000" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - Tol Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+            <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+            <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+            <animations>
+                <animateVisibility expression="({[#1]#3.HITOLALM.A} AND {[#1]#3.HITOLALM.Reset_Ack}) OR ({[#1]#3.LOTOLALM..A} AND {[#1]#3.LOTOLALM..Reset_Ack}) OR {[#1]#3.HITOLALM.Show_Alarm} OR {[#1]#3.LOTOLALM..Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Top Position" expression="{#11}"/>
+                <connection name="Left Position" expression="{#12}"/>
+            </connections>
+        </gotoButton>
+        <group name="Alarm3GotoDisplay2" visible="true" isReferenceObject="false">
+            <polyline name="Alarm3Triang2" height="40" width="40" left="306" top="120" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" path="306 159 345 159 325 120 306 159 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <gotoButton name="Alarm3Goto2" height="40" width="40" left="306" top="120" visible="true" isReferenceObject="false" audio="true" backColor="red" backStyle="transparent" borderStyle="none" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" borderColor="black" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" displayPosition="false" displayLeftPosition="0" displayTopPosition="0" UseVariableDisplay="false" UseVariableDisplayPosition="true" display="Device Fault - Tol Alarms" parameterFile="" parameterList="{#1},{#2},{#3},{#4},{#5},{#6},{#7},{#8},{#9},{#10},{#11},{#12}" parameterType="parameterList" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <caption fontFamily="Arial" fontSize="9" bold="true" italic="false" underline="false" strikethrough="false" caption="" color="white" backColor="navy" backStyle="transparent" alignment="bottomCenter" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <connections>
+                    <connection name="Top Position" expression="{#11}"/>
+                    <connection name="Left Position" expression="{#12}"/>
+                </connections>
+            </gotoButton>
+            <animations>
+                <animateVisibility expression="({[#1]#3.HITOLALM.A} AND NOT {[#1]#3.HITOLALM.Reset_Ack}) OR ({[#1]#3.LOTOLALM..A} AND NOT {[#1]#3.LOTOLALM..Reset_Ack}) OR {[#1]#3.HITOLALM.Show_Alarm} OR {[#1]#3.LOTOLALM..Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <multistateIndicator name="MultistateIndicator2" height="29" width="26" left="314" top="131" visible="true" isReferenceObject="false" backStyle="transparent" borderStyle="none" borderUsesBackColor="true" borderWidth="8" description="" shape="rectangle" triggerType="value" currentStateId="1" captionOnBorder="false" setLastStateId="4">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="#" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="0" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="HI" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="2" value="2" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="LO" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="3" value="3" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="13" bold="true" italic="false" underline="false" strikethrough="false" caption="2" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#1]#3.HITOLALM.A} OR {[#1]#3.LOTOLALM..A} OR {[#1]#3.HITOLALM.Show_Alarm} OR {[#1]#3.LOTOLALM..Show_Alarm}" expressionTrueState="visible"/>
+            </animations>
+            <connections>
+                <connection name="Indicator" expression="{[#1]#3.HITOLALM.A}+({[#1]#3.LOTOLALM..A})*2"/>
+            </connections>
+        </multistateIndicator>
+        <animations>
+            <animateVisibility expression="{[#1]#3.HITOLALM.A} OR {[#1]#3.LOTOLALM..A} OR {[#1]#7.A} OR {[#1]#3.HITOLALM.Show_Alarm} OR {[#1]#3.LOTOLALM..Show_Alarm} OR {[#1]#7.Show_Alarm}" expressionTrueState="visible"/>
+        </animations>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value=""/>
+            <parameter name="#2" description="Device Info - PLC Tag (Basetag used for Basetag_HMI_Info Tag, ex. X01FDR01 for X01FDR01_HMI_Info)" value=""/>
+            <parameter name="#3" description="Scale Tag - PLC Tag SPG_SCALES UDT (ex. X01FDR01_WT)" value=""/>
+            <parameter name="#4" description="HiTol Desc - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. HITOL, etc.)" value=""/>
+            <parameter name="#5" description="HiTol Reject PB - PLC Tag BOOL UDT (ex. X01FDR01_WT.HITOLALM.Reset_Ack, or SPG_XFR.Abort_PB, etc.)" value=""/>
+            <parameter name="#6" description="HiTol Accept PB - PLC Tag BOOL UDT (ex. X01FDR01_WT.HITOLALM.Reset_Ack, or SPG_XFR.Accept_PB, etc.)" value=""/>
+            <parameter name="#7" description="LoTol Desc - PLC Tag HMI_GLOBAL_TEXT Routine Tag (ex. LOTOL, etc.)" value=""/>
+            <parameter name="#8" description="LoTol Reject PB - PLC Tag BOOL UDT (ex. X01FDR01_WT.LOTOLALM.Reset_Ack, or SPG_XFR.Abort_PB, etc.)" value=""/>
+            <parameter name="#9" description="LoTol Accept PB - PLC Tag BOOL UDT (ex. X01FDR01_WT.LOTOLALM.Reset_Ack, or SPG_XFR.Accept_PB, etc.)" value=""/>
+            <parameter name="#10" description="Weight Units - Literal String (ex. lbs, kg, etc.)" value=""/>
+            <parameter name="#11" description="HOA Y Position - HMI Tag (ex. zSPG_HOA_Y_POS)" value=""/>
+            <parameter name="#12" description="HOA X Position - HMI Tag (ex. zSPG_HOA3POS_X_POS_LEFT, zSPG_HOA3POS_X_POS_RIGHT)" value=""/>
+        </parameters>
+    </group>
+    <group name="AlarmDescriptionControl1" visible="true" wallpaper="false" isReferenceObject="false">
+        <rectangle name="PolygonAlarm1" height="53" width="410" left="25" top="304" visible="true" isReferenceObject="false" backStyle="solid" backColor="#E0E0E0" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="StatusAlarm1" visible="true" isReferenceObject="false">
+            <polyline name="FaultStatusAlarm1" height="25" width="25" left="30" top="318" visible="true" isReferenceObject="false" backStyle="solid" backColor="red" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" path="30 342 54 342 42 318 30 342 " endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.A}" expressionTrueState="visible"/>
+                </animations>
+            </polyline>
+            <rectangle name="AckStatusAlarm1" height="25" width="25" left="30" top="318" visible="true" isReferenceObject="false" backStyle="solid" backColor="#FF8000" foreColor="black" lineStyle="none" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                <animations>
+                    <animateVisibility expression="{[#101]#102.RESET_ACK}" expressionTrueState="visible"/>
+                </animations>
+            </rectangle>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm1" height="45" width="53" left="128" top="308" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#105}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <text name="TextTagAlarm2" height="19" width="246" left="187" top="335" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="/*LS:0 {#102}*/"/>
+        <group name="ResetAfterAckAlarm1" visible="true" isReferenceObject="false">
+            <rectangle name="ResetPolygonAlarm1" height="45" width="53" left="128" top="308" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm1" height="15" width="49" left="130" top="323" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="ACCEPT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#105}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <group name="AlarmDescription1" visible="true" isReferenceObject="false">
+            <stringInputEnable name="DescriptionStringInputAlarm1" height="23" width="247" left="185" top="310" visible="true" isReferenceObject="false" audio="true" backColor="#E0E0E0" backStyle="transparent" borderStyle="raised" borderUsesBackColor="true" borderWidth="2" description="" highlightColor="lime" borderColor="navy" patternColor="white" patternStyle="none" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" blink="false" enterKeyControlDelay="400" enterKeyHandshakeTime="4" enterKeyHoldTime="250" handshakeReset="nonZeroValue" keyNavigation="false" maskScratchpad="false" takeFocusOnPress="false" numberOfInputCharacters="40" fillCharacter="null" stringPopup="keyboard" captionOnBorder="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+                <caption fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/" color="black" backColor="navy" backStyle="transparent" alignment="middleLeft" wordWrap="true" blink="false"/>
+                <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                <animations>
+                    <animateVisibility expression="{[SPG_PLC01]DEVICE_INFO_ENABLE}" expressionTrueState="visible"/>
+                </animations>
+                <connections>
+                    <connection name="Value" expression="{::[#101]Program:HMI_GLOBAL_TEXT.#103}"/>
+                </connections>
+            </stringInputEnable>
+            <text name="TextTagAlarm3" height="19" width="246" left="187" top="312" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="false" alignment="middleLeft" fontFamily="Arial" fontSize="10" bold="true" italic="false" underline="false" strikethrough="false" caption="/*S:0 {::[#101]Program:HMI_GLOBAL_TEXT.#103}*/"/>
+        </group>
+        <maintainedButton name="ResetMaintainedPushButtonAlarm2" height="45" width="53" left="60" top="308" visible="true" isReferenceObject="false" audio="true" backStyle="solid" borderStyle="line" borderUsesBackColor="false" borderWidth="1" description="" highlightColor="lime" horizontalMargin="0" verticalMargin="0" shape="rectangle" touch="true" nextStateBasedOn="currentState" currentStateId="0" captionOnBorder="false" RequireElectronicSignature="false" AllowBlankComment="false" RequireReAuthentication="false" RequireCounterSignature="false" AuthorizedGroup="Administrators" ESDomainNameVisible="false" ESDomainNameType="ESDomainNameConstant" ESDomainName="" VariableDomainName="" ESDomainNameDisable="false">
+            <states>
+                <state stateId="Error" backColor="navy" borderColor="navy" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="10" bold="false" italic="false" underline="false" strikethrough="false" caption="Error" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="0" value="0" backColor="silver" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="black" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+                <state stateId="1" value="1" backColor="red" borderColor="black" patternColor="white" patternStyle="none" blink="false" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight">
+                    <caption fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT" color="white" backColor="navy" backStyle="transparent" alignment="middleCenter" wordWrap="true" blink="false"/>
+                    <imageSettings imageName="" alignment="middleCenter" backStyle="transparent" color="white" backColor="navy" scaled="false" blink="false"/>
+                </state>
+            </states>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="invisible"/>
+            </animations>
+            <connections>
+                <connection name="Value" expression="{[#101]#104}"/>
+                <connection name="Indicator" expression="{[#101]#102.A} AND (NOT{[#101]#102.RESET_ACK})"/>
+            </connections>
+        </maintainedButton>
+        <group name="ResetAfterAckAlarm2" visible="true" isReferenceObject="false">
+            <rectangle name="ResetPolygonAlarm2" height="45" width="53" left="60" top="308" visible="true" isReferenceObject="false" backStyle="solid" backColor="silver" foreColor="black" lineStyle="solid" lineWidth="1" patternStyle="none" patternColor="black" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+            <text name="ResetTextAlarm2" height="15" width="48" left="63" top="323" visible="true" isReferenceObject="false" backStyle="transparent" backColor="white" foreColor="black" wordWrap="true" sizeToFit="true" alignment="middleCenter" fontFamily="Arial" fontSize="9" bold="false" italic="false" underline="false" strikethrough="false" caption="REJECT"/>
+            <animations>
+                <animateVisibility expression="{[#101]#104}" expressionTrueState="visible"/>
+            </animations>
+        </group>
+        <animations>
+            <animateVisibility expression="({::[#101]Program:HMI_GLOBAL_TEXT.#103}=&quot;&quot;)" expressionTrueState="invisible"/>
+        </animations>
+        <parameters>
+            <parameter name="#101" description="Shortcut" value=""/>
+            <parameter name="#102" description="Alarm Tag" value=""/>
+            <parameter name="#103" description="Alarm Description Tag" value=""/>
+            <parameter name="#104" description="Alarm Reject PB" value=""/>
+            <parameter name="#105" description="Alarm Accept PB" value=""/>
+        </parameters>
+    </group>
+</gfx>

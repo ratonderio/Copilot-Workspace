@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gfx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Gfx-ME16.xsd">
+    <displaySettings displayType="replace" securityCode="*" backColor="white" maximumTagUpdateRate="1" focusHighlightColor="lime" disableFocusHighlight="false" width="1024" height="768" displayNumber="1" disableInitialInputFocus="false" startupMacro="" shutdownMacro="" useGradientStyle="false" endColor="teal" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+    <group name="Scale_RadialFill" visible="true" wallpaper="false" isReferenceObject="false">
+        <ellipse name="RadialFill_Back1" height="400" width="400" left="37" top="27" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#C6C6C6" foreColor="#A0A0A4" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight"/>
+        <group name="RadialFill_Group" visible="true" isReferenceObject="false">
+            <arc name="RadialFill_Arc0" height="9" width="50" left="231" top="27" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="1.37140873770742" endAngle="1.58602357617201">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc1" height="18" width="44" left="274" top="31" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="1.16857476113279" endAngle="1.36643570544773">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc2" height="26" width="42" left="311" top="43" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="0.965893923859484" endAngle="1.16857476113279">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc3" height="34" width="38" left="346" top="62" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="0.756629124579855" endAngle="0.965893923859484">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc4" height="42" width="34" left="376" top="88" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="0.54302592356038" endAngle="0.763818779830918">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc5" height="43" width="24" left="403" top="122" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="0.336195777507203" endAngle="0.54302592356038">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc6" height="47" width="17" left="420" top="158" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="0.132551532296674" endAngle="0.340978953496349">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc7" height="48" width="7" left="429" top="199" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="6.20173326287372" endAngle="0.127509558215238">
+                <transform scaleWidth="-3.5" scaleHeight="192.699996948242" shearWidth="0" shearHeight="0" offsetWidth="435.5" offsetHeight="226.499954223633"/>
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc8" height="49" width="14" left="423" top="238" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="5.99512986012896" endAngle="6.2118778423943">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc9" height="47" width="24" left="406" top="281" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="5.7741144187572" endAngle="5.99027290965406">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc10" height="42" width="31" left="382" top="320" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="5.56244509020612" endAngle="5.7741144187572">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc11" height="36" width="39" left="352" top="353" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="5.35386169439392" endAngle="5.56960585596665">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc12" height="29" width="43" left="316" top="382" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="5.14195887779849" endAngle="5.35386169439392">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc13" height="20" width="46" left="277" top="403" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="4.9327117284995" endAngle="5.14195887779849">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc14" height="9" width="51" left="233" top="416" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="4.70731288185139" endAngle="4.9327117284995">
+                <transform scaleWidth="196.747985839844" scaleHeight="-80" shearWidth="0" shearHeight="0" offsetWidth="237.000045776367" offsetHeight="499"/>
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc15" height="10" width="46" left="192" top="416" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="4.49703128068695" endAngle="4.702237044894">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc16" height="21" width="48" left="153" top="403" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="4.28744640562965" endAngle="4.50802835903752">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc17" height="29" width="44" left="116" top="382" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="4.07091626637546" endAngle="4.28744640562965">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc18" height="34" width="37" left="86" top="354" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.86233287056326" endAngle="4.06786954200451">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc19" height="42" width="31" left="62" top="320" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.65066354201218" endAngle="3.86233287056326">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc20" height="46" width="23" left="45" top="281" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.43450505111532" endAngle="3.64376993786803">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc21" height="48" width="13" left="38" top="241" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.22811082494217" endAngle="3.44083896919227">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc22" height="48" width="7" left="37" top="200" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="3.01975021656988" endAngle="3.22811082494217">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc23" height="49" width="18" left="38" top="158" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="2.80061370009344" endAngle="3.01975021656988">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc24" height="45" width="25" left="47" top="123" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="2.6029153118354" endAngle="2.81663698196322">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc25" height="40" width="31" left="65" top="90" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="2.39560060365934" endAngle="2.6029153118354">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc26" height="34" width="37" left="88" top="64" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="2.19399565672896" endAngle="2.40275579545982">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc27" height="26" width="44" left="119" top="44" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="1.98437192953119" endAngle="2.19399565672896">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc28" height="18" width="44" left="155" top="31" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="1.78011975036135" endAngle="1.98233695127329">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+            <arc name="RadialFill_Arc29" height="10" width="48" left="192" top="27" visible="true" isReferenceObject="false" backStyle="transparent" backColor="#3F3F3F" foreColor="#3F3F3F" lineStyle="solid" lineWidth="7" patternStyle="none" patternColor="#E0E0E0" endColor="white" gradientStop="50" gradientDirection="gradientDirectionHorizontal" gradientShadingStyle="gradientHorizontalFromRight" startAngle="1.5758724253282" endAngle="1.78615402649263">
+                <animations>
+                    <animateVisibility expression="If ({[#1]#2.WT.Target} &lt;= 0) Then 0  Else ((({[#1]#2.WT.Net}/{[#1]#2.WT.Target})*60) &gt;= 1)" expressionTrueState="visible"/>
+                </animations>
+            </arc>
+        </group>
+        <parameters>
+            <parameter name="#1" description="SHORTCUT" value=""/>
+            <parameter name="#2" description="Scale Tag - PLC Tag SPG_SCALES UDT (ex. X01BIN01_WT)" value=""/>
+        </parameters>
+    </group>
+</gfx>

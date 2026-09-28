@@ -1,6 +1,7 @@
 # ============================================================
-# PLC Helper - conservative initial ignore rules
-# Review before first remote push.
+# PLC Helper
+# Generic repository exclusions.
+# Project-specific exclusions belong inside each project folder.
 # ============================================================
 
 # OS / editor
@@ -11,6 +12,9 @@ desktop.ini
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# Local inventory files
+/folder_structure.txt
 
 # Python
 __pycache__/
@@ -36,11 +40,10 @@ build/
 *login*
 *logins*
 
-# Current library contains a customer-login workbook.
+# Known sensitive workbook
 **/1100###### Customer HMI Logins.xlsx
 
-# Rockwell / automation binary project artifacts.
-# Prefer textual L5X/L5K/XML exports for this repository.
+# Rockwell / automation binary project artifacts
 *.ACD
 *.acd
 *.APA
@@ -71,21 +74,9 @@ generated/
 output/
 reports/generated/
 
-# ------------------------------------------------------------
-# Project-specific material is excluded by default.
-# Opt sanitized/project-approved source back in intentionally.
-# Project documentation/template scaffolding can be tracked.
-# ------------------------------------------------------------
-Projects/*
-!Projects/_project_template/
-!Projects/_project_template/**
-!Projects/**/
-!Projects/**/README.md
-!Projects/**/docs/
-!Projects/**/docs/**
-!Projects/**/tests/
-!Projects/**/tests/*.md
-
-# If you intentionally want sanitized textual project exports
-# tracked later, add narrow ! exceptions here instead of
-# broadly enabling all of Projects/.
+# Binary-only reference areas not needed by the AI workspace yet.
+# Remove an entry later if you intentionally decide to version it.
+/device setup parameters/
+/programs/
+/templates/Operator Manual/
+/templates/State Logic/
