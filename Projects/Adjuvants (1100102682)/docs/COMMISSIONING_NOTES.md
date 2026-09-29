@@ -1,22 +1,56 @@
 # Commissioning Notes
 
-Use this file for field-observed facts that may differ from design drawings or earlier requirements.
+Use this file for field-observed facts that may differ from design drawings, intended sequence, or earlier requirements.
 
 ## Current consolidated observations
 
+### 2026-09-29 — Routing architecture restored
+
+**Observed / engineering direction:**
+
+The late-September simplification to one fixed material lane per campaign is no longer the design basis.
+
+The intended architecture is again:
+
+- `X01SCH01` may convey to either `X01BDR01` or `X01BDR02`
+- `X01SCH02` may convey to either `X01BDR01` or `X01BDR02`
+- one campaign may use one or both scale hoppers
+- both selected hoppers feed the same selected blender
+- the scale hoppers convey one at a time through the shared blower
+
+The engineer has re-imported earlier `BLENDER_XFR` and `SPG_BLP_XFR` routines and will provide scrubbed copies for reconciliation.
+
+**Status:** Confirmed design direction; implementation review pending restored routine scrub.
+
 ### Available signals
 
-During commissioning/review, the project was simplified relative to earlier documentation.
+During commissioning/review, several signals assumed by older documentation were reported unavailable or removed.
 
-Reported unavailable/removed signals have included BBU-related feedback previously assumed by older logic/designs, BBU door/bag-empty style signals used in earlier concepts, proof/feedback assumptions on some airlocks, and hose-proof assumptions present in earlier documentation.
+Reported unavailable/removed signals have included:
+
+- BBU-related feedback assumed by earlier concepts
+- BBU door / bag-empty style signals
+- proof/feedback assumptions on some airlocks
+- hose-proof assumptions present in earlier documentation
 
 Before relying on any such signal, verify the promoted current I/O/tags and actual installation.
+
+Restoring swappable hoses does **not** by itself restore nonexistent hose-proof switches. The route must still be validated using whatever mechanism actually exists in the installed system and HMI, such as available valve feedback, a maintained selection, an operator acknowledgment, or verified physical proof inputs if they are later confirmed.
 
 ### Scale-hopper simulation
 
 Dry-run testing has required manual/simulated manipulation of scale-hopper level/weight behavior.
 
 Simulation logic must remain clearly distinguishable from production logic.
+
+After the restored routines are promoted, simulation must be rechecked for:
+
+- either hopper to either blender
+- single-hopper campaigns
+- dual-hopper campaigns
+- one-at-a-time convey ownership
+- route changes / hose-selection permissives
+- campaign completion and weight accounting
 
 ### Solimar agitation
 
@@ -26,11 +60,33 @@ Scale-hopper Solimar pads should use pulsed operation according to the establish
 
 ### Shared blower
 
-The dedicated convey lanes share a blower and are not intended to convey simultaneously.
+Both scale-hopper convey paths share the same blower.
+
+They are not intended to convey simultaneously. Any dual-hopper campaign must serialize physical convey/purge ownership even if the inactive hopper is refilling or otherwise preparing for its next transfer.
 
 ### Bag dump
 
-The bag-dump path is outside the immediate commissioning scope unless explicitly reintroduced.
+The physical/source relationship remains:
+
+```text
+BGD01 -> SCH02
+```
+
+The bag-dump path may remain outside the immediate commissioning test scope, but the restored architecture must not erase or contradict its role as an alternate source for `X01SCH02`.
+
+Do not expand or redesign BGD logic until it is explicitly brought into the active commissioning scope.
+
+### Direct dump / bypass
+
+The later customer-requested direct dump-to-blender / bypass behavior remains a separate functional requirement unless explicitly withdrawn.
+
+Restoring the original hose-routing architecture does not imply that bypass material should be included in normal scale-hopper weight accounting.
+
+## Historical note
+
+The 2026-09-24 through 2026-09-28 "one campaign = one BBU + one scale hopper + one blender" simplification should now be treated as a superseded design detour, not as an as-built physical limitation.
+
+Any actual field observations made during that period, especially missing signals and equipment behavior, remain valid commissioning evidence unless contradicted by later field verification.
 
 ## Future note format
 

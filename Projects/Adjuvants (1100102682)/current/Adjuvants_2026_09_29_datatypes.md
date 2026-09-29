@@ -293,27 +293,6 @@ Memory Bit Array |
 | BBU02_STALL_OS | BIT | 0 |  |
 | BBU_STALL_BAND_SP | REAL | 0 |  |
 | BBU_STALL_TIME_SP | REAL | 0 |  |
-| ACTIVE_LINE | DINT | 0 | Line locked for the running campaign (1 or 2) |
-| LINE_WT | REAL | 0 | Selected scale hopper weight |
-| LINE_HIGH_LEVEL | BIT | 0 | Selected scale hopper high level |
-| LINE_DRAINED | BIT | 0 | Selected hopper at or below RESIDUAL_WT_SP |
-| LINE_FEEDER_RUNNING | BIT | 0 | Selected BBU airlock running |
-| LINE_CONNECTED | BIT | 0 | Selected convey hose connected |
-| BBU01_BAG_EMPTY_PB | BIT | 0 | HMI / panel BAG EMPTY, BBU01 (PLC resets) |
-| BBU02_BAG_EMPTY_PB | BIT | 0 | HMI / panel BAG EMPTY, BBU02 (PLC resets) |
-| BAG_EMPTY_CMD | BIT | 0 | Internal: bag empty this scan |
-| BAG_LOADED_CMD | BIT | 0 | Internal: bag loaded / retry this scan |
-| BAG_EMPTY_SW_OS | BIT | 0 | ONS storage for the bag-empty paddle |
-| BAG_ACTIVE | BIT | 0 | A bag is hung and feeding |
-| BAG_CHANGE_REQUIRED | BIT | 0 | Operator must hang the next bag (HMI lamp) |
-| NO_FLOW | BIT | 0 | Fill stalled with an empty hopper (HMI lamp) |
-| FILL_STALL_WT_SAMPLE | REAL | 0 | Stall detection sample |
-| FILL_STALL_WT_HIGH | REAL | 0 | Stall detection bound |
-| FILL_STALL_TMR | TIMER | 0 | Stall timer |
-| WEIGHT_STABLE_TMR | TIMER | 0 | Settle timer for states 2 and 5 |
-| PRECONVEY_WT | REAL | 0 | Stable weight before convey |
-| POSTCONVEY_WT | REAL | 0 | Stable weight after convey |
-| DELIVERED_WT | REAL | 0 | Weight delivered by the last convey |
 
 ### SPG_BOOL_ARRAY
 _SPG BOOL ARRAY

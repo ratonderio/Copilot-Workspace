@@ -8,7 +8,16 @@ Use this authority model.
 
 A current instruction from the engineer overrides repository assumptions for the task at hand.
 
-If the instruction appears to conflict with an established safety boundary or physical fact, report the conflict rather than silently reconciling it.
+As of 2026-09-29, the explicit engineering direction is to restore the original flexible hopper-to-blender routing:
+
+- either scale hopper may feed either blender
+- one campaign may use one or both scale hoppers
+- both hoppers, when selected, feed the same campaign destination
+- physical convey remains one hopper at a time through the shared blower
+
+The 2026-09-24 through 2026-09-28 fixed-lane/single-hopper-per-campaign simplification is therefore historical unless the engineer explicitly reinstates it.
+
+If an instruction appears to conflict with an established safety boundary or physical fact, report the conflict rather than silently reconciling it.
 
 ## 2. Current accepted project decisions
 
@@ -16,37 +25,73 @@ If the instruction appears to conflict with an established safety boundary or ph
 
 A decision may intentionally differ from current PLC behavior because the PLC has not yet been updated.
 
-## 3. Current commissioning/as-built observations
+## 3. Latest accepted sequence / customer direction
+
+Use the latest sequence document and explicit customer/engineer approvals to define intended operation.
+
+For the restored routing baseline, the important original sequence facts are:
+
+- `BBU01` supplies `SCH01`
+- `BBU02` supplies `SCH02`
+- `BGD01` may supply `SCH02`
+- either `SCH01` or `SCH02` may feed either blender
+- both scale hoppers may participate in the same campaign
+- scale-hopper transfers are serialized one at a time
+- the campaign sequence selects what transfers next
+
+A sequence document that is explicitly presented as "decisions required" is evidence of the existing/programmed scheme, not proof that every listed open decision has customer approval.
+
+## 4. Current commissioning/as-built observations
 
 `COMMISSIONING_NOTES.md` records what was actually observed on site or confirmed about installed equipment.
 
-For questions such as "does this switch physically exist?" a current verified field observation has more authority than an older design drawing.
+For questions such as "does this switch physically exist?" a current verified field observation has more authority than an older design drawing or historical requirement.
 
-## 4. Current PLC representation
+Restoring flexible routing does not make previously unavailable BBU, airlock, or hose-proof signals physically exist.
 
-Files under `../current/` define what the PLC currently does.
+## 5. Current PLC representation
+
+Files under `../current/` define what the promoted PLC representation currently does.
 
 Code is evidence of implementation, not proof of intended behavior.
 
 A rung comment describes intent but does not prove that the instructions implement that intent.
 
-## 5. Current P&ID/process drawings
+The engineer has restored earlier `BLENDER_XFR` and `SPG_BLP_XFR` routines for reconciliation. Until their scrubbed versions are promoted, do not assume historical state numbers, tags, or comments exactly match the working source.
+
+## 6. Current P&ID/process drawings
 
 Raw drawings are under `../reference/raw/`. AI-facing extracted facts belong under `../reference/derived/`.
 
 Drawings are strong evidence for intended physical topology and instrumentation at their revision date. They do not automatically prove the final installed/as-built configuration.
 
-## 6. Organizational templates and standards
+Use the drawings to understand the four hopper-to-blender route possibilities and physical valve topology, but use commissioning evidence to determine whether a shown proof/input actually exists.
+
+## 7. Organizational templates and standards
 
 Repository templates and global standards define preferred style and standard implementation patterns.
 
 They do not override a project-specific physical constraint or current accepted project decision.
 
-## 7. Historical snapshots and older analyses
+## 8. Historical snapshots and older analyses
 
 Anything under `../history/`, older review documents, old AI writeups, and superseded design proposals are historical evidence only.
 
-Never allow an older "confirmed" statement to override a newer project decision merely because the older document is more detailed.
+Historical material may become relevant again when the engineer deliberately restores an older architecture, but it must still be checked against:
+
+- the current explicit instruction
+- current field observations
+- the promoted restored PLC source
+- later valid requirements that were not part of the rollback
+
+Do not restore every old assumption merely because the flexible-routing architecture was restored.
+
+In particular, the routing rollback does not automatically restore:
+
+- nonexistent field proof signals
+- the superseded Grouped operating strategy
+- the superseded target-pressure/deadband blower-control concept
+- obsolete simulation/test scaffolding
 
 ## Required conflict behavior
 
@@ -60,10 +105,17 @@ When two material sources disagree, state:
 
 Do not silently choose the interpretation that makes the existing ladder look correct.
 
+When a newer instruction intentionally restores an older design feature, distinguish between:
+
+- the feature being deliberately restored
+- unrelated old assumptions that remain superseded
+- field observations that remain valid
+- exact implementation details still waiting on code verification
+
 ## Status labels
 
 - **Confirmed** — currently accepted design or verified field fact.
-- **Implemented** — observed in the current PLC/HMI source.
+- **Implemented** — observed in the promoted current PLC/HMI source.
 - **Inferred** — strongly suggested but not directly confirmed.
 - **Open** — requires engineering/customer/field confirmation.
 - **Historical** — previously relevant but no longer current.

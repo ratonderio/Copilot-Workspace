@@ -39,7 +39,7 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:Devices | X01BBU02_YI | RLL | 20 |
 | Program:Devices | X01BBU02_ZS | RLL | 12 |
 | Program:Devices | X01BBU04 | RLL | 28 |
-| Program:Devices | X01BBU08 | RLL | 32 |
+| Program:Devices | X01BBU08 | RLL | 31 |
 | Program:Devices | X01BFV01 | RLL | 28 |
 | Program:Devices | X01BFV02 | RLL | 28 |
 | Program:Devices | X01BFV03 | RLL | 28 |
@@ -86,15 +86,13 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:Devices | X02VLV03 | RLL | 28 |
 | Program:Devices | X02VLV04 | RLL | 28 |
 | Program:MainProgram | aa_SIM_TEST_PRE | RLL | 5 |
-| Program:MainProgram | BLENDER_SCALE_HEALTH | RLL | 6 |
-| Program:MainProgram | BLENDER_XFR | RLL | 66 |
-| Program:MainProgram | BLP_NO_WEIGHT_WATCH | RLL | 6 |
-| Program:MainProgram | MainRoutine | RLL | 6 |
+| Program:MainProgram | BLENDER_XFR | RLL | 162 |
+| Program:MainProgram | MainRoutine | RLL | 5 |
 | Program:MainProgram | SIM_HMI_SESSION | RLL | 10 |
 | Program:MainProgram | SIM_TEST_DRIVER | RLL | 18 |
 | Program:MainProgram | SIM_TEST_RUNNER | RLL | 15 |
 | Program:MainProgram | SIM_TEST_SETUP | RLL | 16 |
-| Program:MainProgram | SPG_BLP_XFR | RLL | 36 |
+| Program:MainProgram | SPG_BLP_XFR | RLL | 47 |
 | Program:MainProgram | SPG_CIP | RLL | 65 |
 | Program:MainProgram | UTILITY | RLL | 37 |
 | Program:Mapping | MainRoutine | RLL | 5 |
@@ -119,6 +117,6 @@ Programs execute in the order listed within each task. Scan order is where a sur
 ## Size
 
 
-- Raw L5X: 2,644,792 bytes (~661,198-826,497 tokens)
-- Scrubbed: 362,684 bytes (~90,671-113,338 tokens)
-- Reduction: 7.3x
+- Raw L5X: 2,662,748 bytes (~665,687-832,108 tokens)
+- Scrubbed: 386,538 bytes (~96,634-120,793 tokens)
+- Reduction: 6.9x

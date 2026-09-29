@@ -1,0 +1,11 @@
+name,scope,tag_type,data_type,dimensions,alias_for,description
+Permissive,controller,Base,BOOL,,,
+Source,controller,Base,DINT,,,
+Source,program:Logic,Base,DINT,,,
+Valve,controller,Base,VALVE,,,
+Sequence,controller,Base,SEQUENCE,,,
+Values,controller,Base,DINT,4,,
+Copy,controller,Base,DINT,4,,
+Index,controller,Base,DINT,,,
+Timers,controller,Base,TIMER,4,,
+Instance,controller,Base,TEST_AOI,,,

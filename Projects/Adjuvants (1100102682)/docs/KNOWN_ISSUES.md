@@ -2,64 +2,216 @@
 
 This is a working queue, not a defect verdict. Close items only after verification against the promoted current source and, where applicable, field behavior.
 
-## 1. Reconcile current source with simplified single-lane campaign architecture
+The 2026-09-29 design direction restores swappable hopper-to-blender routing and permits one or both scale hoppers in the same campaign. The previously documented single-lane-per-campaign simplification is superseded.
 
-Verify that no superseded grouped/Ping-Pong logic still affects production behavior.
+## 1. Reconcile restored `BLENDER_XFR` with the flexible-route architecture
 
-Look for alternating hopper ownership, strategy/mode remnants, cross-lane campaign switching, stale helper bits/UDT members, and HMI controls that imply a removed strategy.
+The engineer has re-imported an earlier `BLENDER_XFR`.
 
-## 2. Shared blower ownership
+After the scrubbed routine is promoted, verify that it supports:
 
-Verify there is no path that permits both dedicated lanes to command convey simultaneously.
+- `X01SCH01` only
+- `X01SCH02` only
+- both scale hoppers in one campaign
+- `X01BDR01` or `X01BDR02` as the single campaign destination
+- automatic next-hopper selection for dual-hopper campaigns
+- campaign completion after required source work and hopper transfers are complete
 
-Identify every writer to blower run/speed commands and every state transition that acquires/releases the blower.
+Identify any remnants of the later one-lane-per-campaign simplification.
 
-## 3. BBU / scale hopper fixed mapping
+## 2. Reconcile restored `SPG_BLP_XFR`
 
-Verify logic does not permit a BBU to be assigned to the wrong scale hopper.
+The engineer has re-imported an earlier `SPG_BLP_XFR`.
 
-## 4. Valve alarm timer index
+Verify:
+
+- route valve selection for all four hopper-to-blender combinations
+- one-at-a-time blower ownership
+- valve positioning
+- blower start / airflow establishment
+- convey
+- purge
+- programmed high-pressure recovery
+- completion handoff back to `BLENDER_XFR`
+
+Do not assume historical state numbers match the restored routine until scrubbed.
+
+## 3. Hose switching / route validation
+
+Verify the route table against current code and the physical hose station:
+
+| Valve | Expected route |
+|---|---|
+| `X01VLV07` | `X01SCH02` -> `X01BDR01` |
+| `X01VLV08` | `X01SCH01` -> `X01BDR02` |
+| `X01VLV09` | `X01SCH01` -> `X01BDR01` |
+| `X01VLV10` | `X01SCH02` -> `X01BDR02` |
+
+Determine how the installed system proves or acknowledges hose position.
+
+Earlier designs assumed hose-proof inputs, while commissioning notes reported that hose-proof assumptions may not match installed I/O. Classify each route interlock as:
+
+- valid installed proof
+- valve-position feedback
+- operator acknowledgment / maintained selection
+- simulation-only
+- stale/obsolete
+- open field-verification item
+
+No convey should start with an invalid or ambiguous route.
+
+## 4. Dual-hopper next-hopper / Ping-Pong behavior
+
+Reconstruct the exact scheduler from the restored `BLENDER_XFR`.
+
+Document:
+
+- initial hopper selection
+- when `NEXT_HOPPER` or equivalent ownership is assigned
+- when ownership changes
+- whether the other hopper may refill during convey/purge
+- behavior if the expected alternate hopper is not ready
+- terminal behavior when one hopper/source is exhausted
+- how single-hopper campaigns bypass dual-hopper handoff logic
+
+Do not reintroduce a Grouped-vs-Ping-Pong mode selector unless explicitly requested.
+
+## 5. Shared blower ownership
+
+Verify there is no path that permits both scale hoppers to command convey simultaneously.
+
+Identify every writer to:
+
+- blower run command
+- blower speed command
+- active hopper / convey ownership
+- route valves
+- purge state
+
+Confirm that shared-resource ownership is released only after the required convey/purge sequence is complete.
+
+## 6. Source-to-hopper mapping
+
+Verify the fixed source relationships:
+
+```text
+BBU01 -> SCH01
+BBU02 -> SCH02
+BGD01 -> SCH02
+```
+
+The destination hoses are swappable; the source-to-hopper relationships are not.
+
+Verify `X01SCH02` cannot be fed by both BBU02 and BGD01 simultaneously unless an explicit operating rule exists.
+
+## 7. Removed/unavailable field signals
+
+Audit restored logic for stale dependencies on signals reported unavailable during commissioning.
+
+Pay particular attention to:
+
+- BBU door switches
+- BBU bag-empty signals
+- airlock proof inputs
+- hose proof inputs
+
+Classify every remaining reference as valid installed signal, simulation-only signal, stale/obsolete reference, or open field-verification item.
+
+## 8. Valve alarm timer index
 
 `SPG_BLP_XFR.TIMERS_PRE[9]` is reserved for valve open/close feedback alarm timing.
 
 Verify no unrelated timer function reuses index 9.
 
-## 5. No-weight / weight-change timing
+## 9. No-weight / weight-change timing
 
 Identify the actual timer/index used for no-weight or no-change detection.
 
 If it is not cleanly assigned, choose an unused index only after a complete reference search.
 
-## 6. Removed/unavailable field signals
-
-Audit logic for stale dependencies on signals reported unavailable during commissioning.
-
-Classify every remaining reference as valid installed signal, simulation-only signal, stale/obsolete reference, or open field-verification item.
-
-## 7. Solimar pulse behavior
+## 10. Solimar pulse behavior
 
 Verify scale-hopper Solimar outputs use the intended pulse pattern and are active in the correct sequence states.
 
-## 8. Bag vs. scale-hopper-load accounting
+Confirm `X01SCH04` remains associated with Scale Hopper 1.
 
-Reconstruct current implemented behavior before another change.
+## 11. Campaign accounting
+
+Reconstruct the restored/current implemented behavior before another accounting change.
 
 Document:
 
-- event that begins a bag
-- event that completes a bag
-- event that begins a hopper load
-- event that completes a hopper load
-- relationship between bag count and hopper load count
+- pre-convey weight capture
+- post-convey/settled weight capture
+- delivered-weight delta calculation
+- point where the delta is committed to campaign total
+- event that begins/completes a bag or source unit
+- event that begins/completes a hopper load
+- relationship between source count and hopper load count
 - timeout behavior
 - campaign-completion condition
+- behavior when both hoppers contribute to one campaign
 
-## 9. Stop / abort behavior
+## 12. Direct dump / bypass
+
+Verify the later direct dump-to-blender requirement still exists alongside the restored routing logic.
+
+Confirm bypass behavior:
+
+- does not accidentally increment normal weighed campaign totals
+- cannot conflict with an active normal convey
+- uses a valid destination route
+- has explicit start/stop/abort semantics
+
+## 13. Stop / pause / abort behavior
 
 Reconstruct exact stop/abort behavior from current source and document it in `SEQUENCE_OF_OPERATIONS.md`.
 
-## 10. Dead/obsolete UDT members
+For dual-hopper campaigns, specifically document:
 
-After the current architecture is stable, identify likely unused members.
+- active hopper at stop
+- next-hopper ownership
+- whether purge finishes
+- what happens to material retained in either hopper
+- what happens to partially completed source work
+- what is retained/reset for restart
+- how campaign history is committed or abandoned
+
+## 14. HMI configuration and route prompts
+
+Verify the HMI no longer assumes one fixed lane per campaign.
+
+The operator interface should accurately represent:
+
+- destination blender
+- SCH01 / SCH02 / both selection
+- source choice for SCH02 if BGD is in scope
+- required hose setup / acknowledgment
+- active hopper
+- next hopper / waiting reason where useful
+- campaign counters and delivered weight
+
+Remove or relabel any control introduced solely for the superseded fixed-lane simplification.
+
+## 15. CIP regression review
+
+Restoring older transfer routines must not regress the later CIP corrections.
+
+Verify:
+
+- route valves positioned before water acknowledgment
+- drains closed during water-on / fill / wash / dwell
+- water/pump off before drain opening
+- selected drain open timing
+- drain closure before completion
+- all-circuits literal-union behavior
+- state-6 Complete acknowledgment
+- dry-CIP airflow route behavior
+
+## 16. Dead/obsolete UDT members
+
+After the restored architecture is stable, identify likely unused members.
 
 Do not remove a UDT member solely because ladder cross-reference is empty; check HMI/external usage first.
+
+In particular, do not remove next-hopper, route-selection, or dual-hopper members merely because they became unused during the temporary single-lane simplification.
