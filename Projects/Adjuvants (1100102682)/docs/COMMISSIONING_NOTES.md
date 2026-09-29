@@ -18,9 +18,9 @@ The intended architecture is again:
 - both selected hoppers feed the same selected blender
 - the scale hoppers convey one at a time through the shared blower
 
-The engineer has re-imported earlier `BLENDER_XFR` and `SPG_BLP_XFR` routines and will provide scrubbed copies for reconciliation.
+The re-imported `BLENDER_XFR` and `SPG_BLP_XFR` routines are present in `../current/Adjuvants_current.L5X` and its extracted logic for reconciliation.
 
-**Status:** Confirmed design direction; implementation review pending restored routine scrub.
+**Status:** Confirmed design direction; restored routines available for implementation review.
 
 ### Available signals
 

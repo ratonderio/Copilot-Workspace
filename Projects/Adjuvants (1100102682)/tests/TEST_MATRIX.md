@@ -2,9 +2,9 @@
 
 | ID | Area | Scenario | Preconditions | Operator/Test Action | Expected Result | Status | Notes |
 |---|---|---|---|---|---|---|---|
-| A001 | Campaign | Start valid Lane 1 campaign | Valid Lane 1 configuration; destination ready | Start campaign | Lane 1 progresses without selecting Lane 2 | Not Run | |
-| A002 | Campaign | Start valid Lane 2 campaign | Valid Lane 2 configuration; destination ready | Start campaign | Lane 2 progresses without selecting Lane 1 | Not Run | |
-| A003 | Shared blower | Prevent simultaneous convey | One lane already owns convey/blower | Make other lane convey-ready | Second lane does not start convey | Not Run | |
+| A001 | Campaign | SCH01 to BDR01 and BDR02 | Valid route; destination ready | Run one campaign to each blender | SCH01 conveys only to the selected blender | Not Run | |
+| A002 | Campaign | SCH02 to BDR01 and BDR02 | Valid route; destination ready | Run one campaign to each blender | SCH02 conveys only to the selected blender | Not Run | |
+| A003 | Shared blower | Prevent simultaneous convey | Dual-hopper campaign; both ready | Start campaign | Only one hopper owns convey/blower; handoff follows purge | Not Run | |
 | A004 | Mapping | Fixed BBU-to-hopper ownership | Normal configuration | Inspect/attempt invalid association | Logic never routes a BBU to the opposite hopper | Not Run | |
 | A005 | Convey | Normal hopper convey | Hopper transfer-ready | Allow convey | Expected valves/blower/airlock sequence completes | Not Run | |
 | A006 | Convey | Missing required feedback | Convey requested | Hold one valid installed feedback false | Sequence waits/faults per current design; no unsafe advance | Not Run | |

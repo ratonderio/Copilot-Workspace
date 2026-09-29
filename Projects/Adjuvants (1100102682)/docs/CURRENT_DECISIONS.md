@@ -27,7 +27,7 @@ Expected restored route mapping:
 | 5 | `X01SCH02` -> `X01BDR02` |
 | 6 | `X01SCH01` and `X01SCH02` -> `X01BDR02` |
 
-Verify the exact `CONVEY_CONFIG` implementation and numeric mapping against the restored `BLENDER_XFR` routine before editing production logic.
+`MainProgram/UTILITY` rungs 13-19 in the current export implement this exact `CONVEY_CONFIG` mapping.
 
 ## Source-to-hopper relationships
 
@@ -41,7 +41,7 @@ Verify the exact `CONVEY_CONFIG` implementation and numeric mapping against the 
 
 ## Dual-hopper operation
 
-**Confirmed design basis; exact implementation to be verified from restored routines**
+**Confirmed design basis; implementation traced in the current export**
 
 - `BLENDER_XFR` owns the campaign and selects which scale hopper transfers next.
 - `SPG_BLP_XFR` performs one physical convey at a time.
@@ -160,7 +160,7 @@ Exact state numbers and implemented proof logic must be verified from current PL
 
 The following should not be invented by an agent:
 
-- exact `CONVEY_CONFIG` mapping until confirmed in the restored routine
+- confirm the physical route for each `CONVEY_CONFIG` against the installed hose station
 - exact hose-connection validation method with the installed hardware
 - exact dual-hopper startup priority and fallback behavior when the expected next hopper is not ready
 - whether cross-hopper refill/convey overlap remains enabled in the restored implementation

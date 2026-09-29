@@ -34,7 +34,7 @@ Expected hose-station route mapping:
 | `X01VLV09` | `X01SCH01` -> `X01BDR01` |
 | `X01VLV10` | `X01SCH02` -> `X01BDR02` |
 
-Verify the exact tag usage and route logic against the promoted current PLC source after the restored `BLENDER_XFR` and `SPG_BLP_XFR` routines are scrubbed.
+The current PLC export confirms this route mapping in `Devices/X01VLV07` through `X01VLV10` and `MainProgram/UTILITY` rungs 7-19. The route-proof implementation remains under review.
 
 A campaign has one selected destination blender and may use:
 
@@ -121,7 +121,7 @@ It remains structurally distinct from normal weighed campaign delivery so that a
 
 The promoted PLC source under `../current/` is authoritative for implemented state numbers and UDT members.
 
-The engineer has restored earlier `BLENDER_XFR` and `SPG_BLP_XFR` routines for review. Do not copy state definitions from historical analyses into this document until those restored routines have been scrubbed and promoted.
+The restored `BLENDER_XFR` and `SPG_BLP_XFR` routines are included in the current export. State definitions should be taken from that source, with the documented discrepancies retained for review.
 
 As deterministic analysis tooling is built, maintain a reviewed table:
 

@@ -6,9 +6,7 @@ The 2026-09-29 design direction restores swappable hopper-to-blender routing and
 
 ## 1. Reconcile restored `BLENDER_XFR` with the flexible-route architecture
 
-The engineer has re-imported an earlier `BLENDER_XFR`.
-
-After the scrubbed routine is promoted, verify that it supports:
+The re-imported `BLENDER_XFR` is present in the current export. Verify that it supports:
 
 - `X01SCH01` only
 - `X01SCH02` only
@@ -21,7 +19,7 @@ Identify any remnants of the later one-lane-per-campaign simplification.
 
 ## 2. Reconcile restored `SPG_BLP_XFR`
 
-The engineer has re-imported an earlier `SPG_BLP_XFR`.
+The re-imported `SPG_BLP_XFR` is present in the current export.
 
 Verify:
 
@@ -34,7 +32,7 @@ Verify:
 - programmed high-pressure recovery
 - completion handoff back to `BLENDER_XFR`
 
-Do not assume historical state numbers match the restored routine until scrubbed.
+Use the current export for its implemented state numbers.
 
 ## 3. Hose switching / route validation
 

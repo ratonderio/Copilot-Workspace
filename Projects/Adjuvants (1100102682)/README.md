@@ -8,6 +8,7 @@ This folder is the AI/Git working context for the Adjuvants controls project.
 
 Current files:
 
+- `Adjuvants_current.L5X`
 - `Adjuvants_current_logic.md`
 - `Adjuvants_current_index.md`
 - `Adjuvants_current_datatypes.md`
@@ -17,6 +18,8 @@ Current files:
 Do not use a dated snapshot under `history/` as current unless the engineer explicitly asks for historical comparison.
 
 ## Project documentation
+
+The current reconciliation and staged implementation review is `docs/IMPLEMENTATION_REVIEW_2026-09-29.md`.
 
 Read these before making significant PLC recommendations:
 

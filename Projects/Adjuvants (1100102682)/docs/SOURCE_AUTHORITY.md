@@ -57,7 +57,7 @@ Code is evidence of implementation, not proof of intended behavior.
 
 A rung comment describes intent but does not prove that the instructions implement that intent.
 
-The engineer has restored earlier `BLENDER_XFR` and `SPG_BLP_XFR` routines for reconciliation. Until their scrubbed versions are promoted, do not assume historical state numbers, tags, or comments exactly match the working source.
+The restored `BLENDER_XFR` and `SPG_BLP_XFR` routines are present in `../current/Adjuvants_current.L5X` and its extracted logic. Use those current routines for implemented state numbers, tags, and comments.
 
 ## 6. Current P&ID/process drawings
 

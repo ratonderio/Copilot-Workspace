@@ -8,17 +8,14 @@ They are not automatically authoritative for intended behavior. Intended behavio
 
 ## Promoted source
 
-Current promoted snapshot:
-
-- Local snapshot folder: `history/adjuvants l5x 20260928/`
-- Promoted to `current/`: 2026-09-28
-
-Current repository filenames are intentionally stable so Git can show meaningful changes across successive PLC revisions:
+Current working export: `Adjuvants_current.L5X`, exported 2026-09-29 12:12:17 by Studio 5000 revision 37.00. Its extracted companions are:
 
 - `Adjuvants_current_logic.md`
 - `Adjuvants_current_index.md`
 - `Adjuvants_current_datatypes.md`
 - `Adjuvants_current_tags.csv`
+
+The 2026-09-28 source is retained under `../history/` and is historical. The current filenames are intentionally stable so Git can track successive promoted revisions.
 
 ## Promotion workflow
 
