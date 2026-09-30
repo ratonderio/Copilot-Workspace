@@ -28,9 +28,9 @@ changed = {
     "Devices/Valves": [2],
     "Mapping/Panel_1_DI": [50, 51, 54],
     "Mapping/_SIM_TEST_POST": [0, 1],
-    "MainProgram/UTILITY": [7, 8, 9, 10, 20, 28, 29, 37, 38, 39, 40],
+    "MainProgram/UTILITY": [7, 8, 9, 10, 20, 28, 29, 32, 33, 37, 38, 39, 40],
     "MainProgram/aa_SIM_TEST_PRE": [0],
-    "MainProgram/BLENDER_XFR": [3, 4, 5, 6, 11, 13, 14, 15, 18, 21, 24, 25, 30, 33, 35, 36, 37, 40, 41, 44, 45, 48, 49, 70, 71, 77, 78, 119, 120, 121, 145],
+    "MainProgram/BLENDER_XFR": [3, 4, 5, 6, 11, 13, 14, 15, 18, 21, 24, 25, 30, 33, 35, 36, 37, 40, 41, 44, 45, 48, 49, 70, 71, 77, 78, 119, 120, 121, 134, 135, 136, 145],
     "MainProgram/SPG_BLP_XFR": [3, 6, 10, 12, 13, 14, 15, 16, 17, 18, 29, 30, 31, 34, 35, 41, 42, 43, 44, 45],
 }
 
@@ -51,7 +51,7 @@ for routine, rungs in changed.items():
         count += 1
 
 tags = [row[0] for row in csv.reader((current / "Adjuvants_current_tags.csv").open(encoding="utf-8", newline="")) if row]
-for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG"):
+for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "BYPASS", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "SIM_HMI_BYPASS_BAG_PB"):
     assert tags.count(tag) == 1, (tag, "CSV count")
     assert len(tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]')) == 1, (tag, "L5X count")
 

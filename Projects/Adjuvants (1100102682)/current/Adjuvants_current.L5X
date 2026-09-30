@@ -441,9 +441,9 @@ Memory Bit Array]]>
 <![CDATA[CURRENT CAMPAIGN NUMBER]]>
 </Description>
 </Member>
-<Member Name="CAMPAIGN_HISTORY" DataType="SPG_DATA_HIST" Dimension="30" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="CAMPAIGN_HISTORY" DataType="SPG_DATA_HIST" Dimension="100" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
 <Description>
-<![CDATA[HISTORY OF THE LAST 30 CAMPAIGNS]]>
+<![CDATA[HISTORY OF THE LAST 100 CAMPAIGNS]]>
 </Description>
 </Member>
 <Member Name="CAMPAIGN_INDEX" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
@@ -1083,6 +1083,222 @@ V3.1 2020-09-14]]>
 </Description>
 <Members>
 <Member Name="ARRAY" DataType="BOOL" Dimension="1024" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+</Members>
+</DataType>
+<DataType Name="SPG_BYPASS_CONTROL" Family="NoFamily" Class="User">
+<Description>
+<![CDATA[Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XFR owns the rest. Never used by counted-campaign accounting.]]>
+</Description>
+<Members>
+<Member Name="ZZZZZZZZZZSPG_BYPASS0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Mode_Selected" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI: bypass mode selected while all operations are idle. Selection alone never commands equipment.]]>
+</Description>
+</Member>
+<Member Name="Hose_Confirm_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: operator confirms the displayed hose route (no-switch installation)]]>
+</Description>
+</Member>
+<Member Name="Start_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: start bypass]]>
+</Description>
+</Member>
+<Member Name="End_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: end bypass (stop feed, clear hopper and line, purge, release)]]>
+</Description>
+</Member>
+<Member Name="Pause_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: pause bypass (feed, blower, fan and airlocks stop; ownership retained)]]>
+</Description>
+</Member>
+<Member Name="Resume_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: resume after pause or recovered fault (route, valves and airflow requalified)]]>
+</Description>
+</Member>
+<Member Name="Abort_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI momentary: abort bypass (feed off, fault-aware purge)]]>
+</Description>
+</Member>
+<Member Name="Source_Hopper" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI: 1 BBU01/SCH01, 2 BBU02/SCH02. BGD is not a bypass source.]]>
+</Description>
+</Member>
+<Member Name="Destination" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI: 1 BDR01, 2 BDR02]]>
+</Description>
+</Member>
+<Member Name="Line_Clear_Weight_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hopper weight at or below which End considers the hopper clear (zero = unset, blocks Start)]]>
+</Description>
+</Member>
+<Member Name="High_Resume_Weight_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Feed resumes only when hopper weight is below this after a high-level hold (must exceed Line_Clear_Weight_SP)]]>
+</Description>
+</Member>
+<Member Name="Line_Clear_Timeout_SP" DataType="REAL" Dimension="0" Radix="Float" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Seconds End waits for the hopper to clear before recovery-required (zero = unset, blocks Start)]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_BYPASS13" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Hose_Confirmed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Operator hose confirmation matches Route_Config]]>
+</Description>
+</Member>
+<Member Name="Route_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Physical route proof or matching operator confirmation]]>
+</Description>
+</Member>
+<Member Name="Ready" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[All Start permissives true]]>
+</Description>
+</Member>
+<Member Name="Setpoints_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Line clear, high resume and timeout setpoints are coherent and nonzero]]>
+</Description>
+</Member>
+<Member Name="Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Bypass owns the system from Start until release]]>
+</Description>
+</Member>
+<Member Name="Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Bypass ended cleanly: feed stopped, hopper cleared, purge finished]]>
+</Description>
+</Member>
+<Member Name="Paused" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Bypass paused]]>
+</Description>
+</Member>
+<Member Name="End_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[End requested]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_BYPASS22" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Abort_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Abort requested and not yet finished]]>
+</Description>
+</Member>
+<Member Name="Recovery_Required" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Fault or incomplete purge: material may remain in the hopper or line]]>
+</Description>
+</Member>
+<Member Name="Downstream_Air_Established" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SPG_BLP_XFR is in convey state with route, valves and airflow proven]]>
+</Description>
+</Member>
+<Member Name="Feed_Permission" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[All BBU feed interlocks true]]>
+</Description>
+</Member>
+<Member Name="High_Level_Feed_Hold" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="4" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hopper high: BBU feed held while downstream convey continues]]>
+</Description>
+</Member>
+<Member Name="Feed_Cmd" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="5" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[BBU feed command to the selected hopper refill devices]]>
+</Description>
+</Member>
+<Member Name="Line_Clear" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="6" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hopper at or below Line_Clear_Weight_SP for the weight stability time]]>
+</Description>
+</Member>
+<Member Name="Purge_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="7" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SPG_BLP_XFR purge in progress for bypass]]>
+</Description>
+</Member>
+<Member Name="ZZZZZZZZZZSPG_BYPASS31" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Purge_Seen" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SPG purge state has been observed since the call dropped]]>
+</Description>
+</Member>
+<Member Name="Purge_Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="1" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[SPG purge finished for bypass End or Abort]]>
+</Description>
+</Member>
+<Member Name="Convey_Call" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="2" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Call for the selected lane to SPG_BLP_XFR]]>
+</Description>
+</Member>
+<Member Name="Convey_Enable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="3" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Bypass requests SPG_BLP_XFR Enabled]]>
+</Description>
+</Member>
+<Member Name="Phase" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort]]>
+</Description>
+</Member>
+<Member Name="Resume_Phase" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Phase to return to after Resume]]>
+</Description>
+</Member>
+<Member Name="Wait_Reason" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Plain wait code for the HMI]]>
+</Description>
+</Member>
+<Member Name="Fault_Reason" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Fault code for the HMI]]>
+</Description>
+</Member>
+<Member Name="Hold_Count" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Number of high-level feed holds this run (bypass diagnostic only)]]>
+</Description>
+</Member>
+<Member Name="Route_Config" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Route code in force: 1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02, 0 invalid]]>
+</Description>
+</Member>
+<Member Name="Confirmed_Route_Config" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Route code accepted by the operator]]>
+</Description>
+</Member>
+<Member Name="Line_Clear_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Hopper-clear stability timer]]>
+</Description>
+</Member>
+<Member Name="Line_Clear_Timeout_TMR" DataType="TIMER" Dimension="0" Radix="NullType" Hidden="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[End clear timeout timer]]>
+</Description>
+</Member>
 </Members>
 </DataType>
 <DataType Name="SPG_CIP" Family="NoFamily" Class="User">
@@ -2698,7 +2914,7 @@ V3.1 2020-09-14]]>
 </Member>
 <Member Name="History_Index_Delta" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
-<![CDATA[Normalized 0..29 delta]]>
+<![CDATA[Normalized 0..99 delta]]>
 </Description>
 </Member>
 <Member Name="Tests_Run" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
@@ -8668,6 +8884,76 @@ PB to indicate Bag is Empty
 		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
 		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
 		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
+		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0],[[0,0,0,0,0,0,0],0,[0,'$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00$00'
 		],0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0]],0,0,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0,0,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00000000e+000
@@ -8694,7 +8980,7 @@ PB to indicate Bag is Empty
 </DataValueMember>
 </StructureMember>
 <DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
-<ArrayMember Name="CAMPAIGN_HISTORY" DataType="SPG_DATA_HIST" Dimensions="30">
+<ArrayMember Name="CAMPAIGN_HISTORY" DataType="SPG_DATA_HIST" Dimensions="100">
 <Element Index="[0]">
 <Structure DataType="SPG_DATA_HIST">
 <StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
@@ -9537,6 +9823,2037 @@ PB to indicate Bag is Empty
 </Structure>
 </Element>
 <Element Index="[29]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+
+<Element Index="[30]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[31]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[32]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[33]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[34]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[35]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[36]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[37]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[38]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[39]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[40]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[41]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[42]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[43]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[44]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[45]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[46]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[47]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[48]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[49]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[50]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[51]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[52]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[53]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[54]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[55]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[56]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[57]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[58]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[59]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[60]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[61]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[62]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[63]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[64]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[65]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[66]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[67]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[68]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[69]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[70]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[71]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[72]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[73]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[74]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[75]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[76]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[77]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[78]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[79]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[80]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[81]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[82]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[83]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[84]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[85]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[86]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[87]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[88]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[89]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[90]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[91]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[92]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[93]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[94]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[95]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[96]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[97]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[98]">
+<Structure DataType="SPG_DATA_HIST">
+<StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
+<DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Month" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Day" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hour" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Minute" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Second" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Microsecond" DataType="DINT" Radix="Decimal" Value="0"/>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_NUMBER" DataType="INT" Radix="Decimal" Value="0"/>
+<StructureMember Name="CAMPAIGN_MATERIAL" DataType="STRING_24">
+<DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="DATA" DataType="STRING_24" Radix="ASCII">
+<![CDATA[]]>
+</DataValueMember>
+</StructureMember>
+<DataValueMember Name="CAMPAIGN_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH01_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="CAMPAIGN_SCH02_WEIGHT" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_BAGS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BBU_BAGS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_REQUESTED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="BGD_LOADS_COMPLETED" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="COMPLETED_SUCCESSFULLY" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[99]">
 <Structure DataType="SPG_DATA_HIST">
 <StructureMember Name="DATETIME" DataType="SPG_DATE_TIME">
 <DataValueMember Name="Year" DataType="DINT" Radix="Decimal" Value="0"/>
@@ -37769,6 +40086,126 @@ Mtr Str Aux]]>
 </Structure>
 </Data>
 </Tag>
+<Tag Name="BYPASS" TagType="Base" DataType="SPG_BYPASS_CONTROL" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Direct Discharge Bypass. HMI writes Mode_Selected, Source_Hopper, Destination, setpoints and momentary commands; everything else is PLC-owned (BYPASS_XFR).]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[[0,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0,0,0,0,0,0,0,0,0,0,[0,0,0],[0,0,0]]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="SPG_BYPASS_CONTROL">
+<DataValueMember Name="Mode_Selected" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Hose_Confirm_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Start_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="End_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Pause_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Resume_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Abort_PB" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Source_Hopper" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Destination" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Line_Clear_Weight_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="High_Resume_Weight_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="Line_Clear_Timeout_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="Hose_Confirmed" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Route_Valid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ready" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Setpoints_Valid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Active" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Complete" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Paused" DataType="BOOL" Value="0"/>
+<DataValueMember Name="End_Pending" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Abort_Pending" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Recovery_Required" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Downstream_Air_Established" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Feed_Permission" DataType="BOOL" Value="0"/>
+<DataValueMember Name="High_Level_Feed_Hold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Feed_Cmd" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Line_Clear" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Purge_Active" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Purge_Seen" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Purge_Complete" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Convey_Call" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Convey_Enable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Phase" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Resume_Phase" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Wait_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Fault_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Hold_Count" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Route_Config" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Confirmed_Route_Config" DataType="SINT" Radix="Decimal" Value="0"/>
+<StructureMember Name="Line_Clear_TMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+<StructureMember Name="Line_Clear_Timeout_TMR" DataType="TIMER">
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+</StructureMember>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="OPERATION_MODE" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[PLC-owned display value: 0 idle, 1 counted campaign, 2 bypass, 3 wet CIP, 4 dry CIP. Interlocks use the source bits, not this tag.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="CONVEY_LANE1_CALL" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[SCH01 lane is in a convey state (counted campaign BLENDER state 3 or bypass lane 1). Single writer: UTILITY.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="CONVEY_LANE2_CALL" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[SCH02 lane is in a convey state (counted campaign BLENDER state 4 or bypass lane 2). Single writer: UTILITY.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="OP_PAUSED" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[Counted campaign or bypass is paused. Single writer: UTILITY.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="SIM_HMI_BYPASS_BAG_PB" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write" OpcUaAccess="None">
+<Description>
+<![CDATA[HMI SIM session: reload the simulated bypass source bag mass. Self-clears.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
 </Tags>
 <Programs>
 <Program Name="Devices" TestEdits="false" MainRoutineName="Mainroutine" Disabled="false" UseAsFolder="false">
@@ -52746,17 +55183,17 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="134" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.6)XIO(BLENDER_XFR_HISTORY_COMMIT_DONE)[LT(BLENDER_XFR.CAMPAIGN_INDEX,0) ,GT(BLENDER_XFR.CAMPAIGN_INDEX,29) ]MOVE(0,BLENDER_XFR.CAMPAIGN_INDEX);]]>
+<![CDATA[XIC(BLENDER_XFR.STATES.6)XIO(BLENDER_XFR_HISTORY_COMMIT_DONE)[LT(BLENDER_XFR.CAMPAIGN_INDEX,0) ,GT(BLENDER_XFR.CAMPAIGN_INDEX,99) ]MOVE(0,BLENDER_XFR.CAMPAIGN_INDEX);]]>
 </Text>
 </Rung>
 <Rung Number="135" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.6)XIO(BLENDER_XFR_HISTORY_COMMIT_DONE)[NE(BLENDER_XFR.CAMPAIGN_INDEX,0) ADD(BLENDER_XFR.CAMPAIGN_HISTORY[BLENDER_XFR.CAMPAIGN_INDEX-1].CAMPAIGN_NUMBER,1,BLENDER_XFR.CAMPAIGN_NUMBER) ,EQ(BLENDER_XFR.CAMPAIGN_INDEX,0) ADD(BLENDER_XFR.CAMPAIGN_HISTORY[29].CAMPAIGN_NUMBER,1,BLENDER_XFR.CAMPAIGN_NUMBER) ]CPS(BLENDER_XFR.CAMPAIGN_MATERIAL,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_MATERIAL,1)MOVE(BLENDER_XFR.CAMPAIGN_NUMBER,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_NUMBER)MOVE(BLENDER_XFR.CAMPAIGN_WEIGHT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_WEIGHT)MOVE(BLENDER_XFR.SCH01_CAMPAIGN_WT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_SCH01_WEIGHT)MOVE(BLENDER_XFR.SCH02_CAMPAIGN_WT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_SCH02_WEIGHT)MOVE(BLENDER_XFR.BBU_BAGS_REQUESTED,BLENDER_XFR_HISTORY_WORK.BBU_BAGS_REQUESTED)MOVE(BLENDER_XFR.BBU_BAGS_COMPLETED,BLENDER_XFR_HISTORY_WORK.BBU_BAGS_COMPLETED)MOVE(BLENDER_XFR.BGD_LOADS_REQUESTED,BLENDER_XFR_HISTORY_WORK.BGD_LOADS_REQUESTED)MOVE(BLENDER_XFR.BGD_LOADS_COMPLETED,BLENDER_XFR_HISTORY_WORK.BGD_LOADS_COMPLETED)MOVE(BLENDER_XFR.ABORT_REASON,BLENDER_XFR_HISTORY_WORK.ABORT_REASON)[EQ(BLENDER_XFR.ABORT_REASON,0) OTL(BLENDER_XFR_HISTORY_WORK.COMPLETED_SUCCESSFULLY) ,NE(BLENDER_XFR.ABORT_REASON,0) OTU(BLENDER_XFR_HISTORY_WORK.COMPLETED_SUCCESSFULLY) ]GSV(WallClockTime,,LocalDateTime,BLENDER_XFR_HISTORY_WORK.DATETIME.Year)CPS(BLENDER_XFR_HISTORY_WORK,BLENDER_XFR.CAMPAIGN_HISTORY[BLENDER_XFR.CAMPAIGN_INDEX],1)OTL(BLENDER_XFR_HISTORY_COMMIT_DONE);]]>
+<![CDATA[XIC(BLENDER_XFR.STATES.6)XIO(BLENDER_XFR_HISTORY_COMMIT_DONE)[NE(BLENDER_XFR.CAMPAIGN_INDEX,0) ADD(BLENDER_XFR.CAMPAIGN_HISTORY[BLENDER_XFR.CAMPAIGN_INDEX-1].CAMPAIGN_NUMBER,1,BLENDER_XFR.CAMPAIGN_NUMBER) ,EQ(BLENDER_XFR.CAMPAIGN_INDEX,0) ADD(BLENDER_XFR.CAMPAIGN_HISTORY[99].CAMPAIGN_NUMBER,1,BLENDER_XFR.CAMPAIGN_NUMBER) ]CPS(BLENDER_XFR.CAMPAIGN_MATERIAL,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_MATERIAL,1)MOVE(BLENDER_XFR.CAMPAIGN_NUMBER,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_NUMBER)MOVE(BLENDER_XFR.CAMPAIGN_WEIGHT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_WEIGHT)MOVE(BLENDER_XFR.SCH01_CAMPAIGN_WT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_SCH01_WEIGHT)MOVE(BLENDER_XFR.SCH02_CAMPAIGN_WT,BLENDER_XFR_HISTORY_WORK.CAMPAIGN_SCH02_WEIGHT)MOVE(BLENDER_XFR.BBU_BAGS_REQUESTED,BLENDER_XFR_HISTORY_WORK.BBU_BAGS_REQUESTED)MOVE(BLENDER_XFR.BBU_BAGS_COMPLETED,BLENDER_XFR_HISTORY_WORK.BBU_BAGS_COMPLETED)MOVE(BLENDER_XFR.BGD_LOADS_REQUESTED,BLENDER_XFR_HISTORY_WORK.BGD_LOADS_REQUESTED)MOVE(BLENDER_XFR.BGD_LOADS_COMPLETED,BLENDER_XFR_HISTORY_WORK.BGD_LOADS_COMPLETED)MOVE(BLENDER_XFR.ABORT_REASON,BLENDER_XFR_HISTORY_WORK.ABORT_REASON)[EQ(BLENDER_XFR.ABORT_REASON,0) OTL(BLENDER_XFR_HISTORY_WORK.COMPLETED_SUCCESSFULLY) ,NE(BLENDER_XFR.ABORT_REASON,0) OTU(BLENDER_XFR_HISTORY_WORK.COMPLETED_SUCCESSFULLY) ]GSV(WallClockTime,,LocalDateTime,BLENDER_XFR_HISTORY_WORK.DATETIME.Year)CPS(BLENDER_XFR_HISTORY_WORK,BLENDER_XFR.CAMPAIGN_HISTORY[BLENDER_XFR.CAMPAIGN_INDEX],1)OTL(BLENDER_XFR_HISTORY_COMMIT_DONE);]]>
 </Text>
 </Rung>
 <Rung Number="136" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.6)XIC(BLENDER_XFR_HISTORY_COMMIT_DONE)[ADD(BLENDER_XFR.CAMPAIGN_INDEX,1,BLENDER_XFR.CAMPAIGN_INDEX) ,GE(BLENDER_XFR.CAMPAIGN_INDEX,30) MOVE(0,BLENDER_XFR.CAMPAIGN_INDEX) ,OTE(BLENDER_XFR.TRANS.8) ];]]>
+<![CDATA[XIC(BLENDER_XFR.STATES.6)XIC(BLENDER_XFR_HISTORY_COMMIT_DONE)[ADD(BLENDER_XFR.CAMPAIGN_INDEX,1,BLENDER_XFR.CAMPAIGN_INDEX) ,GE(BLENDER_XFR.CAMPAIGN_INDEX,100) MOVE(0,BLENDER_XFR.CAMPAIGN_INDEX) ,OTE(BLENDER_XFR.TRANS.8) ];]]>
 </Text>
 </Rung>
 <Rung Number="137" Type="N">
@@ -53117,7 +55554,7 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="10" Type="N">
 <Text>
-<![CDATA[LT(SIM_TEST.History_Index_Delta,0)ADD(SIM_TEST.History_Index_Delta,30,SIM_TEST.History_Index_Delta);]]>
+<![CDATA[LT(SIM_TEST.History_Index_Delta,0)ADD(SIM_TEST.History_Index_Delta,100,SIM_TEST.History_Index_Delta);]]>
 </Text>
 </Rung>
 <Rung Number="11" Type="N">
@@ -54221,7 +56658,7 @@ The state machine will loop to this state for each piece of equipment in the CIP
 <![CDATA[Clamp HMI-written history view index to the deployed CAMPAIGN_HISTORY bounds before r32-r34 (array subscript protection)]]>
 </Comment>
 <Text>
-<![CDATA[[LT(CAMPAIGN_HIST_VIEW_INDX,0) ,GT(CAMPAIGN_HIST_VIEW_INDX,29) ]MOVE(0,CAMPAIGN_HIST_VIEW_INDX);]]>
+<![CDATA[[LT(CAMPAIGN_HIST_VIEW_INDX,0) ,GT(CAMPAIGN_HIST_VIEW_INDX,99) ]MOVE(0,CAMPAIGN_HIST_VIEW_INDX);]]>
 </Text>
 </Rung>
 <Rung Number="30" Type="N">
@@ -54236,12 +56673,12 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Rung>
 <Rung Number="32" Type="N">
 <Text>
-<![CDATA[ONS(CAMPAIGN_HIST_DEC)[NE(CAMPAIGN_HIST_VIEW_INDX,0) SUB(CAMPAIGN_HIST_VIEW_INDX,1,CAMPAIGN_HIST_VIEW_INDX) ,EQ(CAMPAIGN_HIST_VIEW_INDX,0) MOVE(29,CAMPAIGN_HIST_VIEW_INDX) ];]]>
+<![CDATA[ONS(CAMPAIGN_HIST_DEC)[NE(CAMPAIGN_HIST_VIEW_INDX,0) SUB(CAMPAIGN_HIST_VIEW_INDX,1,CAMPAIGN_HIST_VIEW_INDX) ,EQ(CAMPAIGN_HIST_VIEW_INDX,0) MOVE(99,CAMPAIGN_HIST_VIEW_INDX) ];]]>
 </Text>
 </Rung>
 <Rung Number="33" Type="N">
 <Text>
-<![CDATA[ONS(CAMPAIGN_HIST_INC)[NE(CAMPAIGN_HIST_VIEW_INDX,29) ADD(CAMPAIGN_HIST_VIEW_INDX,1,CAMPAIGN_HIST_VIEW_INDX) ,EQ(CAMPAIGN_HIST_VIEW_INDX,29) MOVE(0,CAMPAIGN_HIST_VIEW_INDX) ];]]>
+<![CDATA[ONS(CAMPAIGN_HIST_INC)[NE(CAMPAIGN_HIST_VIEW_INDX,99) ADD(CAMPAIGN_HIST_VIEW_INDX,1,CAMPAIGN_HIST_VIEW_INDX) ,EQ(CAMPAIGN_HIST_VIEW_INDX,99) MOVE(0,CAMPAIGN_HIST_VIEW_INDX) ];]]>
 </Text>
 </Rung>
 <Rung Number="34" Type="N">

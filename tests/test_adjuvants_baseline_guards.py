@@ -55,6 +55,29 @@ class AdjuvantsBaselineGuards(unittest.TestCase):
                 writers.setdefault(m.group(1), set()).add(ref.role)
         self.assertEqual([i for i, roles in writers.items() if "read" in roles and "write" not in roles], [])
 
+    def test_history_depth_is_100_everywhere(self):
+        datatypes = (PROJECT / "current" / "Adjuvants_current_datatypes.md").read_text(encoding="utf-8")
+        self.assertIn("| CAMPAIGN_HISTORY | SPG_DATA_HIST | 100 |", datatypes)
+        by_rung = {(k.split("/")[-1], n): t for k, n, t in self.rungs}
+        self.assertIn("GT(BLENDER_XFR.CAMPAIGN_INDEX,99)", by_rung[("BLENDER_XFR", 134)])
+        self.assertIn("CAMPAIGN_HISTORY[99]", by_rung[("BLENDER_XFR", 135)])
+        self.assertIn("GE(BLENDER_XFR.CAMPAIGN_INDEX,100)", by_rung[("BLENDER_XFR", 136)])
+        self.assertIn("GT(CAMPAIGN_HIST_VIEW_INDX,99)", by_rung[("UTILITY", 29)])
+        self.assertIn("MOVE(99,CAMPAIGN_HIST_VIEW_INDX)", by_rung[("UTILITY", 32)])
+        self.assertEqual(by_rung[("UTILITY", 33)].count(",99)"), 2)
+        self.assertIn("ADD(SIM_TEST.History_Index_Delta,100,", by_rung[("SIM_TEST_RUNNER", 10)])
+        for text in by_rung.values():
+            self.assertNotRegex(text, r"CAMPAIGN_HISTORY\[(29|30)\]")
+
+    def test_history_array_has_100_decorated_and_l5k_elements(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(PROJECT / "current" / "Adjuvants_current.L5X").getroot()
+        tag = next(t for t in root.iter("Tag") if t.get("Name") == "BLENDER_XFR")
+        array = next(a for a in tag.iter("ArrayMember") if a.get("Name") == "CAMPAIGN_HISTORY")
+        self.assertEqual((array.get("Dimensions"), len(array.findall("Element"))), ("100", 100))
+        l5k = next(d for d in tag.findall("Data") if d.get("Format") == "L5K").text
+        self.assertEqual(l5k.count("[[0,0,0,0,0,0,0],"), 100)
+
 
 if __name__ == "__main__":
     unittest.main()

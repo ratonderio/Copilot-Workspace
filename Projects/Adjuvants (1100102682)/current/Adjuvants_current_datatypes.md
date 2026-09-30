@@ -142,7 +142,7 @@ Memory Bit Array |
 | CAMPAIGN_WEIGHT | REAL | 0 | TOTALIZED WEIGHT FOR SCH01 & SCH02 DURING CURRENT CAMPAIGN |
 | CAMPAIGN_MATERIAL | STRING_24 | 0 | CURRENT MATERIAL FOR CAMPAIGN HISTORY |
 | CAMPAIGN_NUMBER | INT | 0 | CURRENT CAMPAIGN NUMBER |
-| CAMPAIGN_HISTORY | SPG_DATA_HIST | 30 | HISTORY OF THE LAST 30 CAMPAIGNS |
+| CAMPAIGN_HISTORY | SPG_DATA_HIST | 100 | HISTORY OF THE LAST 100 CAMPAIGNS |
 | CAMPAIGN_INDEX | DINT | 0 | CURRENT CAMPAIGN INDEX FOR CAMPAIGN HISTORY |
 | CAMPAIGN_ACTIVE | BIT | 0 | CAMPAIGN STATE MACHINE SEQUENCE ACTIVE |
 | CAMPAIGN_PAUSED | BIT | 0 | CAMPAIGN IS PAUSED |
@@ -302,6 +302,53 @@ V3.1 2020-09-14_
 | Member | Type | Dim | Description |
 |---|---|---|---|
 | ARRAY | BOOL | 1024 |  |
+
+### SPG_BYPASS_CONTROL
+_Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XFR owns the rest. Never used by counted-campaign accounting._
+
+| Member | Type | Dim | Description |
+|---|---|---|---|
+| Mode_Selected | BIT | 0 | HMI: bypass mode selected while all operations are idle. Selection alone never commands equipment. |
+| Hose_Confirm_PB | BIT | 0 | HMI momentary: operator confirms the displayed hose route (no-switch installation) |
+| Start_PB | BIT | 0 | HMI momentary: start bypass |
+| End_PB | BIT | 0 | HMI momentary: end bypass (stop feed, clear hopper and line, purge, release) |
+| Pause_PB | BIT | 0 | HMI momentary: pause bypass (feed, blower, fan and airlocks stop; ownership retained) |
+| Resume_PB | BIT | 0 | HMI momentary: resume after pause or recovered fault (route, valves and airflow requalified) |
+| Abort_PB | BIT | 0 | HMI momentary: abort bypass (feed off, fault-aware purge) |
+| Source_Hopper | SINT | 0 | HMI: 1 BBU01/SCH01, 2 BBU02/SCH02. BGD is not a bypass source. |
+| Destination | SINT | 0 | HMI: 1 BDR01, 2 BDR02 |
+| Line_Clear_Weight_SP | REAL | 0 | Hopper weight at or below which End considers the hopper clear (zero = unset, blocks Start) |
+| High_Resume_Weight_SP | REAL | 0 | Feed resumes only when hopper weight is below this after a high-level hold (must exceed Line_Clear_Weight_SP) |
+| Line_Clear_Timeout_SP | REAL | 0 | Seconds End waits for the hopper to clear before recovery-required (zero = unset, blocks Start) |
+| Hose_Confirmed | BIT | 0 | Operator hose confirmation matches Route_Config |
+| Route_Valid | BIT | 0 | Physical route proof or matching operator confirmation |
+| Ready | BIT | 0 | All Start permissives true |
+| Setpoints_Valid | BIT | 0 | Line clear, high resume and timeout setpoints are coherent and nonzero |
+| Active | BIT | 0 | Bypass owns the system from Start until release |
+| Complete | BIT | 0 | Bypass ended cleanly: feed stopped, hopper cleared, purge finished |
+| Paused | BIT | 0 | Bypass paused |
+| End_Pending | BIT | 0 | End requested |
+| Abort_Pending | BIT | 0 | Abort requested and not yet finished |
+| Recovery_Required | BIT | 0 | Fault or incomplete purge: material may remain in the hopper or line |
+| Downstream_Air_Established | BIT | 0 | SPG_BLP_XFR is in convey state with route, valves and airflow proven |
+| Feed_Permission | BIT | 0 | All BBU feed interlocks true |
+| High_Level_Feed_Hold | BIT | 0 | Hopper high: BBU feed held while downstream convey continues |
+| Feed_Cmd | BIT | 0 | BBU feed command to the selected hopper refill devices |
+| Line_Clear | BIT | 0 | Hopper at or below Line_Clear_Weight_SP for the weight stability time |
+| Purge_Active | BIT | 0 | SPG_BLP_XFR purge in progress for bypass |
+| Purge_Seen | BIT | 0 | SPG purge state has been observed since the call dropped |
+| Purge_Complete | BIT | 0 | SPG purge finished for bypass End or Abort |
+| Convey_Call | BIT | 0 | Call for the selected lane to SPG_BLP_XFR |
+| Convey_Enable | BIT | 0 | Bypass requests SPG_BLP_XFR Enabled |
+| Phase | DINT | 0 | 0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort |
+| Resume_Phase | DINT | 0 | Phase to return to after Resume |
+| Wait_Reason | DINT | 0 | Plain wait code for the HMI |
+| Fault_Reason | DINT | 0 | Fault code for the HMI |
+| Hold_Count | DINT | 0 | Number of high-level feed holds this run (bypass diagnostic only) |
+| Route_Config | SINT | 0 | Route code in force: 1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02, 0 invalid |
+| Confirmed_Route_Config | SINT | 0 | Route code accepted by the operator |
+| Line_Clear_TMR | TIMER | 0 | Hopper-clear stability timer |
+| Line_Clear_Timeout_TMR | TIMER | 0 | End clear timeout timer |
 
 ### SPG_CIP
 
@@ -844,7 +891,7 @@ V3.1 2020-09-14_
 | Fault_Cleared | BIT | 0 | Temporary fault has cleared |
 | Completion_Seen | BIT | 0 | State 6 or equivalent completion observed |
 | History_Index_Start | DINT | 0 | Campaign history index before Start |
-| History_Index_Delta | DINT | 0 | Normalized 0..29 delta |
+| History_Index_Delta | DINT | 0 | Normalized 0..99 delta |
 | Tests_Run | DINT | 0 | Suite statistic |
 | Tests_Passed | DINT | 0 | Suite statistic |
 | Tests_Failed | DINT | 0 | Suite statistic |
