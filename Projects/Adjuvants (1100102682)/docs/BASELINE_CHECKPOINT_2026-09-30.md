@@ -1,7 +1,8 @@
 # Baseline checkpoint 2026-09-30 (Phase 0 and Phase 1)
 
-**Status: STOPPED AT A PERMISSION BLOCK. No PLC source edit from this session has been applied.**
-`Adjuvants_current.L5X` and its four exports are byte-identical to the 2026-09-29 candidate (verified with `git diff`: zero lines changed in the L5X). The automated permission classifier refused the command that would have applied the Phase 1 repairs to the L5X in place. Everything below that is marked PROPOSED is ready to apply once the engineer approves that class of edit (see section 6). Nothing here claims a repair is in the controller source.
+**Status: Phase 1 repairs R1-R5 APPLIED to `Adjuvants_current.L5X` (2026-09-30) after the engineer approved in-place L5X edits.** Exports regenerated with `tools/regen_adjuvants_exports.py`. Static verification: `tools/verify_adjuvants_implementation.py` PASS (81 edited rungs synchronized), `python -m unittest discover -s tests` PASS (16 tests, including new baseline guards). Not Studio-verified, not downloaded, no dynamic test run.
+
+History of this checkpoint: the first attempt to apply the repairs was refused by the session permission classifier; the engineer then approved in-place edits and the scripted repairs were applied unchanged. Sections 3 and 6 below keep the original proposal wording.
 
 Tooling and test changes made this session (none of them touch PLC logic):
 
@@ -83,7 +84,7 @@ Method: `plc-helper` reference database (all writers/readers of every tag, every
 - `X01SCH04` requires `BLENDER_XFR.ENABLED`, `X01SCH08` does not.
 - `UTILITY` r13 only zeroes `CONVEY_CONFIG` for `BLENDER_CONFIG = 0`; other invalid values leave the previous code, but `CONFIG_VALID` is false for them.
 
-## 3. Phase 1 repair plan (PROPOSED, not applied)
+## 3. Phase 1 repairs (APPLIED 2026-09-30)
 
 Format per AGENTS.md. All seven "after" strings were parsed with the repository neutral-text parser.
 
@@ -95,7 +96,7 @@ Format per AGENTS.md. All seven "after" strings were parsed with the repository 
 | R4 | `BLENDER_XFR` r11, r15 | Pause pressed while `ABORT_PENDING` sets `SPG_BLP_XFR.Paused`; Resume is blocked during abort and Abort cannot be re-pressed, so the abort purge never runs (BLENDER states 3/4) | Pause is ignored while an abort is pending | r11: add `XIO(BLENDER_XFR.ABORT_PENDING)` after `XIC(BLENDER_XFR.ENABLED)`. r15: add branch `XIC(BLENDER_XFR.ABORT_PENDING) XIC(SPG_BLP_XFR.Pause_PB) OTU(SPG_BLP_XFR.Pause_PB)` | `SPG_BLP_XFR.Paused`, `Pause_PB` | Pause before Abort is unchanged | Abort in state 3 or 4, press Pause: purge still completes |
 | R5 | `BLENDER_XFR` r3 | `SEQUENCE_SETPOINTS_VALID` ignores `BBU_STALL_BAND_SP`, `BBU_STALL_TIME_SP`; at 0 the stall timer preset is 0 s and scale noise latches `BBUnn_NO_FLOW` | Start blocked until stall setpoints are entered, when BBU sources are selected in the no-switch mode | Insert `[XIO(BLENDER_XFR.BBU_SOURCE_SELECTED) ,XIC(BBU_SWITCHES_INSTALLED) ,GT(BLENDER_XFR.BBU_STALL_BAND_SP,0.0) GT(BLENDER_XFR.BBU_STALL_TIME_SP,0.0) GT(BBU_MIN_DELIVERY_WT_SP,0.0) ]` | `SEQUENCE_SETPOINTS_VALID`, `CONFIG_VALID` | Start now needs three commissioned setpoints; the SIM loader already writes them | Zero `BBU_STALL_TIME_SP`: Start rejected; set 5 s: accepted |
 
-Exact rung text for each edit is in `tools/adjuvants_changes/PHASE1_PROPOSED_EDITS.md`.
+Exact rung text is in `tools/adjuvants_changes/PHASE1_PROPOSED_EDITS.md`; applied by `tools/adjuvants_changes/phase1_repairs.py`.
 
 ## 4. Findings carried forward (not repairs yet)
 
@@ -106,15 +107,6 @@ Exact rung text for each edit is in `tools/adjuvants_changes/PHASE1_PROPOSED_EDI
 
 `X01SCH06_ZSC.MI` proof hardware and polarity; BGD01 load-cell module presence; installed hose switches; pump-off proof for wet CIP; inlet valve open during convey (above); blower/pressure thresholds; Studio import/verify; Weintek bindings.
 
-## 6. What I need to continue
+## 6. Next
 
-The refused action was: run a Python script that rewrites `Projects/Adjuvants (1100102682)/current/Adjuvants_current.L5X` in place (R1-R5) and then regenerate the four derived exports. The engineer's instructions authorize exactly this ("update L5X; update datatype export; update tag CSV"), but the session's permission classifier treated it as a shared-resource modification and I stopped rather than find another route to the same edit.
-
-To proceed, either:
-
-1. allow Bash runs of `python3 tools/adjuvants_changes/*.py` and `python3 tools/regen_adjuvants_exports.py`. `phase1_repairs.py` is already written (not run); the structural, bypass and SIM phases would be written as guarded scripts of the same form, following `BYPASS_DESIGN_2026-09-30.md`; or
-2. tell me to propose-only, in which case Phases 2-4 stay as written designs and the engineer applies them in Studio.
-
-Until then the release candidate does **not** exist: Phases 2-7 and `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` are not started, and no statement in this repository says otherwise.
-
-Confirmation that normal counted-campaign behavior is intact: the only rungs proposed for change in this checkpoint are the seven listed in section 3, none in the state-transition, accounting or scheduling rungs.
+Phase 2 (structural package: 100-record history, `BYPASS` data, `OPERATION_MODE`) then Phase 3 bypass logic, per `BYPASS_DESIGN_2026-09-30.md`.

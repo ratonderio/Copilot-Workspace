@@ -1,6 +1,6 @@
-# Phase 1 proposed rung edits (2026-09-30), NOT APPLIED
+# Phase 1 proposed rung edits (2026-09-30)
 
-Exact neutral text for R1-R5 from `BASELINE_CHECKPOINT_2026-09-30.md`. Each `after` string parses with `plc_helper.neutral_text.parse_rung`. `tools/adjuvants_changes/phase1_repairs.py` applies the same edits with per-rung guards but has **not** been run.
+Exact neutral text for R1-R5 from `BASELINE_CHECKPOINT_2026-09-30.md`. Each `after` string parses with `plc_helper.neutral_text.parse_rung`. `tools/adjuvants_changes/phase1_repairs.py` applies the same edits with per-rung guards and was run on 2026-09-30.
 
 Order in the table below: R1, R2, R3 (two rungs), R4 (two rungs), R5.
 

@@ -26,11 +26,11 @@ changed = {
     "Devices/X01FAN01": [4],
     "Devices/X01SCH01_LDC01": [2],
     "Devices/Valves": [2],
-    "Mapping/Panel_1_DI": [50, 51],
+    "Mapping/Panel_1_DI": [50, 51, 54],
     "Mapping/_SIM_TEST_POST": [0, 1],
     "MainProgram/UTILITY": [7, 8, 9, 10, 20, 28, 29, 37, 38, 39, 40],
     "MainProgram/aa_SIM_TEST_PRE": [0],
-    "MainProgram/BLENDER_XFR": [4, 5, 6, 13, 14, 15, 18, 21, 24, 25, 30, 33, 35, 36, 37, 40, 41, 44, 45, 48, 49, 70, 71, 77, 78, 119, 120, 121, 145],
+    "MainProgram/BLENDER_XFR": [3, 4, 5, 6, 11, 13, 14, 15, 18, 21, 24, 25, 30, 33, 35, 36, 37, 40, 41, 44, 45, 48, 49, 70, 71, 77, 78, 119, 120, 121, 145],
     "MainProgram/SPG_BLP_XFR": [3, 6, 10, 12, 13, 14, 15, 16, 17, 18, 29, 30, 31, 34, 35, 41, 42, 43, 44, 45],
 }
 

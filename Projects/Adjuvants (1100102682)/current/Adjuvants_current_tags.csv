@@ -14,7 +14,7 @@ ab_STATE_PLACE_HOLDER,controller,Base,BOOL,,,
 ALK_ZS_INSTALLED,controller,Base,BOOL,,,
 all_to_auto,controller,Base,BOOL,,,
 all_to_manual,controller,Base,BOOL,,,
-ABORT_PURGE_COMPLETE,controller,Base,BOOL,,,"Abort convey-line purge completed; retained until campaign reset"
+ABORT_PURGE_COMPLETE,controller,Base,BOOL,,,Abort convey-line purge completed; retained until campaign reset
 BBU1_Bag_Empty,controller,Base,BOOL,,,"Opperator
 Pushed HMI
 PB to indicate Bag is Empty"
@@ -40,10 +40,10 @@ CIP_BDR01_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_BDR02_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_DRY,controller,Base,SPG_CIP,,,
 CIP_DRY_VALVE_PROOF_LOST,controller,Base,BOOL,,,
-CIP_DRY_HOSE_CONFIRM_PB,controller,Base,BOOL,,,"Operator confirms the selected dry-CIP hose lineup; self-clears"
-CIP_DRY_HOSE_CONFIRMED,controller,Base,BOOL,,,"Selected dry-CIP hose lineup confirmed"
+CIP_DRY_HOSE_CONFIRM_PB,controller,Base,BOOL,,,Operator confirms the selected dry-CIP hose lineup; self-clears
+CIP_DRY_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confirmed
 CIP_DRY_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
-CIP_DRY_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,"Dry-CIP circuit bitmask accepted by operator"
+CIP_DRY_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Dry-CIP circuit bitmask accepted by operator
 CIP_MODE,controller,Base,SPG_CIP,,,
 CIP_MODE_VALVE_PROOF_LOST,controller,Base,BOOL,,,
 CIP_VESSELS_CLOSED_OK,controller,Base,BOOL,,,
