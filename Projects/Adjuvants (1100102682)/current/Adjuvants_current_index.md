@@ -94,7 +94,7 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:MainProgram | SIM_TEST_SETUP | RLL | 16 |
 | Program:MainProgram | SPG_BLP_XFR | RLL | 47 |
 | Program:MainProgram | SPG_CIP | RLL | 65 |
-| Program:MainProgram | UTILITY | RLL | 37 |
+| Program:MainProgram | UTILITY | RLL | 41 |
 | Program:Mapping | MainRoutine | RLL | 5 |
 | Program:Mapping | Panel_1_AI | RLL | 3 |
 | Program:Mapping | Panel_1_AO | RLL | 1 |

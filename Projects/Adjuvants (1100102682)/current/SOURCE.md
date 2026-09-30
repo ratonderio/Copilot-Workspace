@@ -2,13 +2,13 @@
 
 ## Authority
 
-The files in this directory are the authoritative repository representation of **current implemented PLC behavior**.
+The files in this directory are the authoritative repository **working PLC representation**. They include a 2026-09-29 engineering edit candidate that has not been imported/verified in Studio 5000 or downloaded to the controller. Do not describe these edits as live controller behavior until that validation and deployment occur.
 
 They are not automatically authoritative for intended behavior. Intended behavior is defined by the current project decision and sequence documentation.
 
 ## Promoted source
 
-Current working export: `Adjuvants_current.L5X`, exported 2026-09-29 12:12:17 by Studio 5000 revision 37.00. Its extracted companions are:
+Working source: `Adjuvants_current.L5X`, based on the export made 2026-09-29 12:12:17 by Studio 5000 revision 37.00 and surgically edited afterward. Its synchronized companions are:
 
 - `Adjuvants_current_logic.md`
 - `Adjuvants_current_index.md`
@@ -16,6 +16,8 @@ Current working export: `Adjuvants_current.L5X`, exported 2026-09-29 12:12:17 by
 - `Adjuvants_current_tags.csv`
 
 The 2026-09-28 source is retained under `../history/` and is historical. The current filenames are intentionally stable so Git can track successive promoted revisions.
+
+The edit register, static verification and remaining commissioning gates are in `../docs/IMPLEMENTATION_PROGRESS_2026-09-29.md`. The L5X `ExportDate` remains the original export metadata and does not timestamp the engineering edits.
 
 ## Promotion workflow
 

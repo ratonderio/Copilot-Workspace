@@ -1,5 +1,9 @@
 # Known Issues / Review Queue
 
+## 2026-09-29 implementation status
+
+The engineer has resolved the former open questions about installed hose and BBU bag/door switches (none), complete-route HMI confirmation, BAG LOADED/EMPTY behavior, blower-off Pause, conditional-purge Abort, fixed `HA_SP` airlock frequency, 100-record history target, and HMI-driven SIM. The edited current L5X implements the ladder/tag changes recorded in `IMPLEMENTATION_PROGRESS_2026-09-29.md`; do not read the older question wording below as still undecided. The 100-record history and bypass UDT remain a combined **pending offline package**. Studio import/verify, six-route and dual-hopper dynamic tests, field proof of `X01SCH06_ZSC.MI`, and Weintek binding remain open validation items. A separate purge-only mode is deferred; existing `CIP_DRY` already provides selected timed airflow but follows a CIP route/proof/acknowledgment sequence.
+
 This is a working queue, not a defect verdict. Close items only after verification against the promoted current source and, where applicable, field behavior.
 
 The 2026-09-29 design direction restores swappable hopper-to-blender routing and permits one or both scale hoppers in the same campaign. The previously documented single-lane-per-campaign simplification is superseded.

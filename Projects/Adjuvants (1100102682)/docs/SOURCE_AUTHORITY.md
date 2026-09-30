@@ -6,6 +6,8 @@ Use this authority model.
 
 ## 1. Engineer's explicit current instruction
 
+The 2026-09-29 direct implementation instruction establishes the present no-switch hose and BBU basis; full-route operator confirmation; HMI BAG LOADED/EMPTY semantics; blower-off Pause; conditional-purge Abort with unsuccessful history; fixed `HA_SP` airlock speed; 100-record history target; HMI-driven plant simulation; and bypass End ordering. These decisions supersede older open questions in this repository. The merged customer SOO supplied with that instruction is the current sequence reference, but its unapproved questions do not override the engineer's explicit answers.
+
 A current instruction from the engineer overrides repository assumptions for the task at hand.
 
 As of 2026-09-29, the explicit engineering direction is to restore the original flexible hopper-to-blender routing:
@@ -51,7 +53,7 @@ Restoring flexible routing does not make previously unavailable BBU, airlock, or
 
 ## 5. Current PLC representation
 
-Files under `../current/` define what the promoted PLC representation currently does.
+Files under `../current/` define what the promoted repository PLC representation does. The 2026-09-29 direct edits are an engineering candidate, not evidence of a controller download. Use `IMPLEMENTATION_PROGRESS_2026-09-29.md` to distinguish edited behavior from commissioned behavior.
 
 Code is evidence of implementation, not proof of intended behavior.
 

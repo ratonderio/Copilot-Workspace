@@ -1,5 +1,15 @@
 # Architecture
 
+## Current implementation boundary (2026-09-29)
+
+`BLENDER_XFR` owns the counted campaign, source budget, next-hopper scheduler, weighed delivery and history commit. `SPG_BLP_XFR` alone owns one physical convey/purge cycle through the shared blower. `UTILITY` resolves `CONVEY_CONFIG` for the selected destination and hopper set. With no installed hose switches, an HMI operator confirmation of that complete configuration is the route permissive. The existing `HOSE_SWITCHES_INSTALLED` selector retains a future physical-proof path.
+
+BBU01 feeds SCH01; BBU02 or BGD01 feeds SCH02. HMI BAG LOADED/EMPTY events represent physical BBU bags, which may span multiple hopper fills. Normal counted transfers never refill their active hopper during its own convey. Bypass must share the SPG physical owner, allow same-hopper feed/convey only in bypass after airflow proof, and keep its events outside counted-campaign weight, bag and history totals. Normal campaign, wet CIP, dry CIP and bypass are mutually exclusive modes.
+
+HMI-driven SIM invokes the real sequence and equipment-command logic while `SIM_PLANT` supplies field response through mapped simulated feedback. Physical outputs must be suppressed whenever `SIM_ENABLED` is true. The autonomous `SIM_TEST_*` suite may remain as a separate engineering regression tool.
+
+Dry CIP has a separate no-switch hose-confirmation snapshot of its circuit selection. It can require SCH01→BDR01, SCH02→BDR02, or both at once; a normal campaign's single `CONVEY_CONFIG` cannot express the All Circuits hose arrangement. Abort retains SPG as the physical purge owner, including when Abort follows a Pause. `ABORT_PURGE_COMPLETE` separates an actual purge completion from an idle SPG after Pause or a blocked-purge fault.
+
 This is the durable high-level model of the Adjuvants controls system. It should describe relationships and ownership, not duplicate every rung.
 
 ## Platform

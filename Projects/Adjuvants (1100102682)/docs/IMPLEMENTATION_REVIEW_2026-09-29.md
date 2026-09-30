@@ -1,5 +1,7 @@
 # Adjuvants reconciliation and implementation review — 2026-09-29
 
+**Implementation update:** This document is the original execution plan and static baseline, not a live description of the edited L5X. The engineer's later 2026-09-29 instruction resolved no-switch hose and BBU operation, Pause/Abort, fixed airlock Hz, HMI SIM and history depth. `IMPLEMENTATION_PROGRESS_2026-09-29.md` records the actual current edits and verification. `HMI_PLC_CONTRACT_2026-09-29.md` and `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` hold the HMI and pending combined offline contract. Findings D01–D12 below should be read against that progress register before proposing another edit.
+
 ## 1. Executive summary
 
 **Current implementation.** The current controller export implements one destination blender per campaign, SCH01 and/or SCH02 selection, fixed BBU01→SCH01 and BBU02/BGD01→SCH02 sources, a single `ACTIVE_CONVEY_HOPPER`, alternating `NEXT_HOPPER` scheduling, stable pre/post hopper weighing, and a shared `SPG_BLP_XFR` convey/purge sequence. Opposite-hopper refill can overlap a convey, but refill of the active convey hopper is inhibited. Wet and dry CIP are separate state machines in `SPG_CIP`.

@@ -14,7 +14,11 @@ ab_STATE_PLACE_HOLDER,controller,Base,BOOL,,,
 ALK_ZS_INSTALLED,controller,Base,BOOL,,,
 all_to_auto,controller,Base,BOOL,,,
 all_to_manual,controller,Base,BOOL,,,
+ABORT_PURGE_COMPLETE,controller,Base,BOOL,,,"Abort convey-line purge completed; retained until campaign reset"
 BBU1_Bag_Empty,controller,Base,BOOL,,,"Opperator
+Pushed HMI
+PB to indicate Bag is Empty"
+BBU2_Bag_Empty,controller,Base,BOOL,,,"Operator
 Pushed HMI
 PB to indicate Bag is Empty"
 BBU_MIN_DELIVERY_WT_SP,controller,Base,REAL,,,
@@ -36,6 +40,10 @@ CIP_BDR01_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_BDR02_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_DRY,controller,Base,SPG_CIP,,,
 CIP_DRY_VALVE_PROOF_LOST,controller,Base,BOOL,,,
+CIP_DRY_HOSE_CONFIRM_PB,controller,Base,BOOL,,,"Operator confirms the selected dry-CIP hose lineup; self-clears"
+CIP_DRY_HOSE_CONFIRMED,controller,Base,BOOL,,,"Selected dry-CIP hose lineup confirmed"
+CIP_DRY_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
+CIP_DRY_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,"Dry-CIP circuit bitmask accepted by operator"
 CIP_MODE,controller,Base,SPG_CIP,,,
 CIP_MODE_VALVE_PROOF_LOST,controller,Base,BOOL,,,
 CIP_VESSELS_CLOSED_OK,controller,Base,BOOL,,,
@@ -60,7 +68,7 @@ SIM_BASELINE_LOAD_OK,controller,Base,BOOL,,,"Permissive for baseline load: keys 
 SIM_BBU01,controller,Base,SPG_BBU_SIM,,,
 SIM_BBU02,controller,Base,SPG_BBU_SIM,,,
 SIM_BITS,controller,Base,DINT,,,
-SIM_ENABLED,controller,Base,BOOL,,,MASTER INPUT SUBSTITUTION. Load cells and blower PT read .SIM.Value instead of real. SURVIVES POWER CYCLE (AFI in aa_SIM_TEST_PRE r0). MUST BE 0 ON LIVE CONTROLLER.
+SIM_ENABLED,controller,Base,BOOL,,,MASTER INPUT SUBSTITUTION. Load cells and blower PT read .SIM.Value instead of real. First scan clears SIM enable. MUST BE 0 ON LIVE CONTROLLER.
 SIM_HEARTBEAT_TIMER,controller,Base,TIMER,,,
 SIM_HMI_ACTIVE,controller,Base,BOOL,,,"Manual sim session running. Blocks runner and driver (aa_SIM_TEST_PRE r3/4). You drive the HMI, plant model responds."
 SIM_HMI_END_PB,controller,Base,BOOL,,,"Enable only when active and SIM_HMI_IDLE_OK=1. Ends manual session: clears SIM_HMI_ACTIVE, SIM_PLANT.Active, faults. Self-clears."

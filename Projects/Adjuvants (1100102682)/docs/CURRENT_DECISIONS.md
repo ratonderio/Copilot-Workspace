@@ -49,17 +49,16 @@ Expected restored route mapping:
 - The restored pre-simplification concept is next-hopper / Ping-Pong operation, not two independent lane sequences.
 - Do not reintroduce the older Grouped-vs-Ping-Pong operator strategy selector unless explicitly requested.
 - Do not retain the later prohibition on automatic cross-hopper handoff.
-- Startup priority, "expected hopper not ready" fallback, and whether refill may overlap the other hopper's convey must be verified against the restored code and current customer intent before further redesign.
+- SCH01 has startup priority if both hoppers are ready. When the expected alternate still has work but is not ready, wait for it; if it has no work, the remaining hopper continues. Opposite-hopper refill may overlap a convey; same-hopper refill may not during a normal convey.
 
 ## Hose switching / route permissives
 
-**Confirmed physical intent; implementation method requires verification**
+**Confirmed current installation and method**
 
 - The hopper-to-blender route is physically swappable.
 - The selected hose/route must be correct before a convey may start.
-- Do not assume hose-proof switches exist merely because older drawings or analyses show them.
-- Determine the actual route-validation mechanism from current I/O, the restored PLC/HMI, and field observations.
-- If route validation is operator acknowledgment rather than physical proof, preserve that distinction in both logic and documentation.
+- No physical hose-proof switches are currently installed. With `HOSE_SWITCHES_INSTALLED=0`, the HMI operator confirms the complete destination/hopper `CONVEY_CONFIG`; a changed route invalidates it and blocks Start/convey. The HMI must label this as operator acknowledgment, not physical proof.
+- The physical hose-switch branch is reserved for later installation and field validation.
 
 Expected hose-station route mapping:
 
@@ -78,7 +77,7 @@ Expected hose-station route mapping:
 - Pre-convey/post-convey scale-hopper weight delta is the intended basis for transferred mass where the normal weighed path is used.
 - If both hoppers participate, each hopper's delivered amount contributes to the same campaign total.
 - Source-count semantics and hopper-transfer semantics are separate concepts.
-- Exact current bag-vs-scale-hopper-load counting behavior must be reconstructed from the restored/current code before another accounting change.
+- Physical BBU bags are counted only by operator BAG EMPTY in the current no-switch path. BAG LOADED arms an authorized bag. Hopper high and refill stall do not count a physical bag; one bag may span multiple hopper fills and conveys.
 
 ## Direct dump / bypass behavior
 
@@ -156,15 +155,24 @@ Exact state numbers and implemented proof logic must be verified from current PL
 - Do not resurrect superseded target-pressure/deadband blower regulation.
 - Preserve comments and existing state-machine structure where practical.
 
-## Open decisions / verification items
+## Open verification items
 
 The following should not be invented by an agent:
 
 - confirm the physical route for each `CONVEY_CONFIG` against the installed hose station
-- exact hose-connection validation method with the installed hardware
-- exact dual-hopper startup priority and fallback behavior when the expected next hopper is not ready
-- whether cross-hopper refill/convey overlap remains enabled in the restored implementation
-- exact final bag-vs-scale-hopper-load accounting semantics
-- exact pause/abort recovery behavior where material remains in a hopper or convey line
-- final simulation strategy after the restored production logic has been stabilized
 - any currently unavailable field-feedback signal that would require hardware/I/O changes
+- Studio import/verify, HMI binding and state-wise commissioning of the current implementation candidate
+- SCH02 valve `X01SCH06_ZSC.MI` installed proof and polarity
+- approved bypass line-clear residual and high-level feed-resume thresholds before bypass activation
+
+## 2026-09-29 implementation decisions
+
+The engineer's current instruction and the merged customer sequence supersede the open implementation-method questions above where they conflict. The current commissioning basis has **no hose switches and no BBU door or bag-empty switches**. With `HOSE_SWITCHES_INSTALLED=0`, the operator must confirm the complete `CONVEY_CONFIG` (destination plus selected hopper set) on the HMI. A route change invalidates that confirmation; Start and convey require current confirmation. A later installed-switch path may use physical proof.
+
+Both BBU sources use HMI **BAG LOADED** to arm an authorized physical bag and **BAG EMPTY** to finish it once. Hopper high only ends a refill and may make the hopper transfer-ready; stall is a no-flow condition, never proof of an empty bag. A physical bag may span multiple hopper fills. The requested bag budget remains shared across selected BBUs.
+
+Pause stops upstream feed and the blower, retains campaign configuration, source counts, hopper material and unfinished transfer ownership, and requires route/valve/blower/airflow requalification on Resume. Abort stops feed, purges the line if physical conditions permit, terminates the campaign and commits history with `COMPLETED_SUCCESSFULLY=0`; a blocked purge must retain a useful material/fault indication. Bypass End stops feed, clears the hopper/material path to an approved condition, purges, then returns idle without normal campaign accounting.
+
+Normal transfer airlocks run at their adjustable VFD `HA_SP` frequency. Obsolete target-pressure/deadband calculations must not block transfer; high-pressure recovery stays. Target campaign history depth is 100 records, grouped with bypass structural changes for one offline package where practical. HMI-driven SIM runs the real production sequence with simulated plant feedback and isolated physical outputs. A separate purge-only mode is deferred; review `CIP_DRY` first.
+
+The current customer sequence defines SCH01 initial priority if both hoppers are ready. After a transfer, wait for the expected alternate when it still has work but is not ready; continue on the remaining hopper when the other has no work. Opposite-hopper refill may overlap convey, while a normal same-hopper refill may not.

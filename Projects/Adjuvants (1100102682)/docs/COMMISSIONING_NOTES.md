@@ -84,6 +84,12 @@ Restoring the original hose-routing architecture does not imply that bypass mate
 
 ## Historical note
 
+### 2026-09-29 — Current no-switch operating basis
+
+**Engineer-confirmed:** No physical hose-position switches, BBU door switches, or BBU bag-empty switches are installed for this implementation. The HMI must present the required hose connection(s) for the complete selected route and obtain explicit operator confirmation. The HMI must provide BAG LOADED and BAG EMPTY for BBU01 and BBU02. Hopper-high and refill stall are not physical bag-empty indications. Physical proof remains a future option after field installation and validation.
+
+**Commissioning checks:** Prove every selected hopper-to-blender route and route-change invalidation before enabling material movement. Verify blower off on Pause, requalification on Resume, conditional purge and failed history on Abort, no physical output energization in SIM, and no double count after partial convey. The current Weintek source is unavailable; its Logix tag contract is documented separately.
+
 The 2026-09-24 through 2026-09-28 "one campaign = one BBU + one scale hopper + one blender" simplification should now be treated as a superseded design detour, not as an as-built physical limitation.
 
 Any actual field observations made during that period, especially missing signals and equipment behavior, remain valid commissioning evidence unless contradicted by later field verification.

@@ -8,6 +8,10 @@ The 2026-09-29 design direction restores the original flexible hopper-to-blender
 
 ## Normal weighed campaign
 
+**Current commissioning basis:** No hose or BBU bag/door switches are installed. The HMI shows required hose connection(s) and requires operator confirmation bound to the full destination/hopper `CONVEY_CONFIG`. Changing the selected route revokes it. Both BBU01 and BBU02 use HMI BAG LOADED to arm an authorized physical bag and BAG EMPTY to finish it once; hopper high only stops refill/makes transfer-ready, and refill stall is a no-flow condition. One bag may fill and discharge a hopper several times.
+
+When both hoppers are ready initially, SCH01 takes first convey. After each transfer, the expected alternate has priority and the sequence waits if it still has work but is not ready; if it has no work, the remaining hopper continues. Refill of the opposite hopper may overlap convey; normal same-hopper refill may not.
+
 ### 1. Campaign setup
 
 The operator establishes:
@@ -184,6 +188,8 @@ Restoring swappable hoses does not remove this requirement.
 
 ## Stop / pause / abort
 
+**Required behavior:** Pause immediately inhibits new feed/refill/convey starts and turns the blower off. Active transfer ownership, preconvey weight, hopper material and campaign/source accounting remain for Resume. Resume must requalify route, valves, blower and airflow before material movement; the final weighed delta is committed once. Abort first stops upstream feed and new starts, purges when physical permissives allow, stops convey equipment, then commits campaign history with `COMPLETED_SUCCESSFULLY=0` and the `ABORT_REASON`. If purge cannot run, stop safely and indicate that material may remain in the line. The current code's exact implementation status is tracked in `IMPLEMENTATION_PROGRESS_2026-09-29.md`.
+
 The current/restored PLC source must be reviewed to document exact behavior.
 
 Before changing this behavior, establish:
@@ -223,6 +229,8 @@ The blender vessels remain distinct from the timed automatic line-flush cycle un
 Exact state numbers, valve mappings, timeouts, and available proof signals must be verified from current PLC source.
 
 ## Dry CIP
+
+With no installed hose switches, any selected BDR01-line, BDR02-line or All Circuits dry-CIP path requires a separate operator confirmation of its displayed hose connection(s). `CIP_DRY_HOSE_CONFIRM_PB` stores the selected circuit bitmask; changing any circuit selection invalidates the confirmation. All Circuits requires SCH01→BDR01 and SCH02→BDR02 at the same time. The existing dry-CIP valve, blower/fan, timed flush and Complete acknowledgment remain the physical sequence. This function covers much of a future purge-only need, but no new purge-only mode is part of this implementation.
 
 Drying uses the applicable convey-air paths for the selected circuit(s).
 

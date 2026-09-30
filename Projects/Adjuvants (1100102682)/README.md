@@ -4,7 +4,7 @@ This folder is the AI/Git working context for the Adjuvants controls project.
 
 ## Current source
 
-`current/` contains the single PLC representation that agents may treat as the **current implemented controller behavior**.
+`current/` contains the single repository PLC working representation. The 2026-09-29 L5X is an **engineering candidate**; its edits are not yet Studio-verified or downloaded to the controller.
 
 Current files:
 
@@ -19,7 +19,7 @@ Do not use a dated snapshot under `history/` as current unless the engineer expl
 
 ## Project documentation
 
-The current reconciliation and staged implementation review is `docs/IMPLEMENTATION_REVIEW_2026-09-29.md`.
+The original reconciliation/execution plan is `docs/IMPLEMENTATION_REVIEW_2026-09-29.md`. The edited engineering candidate and its remaining validation are recorded in `docs/IMPLEMENTATION_PROGRESS_2026-09-29.md`. `docs/HMI_PLC_CONTRACT_2026-09-29.md` defines the Weintek tag behavior; `docs/OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` holds the pending 100-record history and bypass structural changes.
 
 Read these before making significant PLC recommendations:
 
