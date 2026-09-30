@@ -308,7 +308,7 @@ _Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XF
 
 | Member | Type | Dim | Description |
 |---|---|---|---|
-| Mode_Selected | BIT | 0 | HMI: bypass mode selected while all operations are idle. Selection alone never commands equipment. |
+| Mode_Selected | BIT | 0 | HMI: request bypass mode. Takes effect (Mode_Granted) only while all operations are idle. Selection alone never commands equipment. |
 | Hose_Confirm_PB | BIT | 0 | HMI momentary: operator confirms the displayed hose route (no-switch installation) |
 | Start_PB | BIT | 0 | HMI momentary: start bypass |
 | End_PB | BIT | 0 | HMI momentary: end bypass (stop feed, clear hopper and line, purge, release) |
@@ -320,6 +320,7 @@ _Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XF
 | Line_Clear_Weight_SP | REAL | 0 | Hopper weight at or below which End considers the hopper clear (zero = unset, blocks Start) |
 | High_Resume_Weight_SP | REAL | 0 | Feed resumes only when hopper weight is below this after a high-level hold (must exceed Line_Clear_Weight_SP) |
 | Line_Clear_Timeout_SP | REAL | 0 | Seconds End waits for the hopper to clear before recovery-required (zero = unset, blocks Start) |
+| Mode_Granted | BIT | 0 | PLC grants bypass mode only when the campaign and both CIP modes are idle; excludes every other mode while set |
 | Hose_Confirmed | BIT | 0 | Operator hose confirmation matches Route_Config |
 | Route_Valid | BIT | 0 | Physical route proof or matching operator confirmation |
 | Ready | BIT | 0 | All Start permissives true |
@@ -341,7 +342,7 @@ _Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XF
 | Convey_Call | BIT | 0 | Call for the selected lane to SPG_BLP_XFR |
 | Convey_Enable | BIT | 0 | Bypass requests SPG_BLP_XFR Enabled |
 | Phase | DINT | 0 | 0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort |
-| Resume_Phase | DINT | 0 | Phase to return to after Resume |
+| Phase_Scan | DINT | 0 | Phase snapshot taken at scan start; all transition conditions test this so only one transition can act per scan |
 | Wait_Reason | DINT | 0 | Plain wait code for the HMI |
 | Fault_Reason | DINT | 0 | Fault code for the HMI |
 | Hold_Count | DINT | 0 | Number of high-level feed holds this run (bypass diagnostic only) |

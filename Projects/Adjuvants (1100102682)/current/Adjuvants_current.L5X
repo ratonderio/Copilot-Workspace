@@ -1093,7 +1093,7 @@ V3.1 2020-09-14]]>
 <Member Name="ZZZZZZZZZZSPG_BYPASS0" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
 <Member Name="Mode_Selected" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
-<![CDATA[HMI: bypass mode selected while all operations are idle. Selection alone never commands equipment.]]>
+<![CDATA[HMI: request bypass mode. Takes effect (Mode_Granted) only while all operations are idle. Selection alone never commands equipment.]]>
 </Description>
 </Member>
 <Member Name="Hose_Confirm_PB" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS0" BitNumber="1" ExternalAccess="Read/Write">
@@ -1152,104 +1152,109 @@ V3.1 2020-09-14]]>
 </Description>
 </Member>
 <Member Name="ZZZZZZZZZZSPG_BYPASS13" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="Hose_Confirmed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="Mode_Granted" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="0" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[PLC grants bypass mode only when the campaign and both CIP modes are idle; excludes every other mode while set]]>
+</Description>
+</Member>
+<Member Name="Hose_Confirmed" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="1" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Operator hose confirmation matches Route_Config]]>
 </Description>
 </Member>
-<Member Name="Route_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="1" ExternalAccess="Read/Write">
+<Member Name="Route_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="2" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Physical route proof or matching operator confirmation]]>
 </Description>
 </Member>
-<Member Name="Ready" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="2" ExternalAccess="Read/Write">
+<Member Name="Ready" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="3" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[All Start permissives true]]>
 </Description>
 </Member>
-<Member Name="Setpoints_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="3" ExternalAccess="Read/Write">
+<Member Name="Setpoints_Valid" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="4" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Line clear, high resume and timeout setpoints are coherent and nonzero]]>
 </Description>
 </Member>
-<Member Name="Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="4" ExternalAccess="Read/Write">
+<Member Name="Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="5" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Bypass owns the system from Start until release]]>
 </Description>
 </Member>
-<Member Name="Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="5" ExternalAccess="Read/Write">
+<Member Name="Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="6" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Bypass ended cleanly: feed stopped, hopper cleared, purge finished]]>
 </Description>
 </Member>
-<Member Name="Paused" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="6" ExternalAccess="Read/Write">
+<Member Name="Paused" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="7" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Bypass paused]]>
 </Description>
 </Member>
-<Member Name="End_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS13" BitNumber="7" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZSPG_BYPASS22" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="End_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[End requested]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZSPG_BYPASS22" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="Abort_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="Abort_Pending" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="1" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Abort requested and not yet finished]]>
 </Description>
 </Member>
-<Member Name="Recovery_Required" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="1" ExternalAccess="Read/Write">
+<Member Name="Recovery_Required" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="2" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Fault or incomplete purge: material may remain in the hopper or line]]>
 </Description>
 </Member>
-<Member Name="Downstream_Air_Established" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="2" ExternalAccess="Read/Write">
+<Member Name="Downstream_Air_Established" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="3" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[SPG_BLP_XFR is in convey state with route, valves and airflow proven]]>
 </Description>
 </Member>
-<Member Name="Feed_Permission" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="3" ExternalAccess="Read/Write">
+<Member Name="Feed_Permission" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="4" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[All BBU feed interlocks true]]>
 </Description>
 </Member>
-<Member Name="High_Level_Feed_Hold" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="4" ExternalAccess="Read/Write">
+<Member Name="High_Level_Feed_Hold" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="5" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Hopper high: BBU feed held while downstream convey continues]]>
 </Description>
 </Member>
-<Member Name="Feed_Cmd" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="5" ExternalAccess="Read/Write">
+<Member Name="Feed_Cmd" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="6" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[BBU feed command to the selected hopper refill devices]]>
 </Description>
 </Member>
-<Member Name="Line_Clear" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="6" ExternalAccess="Read/Write">
+<Member Name="Line_Clear" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="7" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Hopper at or below Line_Clear_Weight_SP for the weight stability time]]>
 </Description>
 </Member>
-<Member Name="Purge_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS22" BitNumber="7" ExternalAccess="Read/Write">
+<Member Name="ZZZZZZZZZZSPG_BYPASS31" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
+<Member Name="Purge_Active" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="0" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[SPG_BLP_XFR purge in progress for bypass]]>
 </Description>
 </Member>
-<Member Name="ZZZZZZZZZZSPG_BYPASS31" DataType="SINT" Dimension="0" Radix="Decimal" Hidden="true" ExternalAccess="Read/Write"/>
-<Member Name="Purge_Seen" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="0" ExternalAccess="Read/Write">
+<Member Name="Purge_Seen" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="1" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[SPG purge state has been observed since the call dropped]]>
 </Description>
 </Member>
-<Member Name="Purge_Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="1" ExternalAccess="Read/Write">
+<Member Name="Purge_Complete" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="2" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[SPG purge finished for bypass End or Abort]]>
 </Description>
 </Member>
-<Member Name="Convey_Call" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="2" ExternalAccess="Read/Write">
+<Member Name="Convey_Call" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="3" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Call for the selected lane to SPG_BLP_XFR]]>
 </Description>
 </Member>
-<Member Name="Convey_Enable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="3" ExternalAccess="Read/Write">
+<Member Name="Convey_Enable" DataType="BIT" Dimension="0" Radix="Decimal" Hidden="false" Target="ZZZZZZZZZZSPG_BYPASS31" BitNumber="4" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Bypass requests SPG_BLP_XFR Enabled]]>
 </Description>
@@ -1259,9 +1264,9 @@ V3.1 2020-09-14]]>
 <![CDATA[0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort]]>
 </Description>
 </Member>
-<Member Name="Resume_Phase" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
+<Member Name="Phase_Scan" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
 <Description>
-<![CDATA[Phase to return to after Resume]]>
+<![CDATA[Phase snapshot taken at scan start; all transition conditions test this so only one transition can act per scan]]>
 </Description>
 </Member>
 <Member Name="Wait_Reason" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write">
@@ -40107,6 +40112,7 @@ Mtr Str Aux]]>
 <DataValueMember Name="Line_Clear_Weight_SP" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="High_Resume_Weight_SP" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="Line_Clear_Timeout_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="Mode_Granted" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Hose_Confirmed" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Route_Valid" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Ready" DataType="BOOL" Value="0"/>
@@ -40128,7 +40134,7 @@ Mtr Str Aux]]>
 <DataValueMember Name="Convey_Call" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Convey_Enable" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Phase" DataType="DINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="Resume_Phase" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Phase_Scan" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Wait_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Fault_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Hold_Count" DataType="DINT" Radix="Decimal" Value="0"/>
@@ -40544,12 +40550,12 @@ Mtr Str Aux]]>
 </Rung>
 <Rung Number="1" Type="N">
 <Text>
-<![CDATA[[EQ(BLENDER_XFR.BLENDER_CONFIG,1) XIC(X02VLV01_ZSO.MI) XIC(X02VLV02_ZSC.MI) XIC(X01VLV11_FYO.MO) XIO(X01VLV12_FYO.MO) ,EQ(BLENDER_XFR.BLENDER_CONFIG,2) XIC(X02VLV01_ZSC.MI) XIC(X02VLV02_ZSO.MI) XIO(X01VLV11_FYO.MO) XIC(X01VLV12_FYO.MO) ]OTE(BLENDER_XFR.CONVEY_BDR_VALVES_OK);]]>
+<![CDATA[[XIC(BLENDER_XFR.BDR01_SELECTED) XIC(X02VLV01_ZSO.MI) XIC(X02VLV02_ZSC.MI) XIC(X01VLV11_FYO.MO) XIO(X01VLV12_FYO.MO) ,XIC(BLENDER_XFR.BDR02_SELECTED) XIC(X02VLV01_ZSC.MI) XIC(X02VLV02_ZSO.MI) XIO(X01VLV11_FYO.MO) XIC(X01VLV12_FYO.MO) ]OTE(BLENDER_XFR.CONVEY_BDR_VALVES_OK);]]>
 </Text>
 </Rung>
 <Rung Number="2" Type="N">
 <Text>
-<![CDATA[[XIC(BLENDER_XFR.STATES.3) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) XIC(BLENDER_XFR.SCH01_CONNECTED) XIC(X01SCH02_ZSC.MI) XIC(X01SCH01_ZSO.MI) XIC(X01BFV02_ZSO.MI) XIC(X01BFV04_ZSC.MI) XIC(X01VLV03_FYO.MO) [XIC(BLENDER_XFR.BDR01_SELECTED) XIC(X01VLV09_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV10_FYO.MO) ,XIC(BLENDER_XFR.BDR02_SELECTED) XIC(X01VLV08_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV09_FYO.MO) XIO(X01VLV10_FYO.MO) ] ,XIC(BLENDER_XFR.STATES.4) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) XIC(BLENDER_XFR.SCH02_CONNECTED) XIC(X01SCH06_ZSC.MI) XIC(X01SCH05_ZSO.MI) XIC(X01BFV04_ZSO.MI) XIC(X01BFV02_ZSC.MI) XIC(X01VLV05_FYO.MO) [XIC(BLENDER_XFR.BDR01_SELECTED) XIC(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV09_FYO.MO) XIO(X01VLV10_FYO.MO) ,XIC(BLENDER_XFR.BDR02_SELECTED) XIC(X01VLV10_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV09_FYO.MO) ] ]OTE(BLENDER_XFR.CONVEY_SCH_VALVES_OK);]]>
+<![CDATA[[XIC(CONVEY_LANE1_CALL) XIC(BLENDER_XFR.SCH01_CONNECTED) [XIC(X01SCH02_ZSC.MI) ,XIC(BYPASS.Convey_Enable) NE(BYPASS.Phase,1) ] XIC(X01SCH01_ZSO.MI) XIC(X01BFV02_ZSO.MI) XIC(X01BFV04_ZSC.MI) XIC(X01VLV03_FYO.MO) [XIC(BLENDER_XFR.BDR01_SELECTED) XIC(X01VLV09_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV10_FYO.MO) ,XIC(BLENDER_XFR.BDR02_SELECTED) XIC(X01VLV08_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV09_FYO.MO) XIO(X01VLV10_FYO.MO) ] ,XIC(CONVEY_LANE2_CALL) XIC(BLENDER_XFR.SCH02_CONNECTED) [XIC(X01SCH06_ZSC.MI) ,XIC(BYPASS.Convey_Enable) NE(BYPASS.Phase,1) ] XIC(X01SCH05_ZSO.MI) XIC(X01BFV04_ZSO.MI) XIC(X01BFV02_ZSC.MI) XIC(X01VLV05_FYO.MO) [XIC(BLENDER_XFR.BDR01_SELECTED) XIC(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV09_FYO.MO) XIO(X01VLV10_FYO.MO) ,XIC(BLENDER_XFR.BDR02_SELECTED) XIC(X01VLV10_FYO.MO) XIO(X01VLV07_FYO.MO) XIO(X01VLV08_FYO.MO) XIO(X01VLV09_FYO.MO) ] ]OTE(BLENDER_XFR.CONVEY_SCH_VALVES_OK);]]>
 </Text>
 </Rung>
 </RLLContent>
@@ -40595,7 +40601,7 @@ HOA
 <![CDATA[Airlock Start Motor]]>
 </Comment>
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK01_M.Interlock)[XIC(X01ALK01.Auto_Mode) XIC(BLENDER_XFR.SCH01_REFILL) XIC(X01ALK01_FYO.MO) OTE(X01ALK01_M.AR) ,XIC(X01ALK01.Manual_Op) ]OTE(X01ALK01_M.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK01_M.Interlock)[XIC(X01ALK01.Auto_Mode) XIC(BLENDER_XFR.SCH01_REFILL) XIC(X01ALK01_FYO.MO) OTE(X01ALK01_M.AR) ,XIC(X01ALK01.Manual_Op) ]OTE(X01ALK01_M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
@@ -40605,7 +40611,7 @@ HOA
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK01_FYO.Interlock)[XIC(X01ALK01.Auto_Mode) [XIC(BLENDER_XFR.SCH01_REFILL) ,XIC(X01ALK01_M.Delay_TMR.DN) ] OTE(X01ALK01_FYO.AR) ,XIC(X01ALK01.Manual_Op) ,XIC(X01ALK01_MCY.MI) ]OTE(X01ALK01_FYO.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK01_FYO.Interlock)[XIC(X01ALK01.Auto_Mode) [XIC(BLENDER_XFR.SCH01_REFILL) ,XIC(X01ALK01_M.Delay_TMR.DN) ] OTE(X01ALK01_FYO.AR) ,XIC(X01ALK01.Manual_Op) ,XIC(X01ALK01_MCY.MI) ]OTE(X01ALK01_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
@@ -40889,7 +40895,7 @@ HOA
 </Rung>
 <Rung Number="5" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK02_M.Interlock)[XIC(X01ALK02.Auto_Mode) XIC(BLENDER_XFR.SCH02_REFILL) XIC(X01ALK02_FYO.MO) OTE(X01ALK02_M.AR) ,XIC(X01ALK02.Manual_Op) ]OTE(X01ALK02_M.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK02_M.Interlock)[XIC(X01ALK02.Auto_Mode) XIC(BLENDER_XFR.SCH02_REFILL) XIC(X01ALK02_FYO.MO) OTE(X01ALK02_M.AR) ,XIC(X01ALK02.Manual_Op) ]OTE(X01ALK02_M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
@@ -40899,7 +40905,7 @@ HOA
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK02_FYO.Interlock)[XIC(X01ALK02.Auto_Mode) [XIC(BLENDER_XFR.SCH02_REFILL) ,XIC(X01ALK02_M.Delay_TMR.DN) ] OTE(X01ALK02_FYO.AR) ,XIC(X01ALK02.Manual_Op) ,XIC(X01ALK02_MCY.MI) ]OTE(X01ALK02_FYO.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK02_FYO.Interlock)[XIC(X01ALK02.Auto_Mode) [XIC(BLENDER_XFR.SCH02_REFILL) ,XIC(X01ALK02_M.Delay_TMR.DN) ] OTE(X01ALK02_FYO.AR) ,XIC(X01ALK02.Manual_Op) ,XIC(X01ALK02_MCY.MI) ]OTE(X01ALK02_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
@@ -41188,7 +41194,7 @@ HOA
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[XIC(X01ALK03_FYO.Interlock)[XIC(X01ALK03.Auto_Mode) XIC(BLENDER_XFR.STATES.3) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(X01ALK03_VFD.M.Delay_TMR.DN) ] OTE(X01ALK03_FYO.AR) ,XIC(X01ALK03.Manual_Op) ]OTE(X01ALK03_FYO.MO);]]>
+<![CDATA[XIC(X01ALK03_FYO.Interlock)[XIC(X01ALK03.Auto_Mode) XIC(CONVEY_LANE1_CALL) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(X01ALK03_VFD.M.Delay_TMR.DN) ] OTE(X01ALK03_FYO.AR) ,XIC(X01ALK03.Manual_Op) ]OTE(X01ALK03_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
@@ -41203,7 +41209,7 @@ HOA
 </Rung>
 <Rung Number="10" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK03_VFD.M.Interlock)[XIC(X01ALK03.Auto_Mode) XIC(BLENDER_XFR.STATES.3) XIC(SPG_BLP_XFR.STATES.4) XIO(SPG_BLP_XFR.Paused) XIC(X01VLV03_FYO.MO) XIO(X01ALK03_VFD.VFD_FLT.Fault.MI) OTE(X01ALK03_VFD.M.AR) ,XIC(X01ALK03.Manual_Op) ]OTE(X01ALK03_VFD.M.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK03_VFD.M.Interlock)[XIC(X01ALK03.Auto_Mode) XIC(CONVEY_LANE1_CALL) XIC(SPG_BLP_XFR.STATES.4) XIO(SPG_BLP_XFR.Paused) XIC(X01VLV03_FYO.MO) XIO(X01ALK03_VFD.VFD_FLT.Fault.MI) OTE(X01ALK03_VFD.M.AR) ,XIC(X01ALK03.Manual_Op) ]OTE(X01ALK03_VFD.M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="11" Type="N">
@@ -41563,7 +41569,7 @@ Air Purge Solenoid
 </Rung>
 <Rung Number="6" Type="N">
 <Text>
-<![CDATA[XIC(X01ALK04_FYO.Interlock)[XIC(X01ALK04.Auto_Mode) XIC(BLENDER_XFR.STATES.4) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(X01ALK04_VFD.M.Delay_TMR.DN) ] OTE(X01ALK04_FYO.AR) ,XIC(X01ALK04.Manual_Op) ]OTE(X01ALK04_FYO.MO);]]>
+<![CDATA[XIC(X01ALK04_FYO.Interlock)[XIC(X01ALK04.Auto_Mode) XIC(CONVEY_LANE2_CALL) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(X01ALK04_VFD.M.Delay_TMR.DN) ] OTE(X01ALK04_FYO.AR) ,XIC(X01ALK04.Manual_Op) ]OTE(X01ALK04_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="7" Type="N">
@@ -41600,7 +41606,7 @@ Airlock Run Command
 </Rung>
 <Rung Number="11" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.CAMPAIGN_PAUSED)XIC(X01ALK04_VFD.M.Interlock)[XIC(X01ALK04.Auto_Mode) XIC(BLENDER_XFR.STATES.4) XIC(SPG_BLP_XFR.STATES.4) XIO(SPG_BLP_XFR.Paused) XIC(X01VLV05_FYO.MO) XIO(X01ALK04_VFD.VFD_FLT.Fault.MI) OTE(X01ALK04_VFD.M.AR) ,XIC(X01ALK04.Manual_Op) ]OTE(X01ALK04_VFD.M.MO);]]>
+<![CDATA[XIO(OP_PAUSED)XIC(X01ALK04_VFD.M.Interlock)[XIC(X01ALK04.Auto_Mode) XIC(CONVEY_LANE2_CALL) XIC(SPG_BLP_XFR.STATES.4) XIO(SPG_BLP_XFR.Paused) XIC(X01VLV05_FYO.MO) XIO(X01ALK04_VFD.VFD_FLT.Fault.MI) OTE(X01ALK04_VFD.M.AR) ,XIC(X01ALK04.Manual_Op) ]OTE(X01ALK04_VFD.M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="12" Type="N">
@@ -43186,7 +43192,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01BFV02_FYO.Interlock)[XIC(X01BFV02.Auto_Mode) [[XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ] [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,LIMIT(3,BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(BLENDER_XFR.STATES.3) ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01BFV02_FYO.AR) ,XIC(X01BFV02.Manual_Op) ]OTE(X01BFV02_FYO.MO);]]>
+<![CDATA[XIC(X01BFV02_FYO.Interlock)[XIC(X01BFV02.Auto_Mode) [[XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ] [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,LIMIT(3,BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(CONVEY_LANE1_CALL) ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01BFV02_FYO.AR) ,XIC(X01BFV02.Manual_Op) ]OTE(X01BFV02_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -43552,7 +43558,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01BFV04_FYO.Interlock)[XIC(X01BFV04.Auto_Mode) [[XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ] [LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) ,LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(BLENDER_XFR.STATES.4) ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01BFV04_FYO.AR) ,XIC(X01BFV04.Manual_Op) ]OTE(X01BFV04_FYO.MO);]]>
+<![CDATA[XIC(X01BFV04_FYO.Interlock)[XIC(X01BFV04.Auto_Mode) [[XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ] [LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) ,LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(CONVEY_LANE2_CALL) ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01BFV04_FYO.AR) ,XIC(X01BFV04.Manual_Op) ]OTE(X01BFV04_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -44300,7 +44306,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIO(SPG_BLP_XFR.Paused)[XIC(X01BLP01_M.Interlock) XIC(X01BLP01.Auto_Mode) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(CIP_DRY.STATES.3) ] OTE(X01BLP01_M.AR) ,XIC(X01BLP01.Manual_Op) XIO(BLENDER_XFR.CAMPAIGN_PAUSED) ]OTE(X01BLP01_M.MO);]]>
+<![CDATA[XIO(SPG_BLP_XFR.Paused)[XIC(X01BLP01_M.Interlock) XIC(X01BLP01.Auto_Mode) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(CIP_DRY.STATES.3) ] OTE(X01BLP01_M.AR) ,XIC(X01BLP01.Manual_Op) XIO(OP_PAUSED) ]OTE(X01BLP01_M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -44863,7 +44869,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIO(SPG_BLP_XFR.Paused)XIC(X01FAN01_M.Interlock)[XIC(X01FAN01.Auto_Mode) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(CIP_DRY.STATES.3) ] OTE(X01FAN01_M.AR) ,XIC(X01FAN01.Manual_Op) XIO(BLENDER_XFR.CAMPAIGN_PAUSED) ]OTE(X01FAN01_M.MO);]]>
+<![CDATA[XIO(SPG_BLP_XFR.Paused)XIC(X01FAN01_M.Interlock)[XIC(X01FAN01.Auto_Mode) [XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ,XIC(SPG_BLP_XFR.STATES.6) ,XIC(CIP_DRY.STATES.3) ] OTE(X01FAN01_M.AR) ,XIC(X01FAN01.Manual_Op) XIO(OP_PAUSED) ]OTE(X01FAN01_M.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -45006,7 +45012,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01SCH01_FYO.Interlock)[XIC(X01SCH01.Auto_Mode) [[XIC(BLENDER_XFR.SCH01_REFILL) ,XIC(BLENDER_XFR.STATES.3) ] ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,1) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,1) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01SCH01_FYO.AR) ,XIC(X01SCH01.Manual_Op) ,XIC(X01ALK01_MCY.MI) ]OTE(X01SCH01_FYO.MO);]]>
+<![CDATA[XIC(X01SCH01_FYO.Interlock)[XIC(X01SCH01.Auto_Mode) [[XIC(BLENDER_XFR.SCH01_REFILL) ,XIC(CONVEY_LANE1_CALL) ] ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,1) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,1) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01SCH01_FYO.AR) ,XIC(X01SCH01.Manual_Op) ,XIC(X01ALK01_MCY.MI) ]OTE(X01SCH01_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -46038,7 +46044,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01SCH04_FYO.Interlock)[XIC(X01SCH04.Auto_Mode) XIC(BLENDER_XFR.ENABLED) XIO(BLENDER_XFR.CAMPAIGN_PAUSED) XIO(SPG_BLP_XFR.Paused) XIC(BLENDER_XFR.STATES.3) XIC(SPG_BLP_XFR.STATES.4) OTE(X01SCH04_FYO.AR) ,XIC(X01SCH04.Manual_Op) ]GT(X01SCH04_FYO.On_Time_SP,0.0)GT(X01SCH04_FYO.Off_Time_SP,0.0)[MUL(X01SCH04_FYO.On_Time_SP,1000,X01SCH04_FYO.TMR.PRE) ,MUL(X01SCH04_FYO.Off_Time_SP,1000,X01SCH04_FYO.Delay_TMR.PRE) ,XIO(X01SCH04_FYO.Delay_TMR.DN) TON(X01SCH04_FYO.TMR,?,?) ];]]>
+<![CDATA[XIC(X01SCH04_FYO.Interlock)[XIC(X01SCH04.Auto_Mode) [XIC(BLENDER_XFR.ENABLED) ,XIC(BYPASS.Active) ] XIO(OP_PAUSED) XIO(SPG_BLP_XFR.Paused) XIC(CONVEY_LANE1_CALL) XIC(SPG_BLP_XFR.STATES.4) OTE(X01SCH04_FYO.AR) ,XIC(X01SCH04.Manual_Op) ]GT(X01SCH04_FYO.On_Time_SP,0.0)GT(X01SCH04_FYO.Off_Time_SP,0.0)[MUL(X01SCH04_FYO.On_Time_SP,1000,X01SCH04_FYO.TMR.PRE) ,MUL(X01SCH04_FYO.Off_Time_SP,1000,X01SCH04_FYO.Delay_TMR.PRE) ,XIO(X01SCH04_FYO.Delay_TMR.DN) TON(X01SCH04_FYO.TMR,?,?) ];]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -46154,7 +46160,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01SCH05_FYO.Interlock)[XIC(X01SCH05.Auto_Mode) [[XIC(BLENDER_XFR.SCH02_REFILL) ,XIC(BLENDER_XFR.STATES.4) ] ,XIC(BLENDER_XFR.SCH02_BGD_REFILL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,2) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,2) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01SCH05_FYO.AR) ,XIC(X01SCH05.Manual_Op) ,XIC(X01ALK02_MCY.MI) ]OTE(X01SCH05_FYO.MO);]]>
+<![CDATA[XIC(X01SCH05_FYO.Interlock)[XIC(X01SCH05.Auto_Mode) [[XIC(BLENDER_XFR.SCH02_REFILL) ,XIC(CONVEY_LANE2_CALL) ] ,XIC(BLENDER_XFR.SCH02_BGD_REFILL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,2) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,2) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01SCH05_FYO.AR) ,XIC(X01SCH05.Manual_Op) ,XIC(X01ALK02_MCY.MI) ]OTE(X01SCH05_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -46703,7 +46709,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01SCH08_FYO.Interlock)[XIC(X01SCH08.Auto_Mode) XIO(BLENDER_XFR.CAMPAIGN_PAUSED) XIO(SPG_BLP_XFR.Paused) XIC(BLENDER_XFR.STATES.4) XIC(SPG_BLP_XFR.STATES.4) OTE(X01SCH08_FYO.AR) ,XIC(X01SCH08.Manual_Op) ]GT(X01SCH08_FYO.On_Time_SP,0.0)GT(X01SCH08_FYO.Off_Time_SP,0.0)[MUL(X01SCH08_FYO.On_Time_SP,1000,X01SCH08_FYO.TMR.PRE) ,MUL(X01SCH08_FYO.Off_Time_SP,1000,X01SCH08_FYO.Delay_TMR.PRE) ,XIO(X01SCH08_FYO.Delay_TMR.DN) TON(X01SCH08_FYO.TMR,?,?) ];]]>
+<![CDATA[XIC(X01SCH08_FYO.Interlock)[XIC(X01SCH08.Auto_Mode) XIO(OP_PAUSED) XIO(SPG_BLP_XFR.Paused) XIC(CONVEY_LANE2_CALL) XIC(SPG_BLP_XFR.STATES.4) OTE(X01SCH08_FYO.AR) ,XIC(X01SCH08.Manual_Op) ]GT(X01SCH08_FYO.On_Time_SP,0.0)GT(X01SCH08_FYO.Off_Time_SP,0.0)[MUL(X01SCH08_FYO.On_Time_SP,1000,X01SCH08_FYO.TMR.PRE) ,MUL(X01SCH08_FYO.Off_Time_SP,1000,X01SCH08_FYO.Delay_TMR.PRE) ,XIO(X01SCH08_FYO.Delay_TMR.DN) TON(X01SCH08_FYO.TMR,?,?) ];]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47184,7 +47190,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV03_FYO.Interlock)[XIC(X01VLV03.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [EQ(1,BLENDER_XFR.CONVEY_CONFIG) ,LIMIT(3,BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(6,BLENDER_XFR.CONVEY_CONFIG) ] XIC(BLENDER_XFR.STATES.3) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,3) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV03_FYO.AR) ,XIC(X01VLV03.Manual_Op) ]OTE(X01VLV03_FYO.MO);]]>
+<![CDATA[XIC(X01VLV03_FYO.Interlock)[XIC(X01VLV03.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [EQ(1,BLENDER_XFR.CONVEY_CONFIG) ,LIMIT(3,BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(6,BLENDER_XFR.CONVEY_CONFIG) ] XIC(CONVEY_LANE1_CALL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,3) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV03_FYO.AR) ,XIC(X01VLV03.Manual_Op) ]OTE(X01VLV03_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47292,7 +47298,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV05_FYO.Interlock)[XIC(X01VLV05.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) ,LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(BLENDER_XFR.STATES.4) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,4) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV05_FYO.AR) ,XIC(X01VLV05.Manual_Op) ]OTE(X01VLV05_FYO.MO);]]>
+<![CDATA[XIC(X01VLV05_FYO.Interlock)[XIC(X01VLV05.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) ,LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(CONVEY_LANE2_CALL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,4) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV05_FYO.AR) ,XIC(X01VLV05.Manual_Op) ]OTE(X01VLV05_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47384,7 +47390,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV07_FYO.Interlock)[XIC(X01VLV07.Auto_Mode) XIC(SPG_BLP_XFR.Enabled) LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) XIC(BLENDER_XFR.STATES.4) OTE(X01VLV07_FYO.AR) ,XIC(X01VLV07.Manual_Op) ]OTE(X01VLV07_FYO.MO);]]>
+<![CDATA[XIC(X01VLV07_FYO.Interlock)[XIC(X01VLV07.Auto_Mode) XIC(SPG_BLP_XFR.Enabled) LIMIT(2,BLENDER_XFR.CONVEY_CONFIG,3) XIC(CONVEY_LANE2_CALL) OTE(X01VLV07_FYO.AR) ,XIC(X01VLV07.Manual_Op) ]OTE(X01VLV07_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47579,7 +47585,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV08_FYO.Interlock)[XIC(X01VLV08.Auto_Mode) XIC(SPG_BLP_XFR.Enabled) [EQ(BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(BLENDER_XFR.STATES.3) OTE(X01VLV08_FYO.AR) ,XIC(X01VLV08.Manual_Op) ]OTE(X01VLV08_FYO.MO);]]>
+<![CDATA[XIC(X01VLV08_FYO.Interlock)[XIC(X01VLV08.Auto_Mode) XIC(SPG_BLP_XFR.Enabled) [EQ(BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] XIC(CONVEY_LANE1_CALL) OTE(X01VLV08_FYO.AR) ,XIC(X01VLV08.Manual_Op) ]OTE(X01VLV08_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47779,7 +47785,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV09_FYO.Interlock)[XIC(X01VLV09.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] XIC(BLENDER_XFR.STATES.3) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,3) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV09_FYO.AR) ,XIC(X01VLV09.Manual_Op) ]OTE(X01VLV09_FYO.MO);]]>
+<![CDATA[XIC(X01VLV09_FYO.Interlock)[XIC(X01VLV09.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] XIC(CONVEY_LANE1_CALL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,3) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,3) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV09_FYO.AR) ,XIC(X01VLV09.Manual_Op) ]OTE(X01VLV09_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -47979,7 +47985,7 @@ HOA
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[XIC(X01VLV10_FYO.Interlock)[XIC(X01VLV10.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) XIC(BLENDER_XFR.STATES.4) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,4) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV10_FYO.AR) ,XIC(X01VLV10.Manual_Op) ]OTE(X01VLV10_FYO.MO);]]>
+<![CDATA[XIC(X01VLV10_FYO.Interlock)[XIC(X01VLV10.Auto_Mode) [XIC(SPG_BLP_XFR.Enabled) LIMIT(5,BLENDER_XFR.CONVEY_CONFIG,6) XIC(CONVEY_LANE2_CALL) ,XIC(CIP_MODE.Active) [EQ(CIP_MODE.ACTIVE_CIRCUIT,4) ,EQ(CIP_MODE.ACTIVE_CIRCUIT,5) ] ,XIC(CIP_DRY.Active) [EQ(CIP_DRY.ACTIVE_CIRCUIT,4) ,EQ(CIP_DRY.ACTIVE_CIRCUIT,5) ] ] OTE(X01VLV10_FYO.AR) ,XIC(X01VLV10.Manual_Op) ]OTE(X01VLV10_FYO.MO);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -54375,7 +54381,7 @@ Simulation
 <![CDATA[Sequence Config Validation]]>
 </Comment>
 <Text>
-<![CDATA[XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)XIO(CIP_BDR01_VESSEL_OPEN)XIO(CIP_BDR02_VESSEL_OPEN)XIC(BLENDER_XFR.CUST_INTERLOCK)XIC(BLENDER_XFR.SEQUENCE_SETPOINTS_VALID)XIC(BLENDER_XFR.WEIGHTS_VALID)[XIC(BLENDER_XFR.BDR01_SELECTED) ,XIC(BLENDER_XFR.BDR02_SELECTED) ][XIC(BLENDER_XFR.SCH01_SELECTED) ,XIC(BLENDER_XFR.SCH02_SELECTED) ][XIO(BLENDER_XFR.SCH01_SELECTED) ,XIC(BLENDER_XFR.SCH01_CONNECTED) ][XIO(BLENDER_XFR.SCH02_SELECTED) ,XIC(BLENDER_XFR.SCH02_CONNECTED) ][XIO(BLENDER_XFR.BAG_DUMP_SELECTED) ,XIC(BLENDER_XFR.SCH02_SELECTED) ][XIO(BLENDER_XFR.BBU_SOURCE_SELECTED) ,GT(BLENDER_XFR.BBU_BAGS_REQUESTED,0) ][XIO(BLENDER_XFR.BGD_SOURCE_SELECTED) ,GT(BLENDER_XFR.BGD_LOADS_REQUESTED,0) ][XIC(HOSE_SWITCHES_INSTALLED) ,XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) ]OTE(BLENDER_XFR.CONFIG_VALID);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)XIO(CIP_BDR01_VESSEL_OPEN)XIO(CIP_BDR02_VESSEL_OPEN)XIC(BLENDER_XFR.CUST_INTERLOCK)XIC(BLENDER_XFR.SEQUENCE_SETPOINTS_VALID)XIC(BLENDER_XFR.WEIGHTS_VALID)[XIC(BLENDER_XFR.BDR01_SELECTED) ,XIC(BLENDER_XFR.BDR02_SELECTED) ][XIC(BLENDER_XFR.SCH01_SELECTED) ,XIC(BLENDER_XFR.SCH02_SELECTED) ][XIO(BLENDER_XFR.SCH01_SELECTED) ,XIC(BLENDER_XFR.SCH01_CONNECTED) ][XIO(BLENDER_XFR.SCH02_SELECTED) ,XIC(BLENDER_XFR.SCH02_CONNECTED) ][XIO(BLENDER_XFR.BAG_DUMP_SELECTED) ,XIC(BLENDER_XFR.SCH02_SELECTED) ][XIO(BLENDER_XFR.BBU_SOURCE_SELECTED) ,GT(BLENDER_XFR.BBU_BAGS_REQUESTED,0) ][XIO(BLENDER_XFR.BGD_SOURCE_SELECTED) ,GT(BLENDER_XFR.BGD_LOADS_REQUESTED,0) ][XIC(HOSE_SWITCHES_INSTALLED) ,XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) ]OTE(BLENDER_XFR.CONFIG_VALID);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -54874,12 +54880,12 @@ Need to review this one; not sure I want X02FAN01 as a condition either way]]>
 <![CDATA[Refill Bits]]>
 </Comment>
 <Text>
-<![CDATA[EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,1)XIC(BLENDER_XFR.SCH01_REFILL_REQUIRED)OTE(BLENDER_XFR.SCH01_REFILL);]]>
+<![CDATA[[EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,1) XIC(BLENDER_XFR.SCH01_REFILL_REQUIRED) ,XIC(BYPASS.Feed_Cmd) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ]OTE(BLENDER_XFR.SCH01_REFILL);]]>
 </Text>
 </Rung>
 <Rung Number="83" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,2)XIC(BLENDER_XFR.SCH02_REFILL_REQUIRED)OTE(BLENDER_XFR.SCH02_REFILL);]]>
+<![CDATA[[EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,2) XIC(BLENDER_XFR.SCH02_REFILL_REQUIRED) ,XIC(BYPASS.Feed_Cmd) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ]OTE(BLENDER_XFR.SCH02_REFILL);]]>
 </Text>
 </Rung>
 <Rung Number="84" Type="N">
@@ -55198,7 +55204,7 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="137" Type="N">
 <Text>
-<![CDATA[[XIC(BLENDER_XFR.TRANS.0) ,XIC(BLENDER_XFR.TRANS.8) ][CLR(BLENDER_XFR.STATES) ,OTL(BLENDER_XFR.STATES.0) ,OTU(BLENDER_XFR.ENABLED) ,CLR(BLENDER_XFR.ACTIVE_REFILL_SOURCE) ,CLR(BLENDER_XFR.ACTIVE_CONVEY_HOPPER) ,OTU(BLENDER_XFR.CAMPAIGN_PAUSED) ,OTU(SPG_BLP_XFR.Paused) ,OTU(BLENDER_XFR.ABORT_PENDING) ,CLR(BLENDER_XFR.WAIT_REASON) ];]]>
+<![CDATA[[XIC(BLENDER_XFR.TRANS.0) ,XIC(BLENDER_XFR.TRANS.8) ][CLR(BLENDER_XFR.STATES) ,OTL(BLENDER_XFR.STATES.0) ,OTU(BLENDER_XFR.ENABLED) ,CLR(BLENDER_XFR.ACTIVE_REFILL_SOURCE) ,CLR(BLENDER_XFR.ACTIVE_CONVEY_HOPPER) ,OTU(BLENDER_XFR.CAMPAIGN_PAUSED) ,OTU(SPG_BLP_XFR.Paused) ,OTU(BLENDER_XFR.ABORT_PENDING) ,CLR(BLENDER_XFR.WAIT_REASON) ,OTU(BLENDER_XFR.BBU01_BAG_ACTIVE) ,OTU(BLENDER_XFR.BBU02_BAG_ACTIVE) ,OTU(BLENDER_XFR.BBU01_MATERIAL_SEEN) ,OTU(BLENDER_XFR.BBU02_MATERIAL_SEEN) ,OTU(BLENDER_XFR.BBU01_BAG_CHANGE_REQUIRED) ,OTU(BLENDER_XFR.BBU02_BAG_CHANGE_REQUIRED) ,OTU(BLENDER_XFR.BBU01_NO_FLOW) ,OTU(BLENDER_XFR.BBU02_NO_FLOW) ,OTU(BLENDER_XFR.BGD_LOAD_ACTIVE) ,OTU(BLENDER_XFR.BGD_LOAD_MATERIAL_SEEN) ];]]>
 </Text>
 </Rung>
 <Rung Number="138" Type="N">
@@ -55238,7 +55244,7 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="145" Type="N">
 <Text>
-<![CDATA[[XIC(BLENDER_XFR.STATES.3) ,XIC(BLENDER_XFR.STATES.4) ]XIO(BLENDER_XFR.CONVEY_RECOVERY_REQUIRED)XIO(SPG_BLP_XFR.Paused)XIC(BLENDER_XFR.CONFIG_VALID)[XIO(BLENDER_XFR.ABORT_PENDING) EQ(BLENDER_XFR.ABORT_REASON,0) ,XIC(BLENDER_XFR.ABORT_PENDING) XIO(ABORT_PURGE_COMPLETE) ]OTE(SPG_BLP_XFR.Enabled);]]>
+<![CDATA[[[XIC(BLENDER_XFR.STATES.3) ,XIC(BLENDER_XFR.STATES.4) ]XIO(BLENDER_XFR.CONVEY_RECOVERY_REQUIRED)XIO(SPG_BLP_XFR.Paused)XIC(BLENDER_XFR.CONFIG_VALID)[XIO(BLENDER_XFR.ABORT_PENDING) EQ(BLENDER_XFR.ABORT_REASON,0) ,XIC(BLENDER_XFR.ABORT_PENDING) XIO(ABORT_PURGE_COMPLETE) ] ,XIC(BYPASS.Convey_Enable) XIO(SPG_BLP_XFR.Paused) ]OTE(SPG_BLP_XFR.Enabled);]]>
 </Text>
 </Rung>
 <Rung Number="146" Type="N">
@@ -55321,6 +55327,30 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 <![CDATA[XIC(SIM_BBU02.NEW_BAG_PB)XIO(SIM_PLANT.Active)OTU(SIM_BBU02.NEW_BAG_PB);]]>
 </Text>
 </Rung>
+<Rung Number="162" Type="N">
+<Comment>
+<![CDATA[SCH01 lane convey call: counted campaign BLENDER state 3 or bypass lane 1. Placed after the state rungs so consumers see the current scan.]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(BLENDER_XFR.STATES.3) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ]OTE(CONVEY_LANE1_CALL);]]>
+</Text>
+</Rung>
+<Rung Number="163" Type="N">
+<Comment>
+<![CDATA[SCH02 lane convey call: BLENDER state 4 or bypass lane 2.]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(BLENDER_XFR.STATES.4) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ]OTE(CONVEY_LANE2_CALL);]]>
+</Text>
+</Rung>
+<Rung Number="164" Type="N">
+<Comment>
+<![CDATA[Counted campaign or bypass is paused (device manual branches and solimar pads are gated on this).]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(BLENDER_XFR.CAMPAIGN_PAUSED) ,XIC(BYPASS.Paused) ]OTE(OP_PAUSED);]]>
+</Text>
+</Rung>
 </RLLContent>
 </Routine>
 <Routine Name="MainRoutine" Type="RLL">
@@ -55332,20 +55362,25 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="1" Type="N">
 <Text>
-<![CDATA[JSR(UTILITY,0);]]>
+<![CDATA[JSR(BYPASS_XFR,0);]]>
 </Text>
 </Rung>
 <Rung Number="2" Type="N">
 <Text>
-<![CDATA[JSR(BLENDER_XFR,0);]]>
+<![CDATA[JSR(UTILITY,0);]]>
 </Text>
 </Rung>
 <Rung Number="3" Type="N">
 <Text>
-<![CDATA[JSR(SPG_BLP_XFR,0);]]>
+<![CDATA[JSR(BLENDER_XFR,0);]]>
 </Text>
 </Rung>
 <Rung Number="4" Type="N">
+<Text>
+<![CDATA[JSR(SPG_BLP_XFR,0);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
 <Text>
 <![CDATA[JSR(SPG_CIP,0);]]>
 </Text>
@@ -55356,7 +55391,7 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 <RLLContent>
 <Rung Number="0" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.0)XIO(BLENDER_XFR.ENABLED)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.Enabled)XIC(CIP_MODE.STATES.0)XIO(CIP_MODE.Enable)XIC(CIP_DRY.STATES.0)XIO(CIP_DRY.Enable)XIO(CIP_BDR01_VESSEL_OPEN)XIO(CIP_BDR02_VESSEL_OPEN)XIO(X01BLP01_M.MO)XIO(X01FAN01_M.MO)XIO(X02FAN01_M.MO)XIO(X01ALK01_M.MO)XIO(X01ALK02_M.MO)XIO(X01ALK03_VFD.M.MO)XIO(X01ALK04_VFD.M.MO)XIO(X01BGD03_FYO.MO)XIO(X01VLV11_FYO.MO)XIO(X01VLV12_FYO.MO)OTE(SIM_HMI_IDLE_OK);]]>
+<![CDATA[XIC(BLENDER_XFR.STATES.0)XIO(BLENDER_XFR.ENABLED)XIO(BYPASS.Active)XIO(BYPASS.Mode_Granted)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.Enabled)XIC(CIP_MODE.STATES.0)XIO(CIP_MODE.Enable)XIC(CIP_DRY.STATES.0)XIO(CIP_DRY.Enable)XIO(CIP_BDR01_VESSEL_OPEN)XIO(CIP_BDR02_VESSEL_OPEN)XIO(X01BLP01_M.MO)XIO(X01FAN01_M.MO)XIO(X02FAN01_M.MO)XIO(X01ALK01_M.MO)XIO(X01ALK02_M.MO)XIO(X01ALK03_VFD.M.MO)XIO(X01ALK04_VFD.M.MO)XIO(X01BGD03_FYO.MO)XIO(X01VLV11_FYO.MO)XIO(X01VLV12_FYO.MO)OTE(SIM_HMI_IDLE_OK);]]>
 </Text>
 </Rung>
 <Rung Number="1" Type="N">
@@ -55402,6 +55437,19 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 <Rung Number="9" Type="N">
 <Text>
 <![CDATA[XIC(SIM_HMI_END_PB)OTU(SIM_HMI_END_PB);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment>
+<![CDATA[HMI SIM: the operator places a new simulated source bag for the running bypass. The plant mass is the only thing changed.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(SIM_ENABLED)XIC(SIM_TEST.Engineer_Permit)XIC(SIM_HMI_ACTIVE)XIC(SIM_PLANT.Active)XIC(SIM_HMI_BYPASS_BAG_PB)XIC(BYPASS.Active)[[EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] MOVE(SIM_ACTIVE_CASE.BBU01_Bag_Mass,SIM_PLANT.BBU01_Mass_Remaining) ,[EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] MOVE(SIM_ACTIVE_CASE.BBU02_Bag_Mass,SIM_PLANT.BBU02_Mass_Remaining) ];]]>
+</Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Text>
+<![CDATA[XIC(SIM_HMI_BYPASS_BAG_PB)OTU(SIM_HMI_BYPASS_BAG_PB);]]>
 </Text>
 </Rung>
 </RLLContent>
@@ -55653,12 +55701,20 @@ If SCH01 Work Expected then move 1 to NEXT_HOPPER else move 2 to NEXT_HOPPER]]>
 </Rung>
 <Rung Number="14" Type="N">
 <Text>
-<![CDATA[XIC(SIM_LOAD_BASELINE_PB)OTU(SIM_LOAD_BASELINE_PB);]]>
+<![CDATA[XIC(SIM_LOAD_BASELINE_PB)XIC(SIM_BASELINE_LOAD_OK)[MOVE(1.0,BLENDER_XFR.BBU_STALL_BAND_SP) ,MOVE(5.0,BLENDER_XFR.BBU_STALL_TIME_SP) ];]]>
 </Text>
 </Rung>
 <Rung Number="15" Type="N">
+<Comment>
+<![CDATA[Bypass baseline setpoints (SIM only; process engineering values remain open). Loader PB is cleared by the last rung.]]>
+</Comment>
 <Text>
-<![CDATA[XIC(SIM_LOAD_BASELINE_PB)XIC(SIM_BASELINE_LOAD_OK)[MOVE(1.0,BLENDER_XFR.BBU_STALL_BAND_SP) ,MOVE(5.0,BLENDER_XFR.BBU_STALL_TIME_SP) ];]]>
+<![CDATA[XIC(SIM_LOAD_BASELINE_PB)XIC(SIM_BASELINE_LOAD_OK)[MOVE(2.0,BYPASS.Line_Clear_Weight_SP) ,MOVE(300.0,BYPASS.High_Resume_Weight_SP) ,MOVE(120.0,BYPASS.Line_Clear_Timeout_SP) ];]]>
+</Text>
+</Rung>
+<Rung Number="16" Type="N">
+<Text>
+<![CDATA[XIC(SIM_LOAD_BASELINE_PB)OTU(SIM_LOAD_BASELINE_PB);]]>
 </Text>
 </Rung>
 </RLLContent>
@@ -55722,7 +55778,7 @@ X02FAN01_MCY High Timer & BLP Pressure Config OK then BLP_XFR TRANS 3
 When Blender XFR in STATE 3 or 4 and Dust Collection fan is on and no high level on dust collection and blower pressure config is ok, GO TO STATE 2]]>
 </Comment>
 <Text>
-<![CDATA[XIC(SPG_BLP_XFR.STATES.1)XIC(SPG_BLP_XFR.Enabled)XIO(SPG_BLP_XFR.Paused)[XIC(BLENDER_XFR.STATES.3) ,XIC(BLENDER_XFR.STATES.4) ]XIC(SPG_BLP_XFR.TIMERS[0].DN)XIC(X02FAN01_MCY.High_TMR.DN)XIO(X02FLT01_LS_LSH.ALM.A)OTE(SPG_BLP_XFR.TRANS.3);]]>
+<![CDATA[XIC(SPG_BLP_XFR.STATES.1)XIC(SPG_BLP_XFR.Enabled)XIO(SPG_BLP_XFR.Paused)[XIC(CONVEY_LANE1_CALL) ,XIC(CONVEY_LANE2_CALL) ]XIC(SPG_BLP_XFR.TIMERS[0].DN)XIC(X02FAN01_MCY.High_TMR.DN)XIO(X02FLT01_LS_LSH.ALM.A)OTE(SPG_BLP_XFR.TRANS.3);]]>
 </Text>
 </Rung>
 <Rung Number="4" Type="N">
@@ -55749,7 +55805,7 @@ When the airflow established timer is done and valves are positioned, GO TO STAT
 </Rung>
 <Rung Number="6" Type="N">
 <Text>
-<![CDATA[XIC(SPG_BLP_XFR.STATES.4)[XIC(aa_conditions_stopping_xfr) ,XIO(SPG_BLP_XFR.TIMERS[0].DN) ,XIO(SPG_BLP_XFR.Enabled) ,XIC(DUST_HIGH_LEVEL_STOP_ACTIVE) ,XIC(BLENDER_XFR.ABORT_PENDING) ]XIO(SPG_BLP_XFR.Paused)XIO(SPG_BLP_XFR.TRANS.10)OTE(SPG_BLP_XFR.TRANS.6);]]>
+<![CDATA[XIC(SPG_BLP_XFR.STATES.4)[XIC(aa_conditions_stopping_xfr) ,XIO(SPG_BLP_XFR.TIMERS[0].DN) ,XIO(SPG_BLP_XFR.Enabled) ,XIC(DUST_HIGH_LEVEL_STOP_ACTIVE) ,XIC(BLENDER_XFR.ABORT_PENDING) ,XIC(BYPASS.Abort_Pending) ]XIO(SPG_BLP_XFR.Paused)XIO(SPG_BLP_XFR.TRANS.10)OTE(SPG_BLP_XFR.TRANS.6);]]>
 </Text>
 </Rung>
 <Rung Number="7" Type="N">
@@ -55784,7 +55840,7 @@ When the high pressure is lost for a time, GO TO STATE 4
 <![CDATA[Fault Interruption Transition]]>
 </Comment>
 <Text>
-<![CDATA[[XIO(SPG_BLP_XFR.Enabled)XIO(SPG_BLP_XFR.Paused) [XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.6) ] ,XIC(SPG_BLP_XFR.Enabled)XIO(BLENDER_XFR.ABORT_PENDING) [XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ] XIO(SPG_BLP_XFR.TIMERS[10].DN) ,XIO(aa_Ctrl_Power) ,XIC(aa_blower_aux_alm) ,XIC(SPG_BLP_XFR.STATES.6) XIC(SPG_BLP_XFR.TIMERS[8].DN) ,XIC(SPG_BLP_XFR.TIMERS[9].DN) GE(SPG_BLP_XFR.SP[13],SPG_BLP_XFR.SP[12]) ,XIC(SPG_BLP_XFR.STATES.4) XIC(X01BLP01_PT.DEVICEALM.A) ,XIC(SPG_BLP_XFR.STATES.4) XIC(X01BLP01_PT.LOLOALM.A) ,XIC(SPG_BLP_XFR.STATES.4) [EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) XIO(BLENDER_XFR.SCH01_CONNECTED) ,EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) XIO(BLENDER_XFR.SCH02_CONNECTED) ] ]OTE(SPG_BLP_XFR.TRANS.10);]]>
+<![CDATA[[XIO(SPG_BLP_XFR.Enabled)XIO(SPG_BLP_XFR.Paused) [XIC(SPG_BLP_XFR.STATES.2) ,XIC(SPG_BLP_XFR.STATES.3) ,XIC(SPG_BLP_XFR.STATES.6) ] ,XIC(SPG_BLP_XFR.Enabled)XIO(BLENDER_XFR.ABORT_PENDING) XIO(BYPASS.Abort_Pending) [XIC(SPG_BLP_XFR.STATES.4) ,XIC(SPG_BLP_XFR.STATES.5) ] XIO(SPG_BLP_XFR.TIMERS[10].DN) ,XIO(aa_Ctrl_Power) ,XIC(aa_blower_aux_alm) ,XIC(SPG_BLP_XFR.STATES.6) XIC(SPG_BLP_XFR.TIMERS[8].DN) ,XIC(SPG_BLP_XFR.TIMERS[9].DN) GE(SPG_BLP_XFR.SP[13],SPG_BLP_XFR.SP[12]) ,XIC(SPG_BLP_XFR.STATES.4) XIC(X01BLP01_PT.DEVICEALM.A) ,XIC(SPG_BLP_XFR.STATES.4) XIC(X01BLP01_PT.LOLOALM.A) ,XIC(SPG_BLP_XFR.STATES.4) [EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) XIO(BLENDER_XFR.SCH01_CONNECTED) ,EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) XIO(BLENDER_XFR.SCH02_CONNECTED) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] XIO(BLENDER_XFR.SCH01_CONNECTED) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] XIO(BLENDER_XFR.SCH02_CONNECTED) ] ]OTE(SPG_BLP_XFR.TRANS.10);]]>
 </Text>
 </Rung>
 <Rung Number="11" Type="N">
@@ -55934,7 +55990,7 @@ Miscellaneous Logic
 ]]>
 </Comment>
 <Text>
-<![CDATA[[LE(SPG_BLP_XFR.TIMERS_PRE[11],0.0) MOVE(10.0,SPG_BLP_XFR.TIMERS_PRE[11]) ,MUL(SPG_BLP_XFR.TIMERS_PRE[11],1000,SPG_BLP_XFR.TIMERS[9].PRE) ,XIC(SPG_BLP_XFR.STATES.4) TON(SPG_BLP_XFR.TIMERS[9],?,?) ];]]>
+<![CDATA[[LE(SPG_BLP_XFR.TIMERS_PRE[11],0.0) MOVE(10.0,SPG_BLP_XFR.TIMERS_PRE[11]) ,MUL(SPG_BLP_XFR.TIMERS_PRE[11],1000,SPG_BLP_XFR.TIMERS[9].PRE) ,XIC(SPG_BLP_XFR.STATES.4) XIO(BYPASS.Feed_Cmd) XIO(BYPASS.Line_Clear_TMR.EN) TON(SPG_BLP_XFR.TIMERS[9],?,?) ];]]>
 </Text>
 </Rung>
 <Rung Number="30" Type="N">
@@ -55963,7 +56019,7 @@ SP 6: Adjustment interval, seconds >= 0]]>
 </Rung>
 <Rung Number="32" Type="N">
 <Text>
-<![CDATA[XIO(BLENDER_XFR.ENABLED)[XIC(SPG_BLP_XFR.Pause_PB) OTU(SPG_BLP_XFR.Pause_PB) ,XIC(SPG_BLP_XFR.Resume_PB) OTU(SPG_BLP_XFR.Resume_PB) ,XIC(SPG_BLP_XFR.Paused) OTU(SPG_BLP_XFR.Paused) ];]]>
+<![CDATA[XIO(BLENDER_XFR.ENABLED)XIO(BYPASS.Active)[XIC(SPG_BLP_XFR.Pause_PB) OTU(SPG_BLP_XFR.Pause_PB) ,XIC(SPG_BLP_XFR.Resume_PB) OTU(SPG_BLP_XFR.Resume_PB) ,XIC(SPG_BLP_XFR.Paused) OTU(SPG_BLP_XFR.Paused) ];]]>
 </Text>
 </Rung>
 <Rung Number="33" Type="N">
@@ -56003,18 +56059,15 @@ SP 6: Adjustment interval, seconds >= 0]]>
 </Rung>
 <Rung Number="40" Type="N">
 <Text>
-<![CDATA[[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) MOVE(BLENDER_XFR.SCH01_WEIGHT,SPG_BLP_XFR.SP[13]) ,EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) MOVE(BLENDER_XFR.SCH02_WEIGHT,SPG_BLP_XFR.SP[13]) ];]]>
+<![CDATA[[[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ] MOVE(BLENDER_XFR.SCH01_WEIGHT,SPG_BLP_XFR.SP[13]) ,[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ] MOVE(BLENDER_XFR.SCH02_WEIGHT,SPG_BLP_XFR.SP[13]) ];]]>
 </Text>
 </Rung>
 <Rung Number="41" Type="N">
 <Comment>
-<![CDATA[
-X01BLP01_PT.MI (Blower Pressure) < SP 8: Calculated low-pressure boundary
-SP 7: Working frequency command < SP 3: Maximum transfer-airlock frequency
-SP 7: Working frequency command = SP 7: Working frequency command + SP 5: Frequency adjustment step]]>
+<![CDATA[Bypass: feed and convey together may hold hopper weight level, so the no-weight baseline follows the weight while BBU feed is commanded. With feed off the normal no-weight rule applies.]]>
 </Comment>
 <Text>
-<![CDATA[NOP();]]>
+<![CDATA[XIC(BYPASS.Feed_Cmd)MOVE(SPG_BLP_XFR.SP[13],SPG_BLP_XFR.SP[11]);]]>
 </Text>
 </Rung>
 <Rung Number="42" Type="N">
@@ -56082,7 +56135,7 @@ If invalid state, if first scan, if CIP_Mode Stop PB is pressed, if CIP mode is 
 <![CDATA[Conditions are valid for CIP Mode to be enabled]]>
 </Comment>
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.0)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(CIP_DRY.Enable)XIC(CIP_VESSELS_CLOSED_OK)[XIC(CIP_MODE.All_Circuits_Select) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) XIC(HOSE_SCH01_AT_BDR01_OK) XIC(HOSE_SCH02_AT_BDR02_OK) ,XIO(CIP_MODE.All_Circuits_Select) [XIC(CIP_MODE.SCH01_Include) ,XIC(CIP_MODE.SCH02_Include) ,XIC(CIP_MODE.BDR01_Line_Include) ,XIC(CIP_MODE.BDR02_Line_Include) ] [XIO(CIP_MODE.SCH01_Include) ,LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.SCH02_Include) ,LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.BDR01_Line_Include) ,XIC(HOSE_SCH01_AT_BDR01_OK) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.BDR02_Line_Include) ,XIC(HOSE_SCH02_AT_BDR02_OK) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] ]OTE(CIP_MODE.Available);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.STATES.0)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(CIP_DRY.Enable)XIC(CIP_VESSELS_CLOSED_OK)[XIC(CIP_MODE.All_Circuits_Select) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) XIC(HOSE_SCH01_AT_BDR01_OK) XIC(HOSE_SCH02_AT_BDR02_OK) ,XIO(CIP_MODE.All_Circuits_Select) [XIC(CIP_MODE.SCH01_Include) ,XIC(CIP_MODE.SCH02_Include) ,XIC(CIP_MODE.BDR01_Line_Include) ,XIC(CIP_MODE.BDR02_Line_Include) ] [XIO(CIP_MODE.SCH01_Include) ,LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.SCH02_Include) ,LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.BDR01_Line_Include) ,XIC(HOSE_SCH01_AT_BDR01_OK) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_MODE.BDR02_Line_Include) ,XIC(HOSE_SCH02_AT_BDR02_OK) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] ]OTE(CIP_MODE.Available);]]>
 </Text>
 </Rung>
 <Rung Number="3" Type="N">
@@ -56222,7 +56275,7 @@ Enable HMI display bit, reset water off ack PB when pressed and enable drain bit
 When Blender 1 Stop PB is pressed, close the blender vessel]]>
 </Comment>
 <Text>
-<![CDATA[[XIC(CIP_MODE.BDR01_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) OTL(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_MODE.BDR01_Stop_PB) OTU(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_MODE.BDR01_Start_PB) OTU(CIP_MODE.BDR01_Start_PB) ,XIC(CIP_MODE.BDR01_Stop_PB) OTU(CIP_MODE.BDR01_Stop_PB) ];]]>
+<![CDATA[[XIC(CIP_MODE.BDR01_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) XIO(BYPASS.Mode_Granted) OTL(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_MODE.BDR01_Stop_PB) OTU(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_MODE.BDR01_Start_PB) OTU(CIP_MODE.BDR01_Start_PB) ,XIC(CIP_MODE.BDR01_Stop_PB) OTU(CIP_MODE.BDR01_Stop_PB) ];]]>
 </Text>
 </Rung>
 <Rung Number="23" Type="N">
@@ -56231,7 +56284,7 @@ When Blender 1 Stop PB is pressed, close the blender vessel]]>
 When Blender 2 Stop PB is pressed, close the blender vessel]]>
 </Comment>
 <Text>
-<![CDATA[[XIC(CIP_MODE.BDR02_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) OTL(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_MODE.BDR02_Stop_PB) OTU(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_MODE.BDR02_Start_PB) OTU(CIP_MODE.BDR02_Start_PB) ,XIC(CIP_MODE.BDR02_Stop_PB) OTU(CIP_MODE.BDR02_Stop_PB) ];]]>
+<![CDATA[[XIC(CIP_MODE.BDR02_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) XIO(BYPASS.Mode_Granted) OTL(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_MODE.BDR02_Stop_PB) OTU(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_MODE.BDR02_Start_PB) OTU(CIP_MODE.BDR02_Start_PB) ,XIC(CIP_MODE.BDR02_Stop_PB) OTU(CIP_MODE.BDR02_Stop_PB) ];]]>
 </Text>
 </Rung>
 <Rung Number="24" Type="N">
@@ -56348,7 +56401,7 @@ CIP DRY
 <![CDATA[Conditions are valid for CIP Dry to be enabled]]>
 </Comment>
 <Text>
-<![CDATA[XIC(BLENDER_XFR.STATES.0)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(CIP_MODE.Enable)XIC(CIP_VESSELS_CLOSED_OK)[XIC(CIP_DRY.All_Circuits_Select) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) XIC(HOSE_SCH01_AT_BDR01_OK) XIC(HOSE_SCH02_AT_BDR02_OK) ,XIO(CIP_DRY.All_Circuits_Select) [XIC(CIP_DRY.SCH01_Include) ,XIC(CIP_DRY.SCH02_Include) ,XIC(CIP_DRY.BDR01_Line_Include) ,XIC(CIP_DRY.BDR02_Line_Include) ] [XIO(CIP_DRY.SCH01_Include) ,LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.SCH02_Include) ,LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.BDR01_Line_Include) ,XIC(HOSE_SCH01_AT_BDR01_OK) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.BDR02_Line_Include) ,XIC(HOSE_SCH02_AT_BDR02_OK) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] ]OTE(CIP_DRY.Available);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.STATES.0)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(CIP_MODE.Enable)XIC(CIP_VESSELS_CLOSED_OK)[XIC(CIP_DRY.All_Circuits_Select) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) XIC(HOSE_SCH01_AT_BDR01_OK) XIC(HOSE_SCH02_AT_BDR02_OK) ,XIO(CIP_DRY.All_Circuits_Select) [XIC(CIP_DRY.SCH01_Include) ,XIC(CIP_DRY.SCH02_Include) ,XIC(CIP_DRY.BDR01_Line_Include) ,XIC(CIP_DRY.BDR02_Line_Include) ] [XIO(CIP_DRY.SCH01_Include) ,LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.SCH02_Include) ,LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.BDR01_Line_Include) ,XIC(HOSE_SCH01_AT_BDR01_OK) LE(BLENDER_XFR.SCH01_WEIGHT,X01SCH01_LDC01.EMPTYALM.SP) ] [XIO(CIP_DRY.BDR02_Line_Include) ,XIC(HOSE_SCH02_AT_BDR02_OK) LE(BLENDER_XFR.SCH02_WEIGHT,X01SCH02_LDC01.EMPTYALM.SP) ] ]OTE(CIP_DRY.Available);]]>
 </Text>
 </Rung>
 <Rung Number="41" Type="N">
@@ -56415,12 +56468,12 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Rung>
 <Rung Number="51" Type="N">
 <Text>
-<![CDATA[[XIC(CIP_DRY.BDR01_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) OTL(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_DRY.BDR01_Stop_PB) OTU(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_DRY.BDR01_Start_PB) OTU(CIP_DRY.BDR01_Start_PB) ,XIC(CIP_DRY.BDR01_Stop_PB) OTU(CIP_DRY.BDR01_Stop_PB) ];]]>
+<![CDATA[[XIC(CIP_DRY.BDR01_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) XIO(BYPASS.Mode_Granted) OTL(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_DRY.BDR01_Stop_PB) OTU(CIP_BDR01_VESSEL_OPEN) ,XIC(CIP_DRY.BDR01_Start_PB) OTU(CIP_DRY.BDR01_Start_PB) ,XIC(CIP_DRY.BDR01_Stop_PB) OTU(CIP_DRY.BDR01_Stop_PB) ];]]>
 </Text>
 </Rung>
 <Rung Number="52" Type="N">
 <Text>
-<![CDATA[[XIC(CIP_DRY.BDR02_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) OTL(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_DRY.BDR02_Stop_PB) OTU(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_DRY.BDR02_Start_PB) OTU(CIP_DRY.BDR02_Start_PB) ,XIC(CIP_DRY.BDR02_Stop_PB) OTU(CIP_DRY.BDR02_Stop_PB) ];]]>
+<![CDATA[[XIC(CIP_DRY.BDR02_Start_PB) XIC(BLENDER_XFR.STATES.0) XIO(BLENDER_XFR.ENABLED) [XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ] XIO(CIP_MODE.Enable) XIO(CIP_DRY.Enable) XIO(BYPASS.Mode_Granted) OTL(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_DRY.BDR02_Stop_PB) OTU(CIP_BDR02_VESSEL_OPEN) ,XIC(CIP_DRY.BDR02_Start_PB) OTU(CIP_DRY.BDR02_Start_PB) ,XIC(CIP_DRY.BDR02_Stop_PB) OTU(CIP_DRY.BDR02_Stop_PB) ];]]>
 </Text>
 </Rung>
 <Rung Number="53" Type="N">
@@ -56521,7 +56574,7 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Rung>
 <Rung Number="4" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.BLENDER_CONFIG,1)OTE(BLENDER_XFR.BDR01_SELECTED);]]>
+<![CDATA[[EQ(BLENDER_XFR.BLENDER_CONFIG,1) XIO(BYPASS.Mode_Granted) ,XIC(BYPASS.Mode_Granted) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,2) ] ]OTE(BLENDER_XFR.BDR01_SELECTED);]]>
 </Text>
 </Rung>
 <Rung Number="5" Type="N">
@@ -56534,27 +56587,27 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Rung>
 <Rung Number="6" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.BLENDER_CONFIG,2)OTE(BLENDER_XFR.BDR02_SELECTED);]]>
+<![CDATA[[EQ(BLENDER_XFR.BLENDER_CONFIG,2) XIO(BYPASS.Mode_Granted) ,XIC(BYPASS.Mode_Granted) [EQ(BYPASS.Route_Config,4) ,EQ(BYPASS.Route_Config,5) ] ]OTE(BLENDER_XFR.BDR02_SELECTED);]]>
 </Text>
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV09_ZS_ZSC.MI)XIO(X01VLV08_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIO(CIP_DRY.TRANS.0) XIC(CIP_DRY_HOSE_CONFIRMED) [XIC(CIP_DRY.SCH01_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ,XIO(CIP_DRY.SCH01_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ] [XIC(CIP_DRY.SCH02_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ,XIO(CIP_DRY.SCH02_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ] [XIC(CIP_DRY.BDR01_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ,XIO(CIP_DRY.BDR01_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ] [XIC(CIP_DRY.BDR02_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ,XIO(CIP_DRY.BDR02_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ] [XIC(CIP_DRY.All_Circuits_Select) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ,XIO(CIP_DRY.All_Circuits_Select) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ] [XIC(CIP_DRY.BDR01_Line_Include) ,XIC(CIP_DRY.All_Circuits_Select) ] ]OTE(HOSE_SCH01_AT_BDR01_OK);]]>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV09_ZS_ZSC.MI)XIO(X01VLV08_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIO(CIP_DRY.TRANS.0) XIC(CIP_DRY_HOSE_CONFIRMED) [XIC(CIP_DRY.SCH01_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ,XIO(CIP_DRY.SCH01_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ] [XIC(CIP_DRY.SCH02_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ,XIO(CIP_DRY.SCH02_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ] [XIC(CIP_DRY.BDR01_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ,XIO(CIP_DRY.BDR01_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ] [XIC(CIP_DRY.BDR02_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ,XIO(CIP_DRY.BDR02_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ] [XIC(CIP_DRY.All_Circuits_Select) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ,XIO(CIP_DRY.All_Circuits_Select) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ] [XIC(CIP_DRY.BDR01_Line_Include) ,XIC(CIP_DRY.All_Circuits_Select) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BYPASS.Mode_Granted) XIC(BYPASS.Hose_Confirmed) EQ(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) EQ(BYPASS.Route_Config,1) ]OTE(HOSE_SCH01_AT_BDR01_OK);]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
 <Text>
-<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV08_ZS_ZSC.MI)XIO(X01VLV09_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ]]OTE(HOSE_SCH01_AT_BDR02_OK);]]>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV08_ZS_ZSC.MI)XIO(X01VLV09_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ],XIO(HOSE_SWITCHES_INSTALLED) XIC(BYPASS.Mode_Granted) XIC(BYPASS.Hose_Confirmed) EQ(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) EQ(BYPASS.Route_Config,4) ]OTE(HOSE_SCH01_AT_BDR02_OK);]]>
 </Text>
 </Rung>
 <Rung Number="9" Type="N">
 <Text>
-<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV07_ZS_ZSC.MI)XIO(X01VLV10_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,2) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ]]OTE(HOSE_SCH02_AT_BDR01_OK);]]>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV07_ZS_ZSC.MI)XIO(X01VLV10_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,2) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ],XIO(HOSE_SWITCHES_INSTALLED) XIC(BYPASS.Mode_Granted) XIC(BYPASS.Hose_Confirmed) EQ(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) EQ(BYPASS.Route_Config,2) ]OTE(HOSE_SCH02_AT_BDR01_OK);]]>
 </Text>
 </Rung>
 <Rung Number="10" Type="N">
 <Text>
-<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV10_ZS_ZSC.MI)XIO(X01VLV07_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,5) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIO(CIP_DRY.TRANS.0) XIC(CIP_DRY_HOSE_CONFIRMED) [XIC(CIP_DRY.SCH01_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ,XIO(CIP_DRY.SCH01_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ] [XIC(CIP_DRY.SCH02_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ,XIO(CIP_DRY.SCH02_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ] [XIC(CIP_DRY.BDR01_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ,XIO(CIP_DRY.BDR01_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ] [XIC(CIP_DRY.BDR02_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ,XIO(CIP_DRY.BDR02_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ] [XIC(CIP_DRY.All_Circuits_Select) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ,XIO(CIP_DRY.All_Circuits_Select) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ] [XIC(CIP_DRY.BDR02_Line_Include) ,XIC(CIP_DRY.All_Circuits_Select) ] ]OTE(HOSE_SCH02_AT_BDR02_OK);]]>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) XIC(X01VLV10_ZS_ZSC.MI)XIO(X01VLV07_ZS_ZSC.MI) ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIC(BLENDER_XFR.HOSE_LINEUP_CONFIRMED) EQ(BLENDER_XFR.CONVEY_CONFIG,BLENDER_XFR.HOSE_LINEUP_CONFIRMED_CONFIG) [EQ(BLENDER_XFR.CONVEY_CONFIG,5) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIO(BYPASS.Mode_Granted) XIO(CIP_DRY.TRANS.0) XIC(CIP_DRY_HOSE_CONFIRMED) [XIC(CIP_DRY.SCH01_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ,XIO(CIP_DRY.SCH01_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.0) ] [XIC(CIP_DRY.SCH02_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ,XIO(CIP_DRY.SCH02_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.1) ] [XIC(CIP_DRY.BDR01_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ,XIO(CIP_DRY.BDR01_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.2) ] [XIC(CIP_DRY.BDR02_Line_Include) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ,XIO(CIP_DRY.BDR02_Line_Include) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.3) ] [XIC(CIP_DRY.All_Circuits_Select) XIC(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ,XIO(CIP_DRY.All_Circuits_Select) XIO(CIP_DRY_HOSE_CONFIRMED_CONFIG.4) ] [XIC(CIP_DRY.BDR02_Line_Include) ,XIC(CIP_DRY.All_Circuits_Select) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BYPASS.Mode_Granted) XIC(BYPASS.Hose_Confirmed) EQ(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) EQ(BYPASS.Route_Config,5) ]OTE(HOSE_SCH02_AT_BDR02_OK);]]>
 </Text>
 </Rung>
 <Rung Number="11" Type="N">
@@ -56569,37 +56622,37 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Rung>
 <Rung Number="13" Type="N">
 <Text>
-<![CDATA[[EQ(BLENDER_XFR.BLENDER_CONFIG,0) ,XIO(BLENDER_XFR.SCH01_SELECTED) XIO(BLENDER_XFR.SCH02_SELECTED) ]MOVE(0,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)[EQ(BLENDER_XFR.BLENDER_CONFIG,0) ,XIO(BLENDER_XFR.SCH01_SELECTED) XIO(BLENDER_XFR.SCH02_SELECTED) ]MOVE(0,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="14" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR01_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIO(BLENDER_XFR.SCH02_SELECTED)MOVE(1,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR01_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIO(BLENDER_XFR.SCH02_SELECTED)MOVE(1,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="15" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR01_SELECTED)XIO(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(2,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR01_SELECTED)XIO(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(2,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="16" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR01_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(3,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR01_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(3,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="17" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR02_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIO(BLENDER_XFR.SCH02_SELECTED)MOVE(4,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR02_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIO(BLENDER_XFR.SCH02_SELECTED)MOVE(4,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="18" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR02_SELECTED)XIO(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(5,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR02_SELECTED)XIO(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(5,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="19" Type="N">
 <Text>
-<![CDATA[XIC(BLENDER_XFR.BDR02_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(6,BLENDER_XFR.CONVEY_CONFIG);]]>
+<![CDATA[XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.BDR02_SELECTED)XIC(BLENDER_XFR.SCH01_SELECTED)XIC(BLENDER_XFR.SCH02_SELECTED)MOVE(6,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="20" Type="N">
@@ -56607,7 +56660,7 @@ The state machine will loop to this state for each piece of equipment in the CIP
 <![CDATA[Call for Convey when BLENDER_XFR in states 3 or 4]]>
 </Comment>
 <Text>
-<![CDATA[XIC(BLENDER_XFR.CUST_INTERLOCK)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[XIO(BLENDER_XFR.CAMPAIGN_PAUSED) ,XIC(BLENDER_XFR.ABORT_PENDING) XIO(BLENDER_XFR.CONVEY_RECOVERY_REQUIRED) ][XIC(BLENDER_XFR.BDR01_SELECTED) ,XIC(BLENDER_XFR.BDR02_SELECTED) ][XIC(BLENDER_XFR.STATES.3) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) ,XIC(BLENDER_XFR.STATES.4) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) ]OTE(aa_CALL_signal);]]>
+<![CDATA[XIC(BLENDER_XFR.CUST_INTERLOCK)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[XIC(BLENDER_XFR.BDR01_SELECTED) ,XIC(BLENDER_XFR.BDR02_SELECTED) ][[XIO(BLENDER_XFR.CAMPAIGN_PAUSED) ,XIC(BLENDER_XFR.ABORT_PENDING) XIO(BLENDER_XFR.CONVEY_RECOVERY_REQUIRED) ][XIC(BLENDER_XFR.STATES.3) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) ,XIC(BLENDER_XFR.STATES.4) EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) ] ,XIC(BYPASS.Convey_Call) ]OTE(aa_CALL_signal);]]>
 </Text>
 </Rung>
 <Rung Number="21" Type="N">
@@ -56649,8 +56702,11 @@ The state machine will loop to this state for each piece of equipment in the CIP
 </Text>
 </Rung>
 <Rung Number="28" Type="N">
+<Comment>
+<![CDATA[Bypass route code in force (1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02). Mutually exclusive with r13-r19 through BYPASS.Mode_Granted.]]>
+</Comment>
 <Text>
-<![CDATA[NOP();]]>
+<![CDATA[XIC(BYPASS.Mode_Granted)MOVE(BYPASS.Route_Config,BLENDER_XFR.CONVEY_CONFIG);]]>
 </Text>
 </Rung>
 <Rung Number="29" Type="N">
@@ -56714,6 +56770,418 @@ The state machine will loop to this state for each piece of equipment in the CIP
 <Rung Number="40" Type="N">
 <Text>
 <![CDATA[XIC(CIP_DRY_HOSE_CONFIRM_PB)OTU(CIP_DRY_HOSE_CONFIRM_PB);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="BYPASS_XFR" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment>
+<![CDATA[First scan: SPG_BLP_XFR and BLENDER_XFR reset, so bypass releases ownership too and never resumes by itself. Recovery_Required is raised if it was running.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(S:FS)[MOVE(0,BYPASS.Phase) ,[XIC(BYPASS.Active) ,XIC(BYPASS.Convey_Enable) ] OTL(BYPASS.Recovery_Required) ,OTU(BYPASS.Complete) ,OTU(BYPASS.Purge_Complete) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ,OTU(BYPASS.Mode_Granted) ];]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment>
+<![CDATA[Direct Discharge Bypass. Owns bypass intent only: SPG_BLP_XFR remains the sole blower/convey owner and no physical output is written here. Every transition tests Phase_Scan (snapshot taken here) so at most one transition acts per scan; later rungs win when two fire.]]>
+</Comment>
+<Text>
+<![CDATA[MOVE(BYPASS.Phase,BYPASS.Phase_Scan);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment>
+<![CDATA[Unset (zero) bypass setpoints block Start and Resume; nothing is silently assumed.]]>
+</Comment>
+<Text>
+<![CDATA[GT(BYPASS.Line_Clear_Weight_SP,0.0)GT(BYPASS.High_Resume_Weight_SP,BYPASS.Line_Clear_Weight_SP)GT(BYPASS.Line_Clear_Timeout_SP,0.0)GT(BLENDER_XFR.WEIGHT_STABILITY_TIME_SP,0.0)OTE(BYPASS.Setpoints_Valid);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment>
+<![CDATA[Grant bypass mode only while the counted campaign and both CIP modes are idle. While granted, campaign Start and CIP Start are rejected.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Selected)XIO(BYPASS.Mode_Granted)XIC(BLENDER_XFR.STATES.0)XIO(BLENDER_XFR.ENABLED)XIC(CIP_MODE.STATES.0)XIO(CIP_MODE.Enable)XIC(CIP_DRY.STATES.0)XIO(CIP_DRY.Enable)XIO(CIP_BDR01_VESSEL_OPEN)XIO(CIP_BDR02_VESSEL_OPEN)XIO(SPG_BLP_XFR.Enabled)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]OTL(BYPASS.Mode_Granted);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[XIO(BYPASS.Mode_Selected)EQ(BYPASS.Phase,0)OTU(BYPASS.Mode_Granted);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment>
+<![CDATA[Route code from the HMI selection; frozen while bypass is active so a mid-run HMI change cannot move the route.]]>
+</Comment>
+<Text>
+<![CDATA[XIO(BYPASS.Active)MOVE(0,BYPASS.Route_Config);]]>
+</Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Text>
+<![CDATA[XIO(BYPASS.Active)[EQ(BYPASS.Source_Hopper,1) EQ(BYPASS.Destination,1) MOVE(1,BYPASS.Route_Config) ,EQ(BYPASS.Source_Hopper,2) EQ(BYPASS.Destination,1) MOVE(2,BYPASS.Route_Config) ,EQ(BYPASS.Source_Hopper,1) EQ(BYPASS.Destination,2) MOVE(4,BYPASS.Route_Config) ,EQ(BYPASS.Source_Hopper,2) EQ(BYPASS.Destination,2) MOVE(5,BYPASS.Route_Config) ];]]>
+</Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Comment>
+<![CDATA[No hose switches installed: operator confirms the displayed route. Operator acknowledgment, not physical proof.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(BYPASS.Hose_Confirm_PB)XIO(HOSE_SWITCHES_INSTALLED)XIC(BYPASS.Mode_Granted)XIO(BYPASS.Active)NE(BYPASS.Route_Config,0)[OTL(BYPASS.Hose_Confirmed) ,MOVE(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) ];]]>
+</Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Text>
+<![CDATA[[NE(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) ,XIO(BYPASS.Mode_Granted) ]OTU(BYPASS.Hose_Confirmed);]]>
+</Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Text>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED) [EQ(BYPASS.Route_Config,1) XIC(HOSE_SCH01_AT_BDR01_OK) ,EQ(BYPASS.Route_Config,2) XIC(HOSE_SCH02_AT_BDR01_OK) ,EQ(BYPASS.Route_Config,4) XIC(HOSE_SCH01_AT_BDR02_OK) ,EQ(BYPASS.Route_Config,5) XIC(HOSE_SCH02_AT_BDR02_OK) ] ,XIO(HOSE_SWITCHES_INSTALLED) XIC(BYPASS.Hose_Confirmed) NE(BYPASS.Route_Config,0) EQ(BYPASS.Route_Config,BYPASS.Confirmed_Route_Config) ]OTE(BYPASS.Route_Valid);]]>
+</Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment>
+<![CDATA[Start permissive. CONVEY_FAULT_CLEAR already covers control power, blower alarms, weights valid, dust high level and SPG idle/wait.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIC(BYPASS.Setpoints_Valid)XIC(BYPASS.Route_Valid)XIC(BLENDER_XFR.CONVEY_FAULT_CLEAR)XIO(SPG_BLP_XFR.Enabled)XIO(SPG_BLP_XFR.Paused)OTE(BYPASS.Ready);]]>
+</Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Comment>
+<![CDATA[SPG purge (state 5) has been observed since the call dropped.]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase,4) ,EQ(BYPASS.Phase,8) ]XIC(SPG_BLP_XFR.STATES.5)OTL(BYPASS.Purge_Seen);]]>
+</Text>
+</Rung>
+<Rung Number="12" Type="N">
+<Comment>
+<![CDATA[End: the selected hopper must stay at or below Line_Clear_Weight_SP for the weight stability time before the convey call is dropped.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase,3)[[EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] LE(BLENDER_XFR.SCH01_WEIGHT,BYPASS.Line_Clear_Weight_SP) XIO(X01SCH01_LS_LSH.High_TMR.DN) ,[EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] LE(BLENDER_XFR.SCH02_WEIGHT,BYPASS.Line_Clear_Weight_SP) XIO(X01SCH02_LS_LSH.High_TMR.DN) ][MUL(BLENDER_XFR.WEIGHT_STABILITY_TIME_SP,1000,BYPASS.Line_Clear_TMR.PRE) ,TON(BYPASS.Line_Clear_TMR,?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="13" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,3)[MUL(BYPASS.Line_Clear_Timeout_SP,1000,BYPASS.Line_Clear_Timeout_TMR.PRE) ,TON(BYPASS.Line_Clear_Timeout_TMR,?,?) ];]]>
+</Text>
+</Rung>
+<Rung Number="14" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Line_Clear_TMR.DN)OTE(BYPASS.Line_Clear);]]>
+</Text>
+</Rung>
+<Rung Number="15" Type="N">
+<Comment>
+<![CDATA[Hopper high: hold BBU feed only. The convey owner (call, enable, SPG) is not touched.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase,2)XIO(BYPASS.High_Level_Feed_Hold)[[EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] XIC(X01SCH01_LS_LSH.High_TMR.DN) ,[EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] XIC(X01SCH02_LS_LSH.High_TMR.DN) ][OTL(BYPASS.High_Level_Feed_Hold) ,ADD(BYPASS.Hold_Count,1,BYPASS.Hold_Count) ];]]>
+</Text>
+</Rung>
+<Rung Number="16" Type="N">
+<Comment>
+<![CDATA[Feed may resume only below High_Resume_Weight_SP with the level switch clear.]]>
+</Comment>
+<Text>
+<![CDATA[[[EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] LT(BLENDER_XFR.SCH01_WEIGHT,BYPASS.High_Resume_Weight_SP) XIO(X01SCH01_LS_LSH.High_TMR.DN) ,[EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] LT(BLENDER_XFR.SCH02_WEIGHT,BYPASS.High_Resume_Weight_SP) XIO(X01SCH02_LS_LSH.High_TMR.DN) ]OTU(BYPASS.High_Level_Feed_Hold);]]>
+</Text>
+</Rung>
+<Rung Number="17" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.End_PB)[EQ(BYPASS.Phase_Scan,1) ,EQ(BYPASS.Phase_Scan,2) ,EQ(BYPASS.Phase_Scan,6) ,EQ(BYPASS.Phase_Scan,7) ]OTL(BYPASS.End_Pending);]]>
+</Text>
+</Rung>
+<Rung Number="18" Type="N">
+<Comment>
+<![CDATA[Phase 0 to 1: establish the downstream route, valves, blower and airflow. No feed yet.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,0)XIC(BYPASS.Start_PB)XIC(BYPASS.Ready)[MOVE(1,BYPASS.Phase) ,OTU(BYPASS.Complete) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.Purge_Seen) ,OTU(BYPASS.Purge_Complete) ,OTU(BYPASS.High_Level_Feed_Hold) ,CLR(BYPASS.Fault_Reason) ,CLR(BYPASS.Hold_Count) ];]]>
+</Text>
+</Rung>
+<Rung Number="19" Type="N">
+<Comment>
+<![CDATA[Phase 1 to 2 once SPG_BLP_XFR reports convey state (route, valves and airflow proven).]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,1)XIC(BYPASS.Downstream_Air_Established)XIO(BYPASS.End_Pending)MOVE(2,BYPASS.Phase);]]>
+</Text>
+</Rung>
+<Rung Number="20" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,1)XIC(BYPASS.Downstream_Air_Established)XIC(BYPASS.End_Pending)MOVE(3,BYPASS.Phase);]]>
+</Text>
+</Rung>
+<Rung Number="21" Type="N">
+<Comment>
+<![CDATA[End: feed stops first (Feed_Cmd needs Phase 2), then the hopper and line are cleared.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,2)XIC(BYPASS.End_Pending)MOVE(3,BYPASS.Phase);]]>
+</Text>
+</Rung>
+<Rung Number="22" Type="N">
+<Comment>
+<![CDATA[Phase 3 to 4: drop the call; SPG ends convey and runs its existing purge.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,3)XIC(BYPASS.Line_Clear)XIC(BYPASS.Downstream_Air_Established)[MOVE(4,BYPASS.Phase) ,OTU(BYPASS.Purge_Seen) ];]]>
+</Text>
+</Rung>
+<Rung Number="23" Type="N">
+<Comment>
+<![CDATA[Hopper did not clear in time: recovery required. A clean completion is never reported.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,3)XIC(BYPASS.Line_Clear_Timeout_TMR.DN)XIO(BYPASS.Line_Clear)[MOVE(7,BYPASS.Phase) ,MOVE(3,BYPASS.Fault_Reason) ,OTL(BYPASS.Recovery_Required) ];]]>
+</Text>
+</Rung>
+<Rung Number="24" Type="N">
+<Comment>
+<![CDATA[Purge finished: release ownership and report Complete. No counted-campaign tag is written.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,4)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Complete) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ];]]>
+</Text>
+</Rung>
+<Rung Number="25" Type="N">
+<Comment>
+<![CDATA[Abort purge finished: release ownership. Complete stays false for an abort.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase_Scan,8)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ];]]>
+</Text>
+</Rung>
+<Rung Number="26" Type="N">
+<Comment>
+<![CDATA[Pause: feed, blower, fan and airlocks stop (SPG Paused latched below); ownership retained. Ignored while an abort is pending.]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase_Scan,1) ,EQ(BYPASS.Phase_Scan,2) ,EQ(BYPASS.Phase_Scan,3) ,EQ(BYPASS.Phase_Scan,4) ]XIC(BYPASS.Pause_PB)XIO(BYPASS.Abort_Pending)MOVE(6,BYPASS.Phase);]]>
+</Text>
+</Rung>
+<Rung Number="27" Type="N">
+<Comment>
+<![CDATA[Resume always re-enters phase 1 so route, valves and airflow are requalified; a pending abort resumes its purge instead.]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase_Scan,6) ,EQ(BYPASS.Phase_Scan,7) ]XIC(BYPASS.Resume_PB)XIC(BYPASS.Route_Valid)XIC(BYPASS.Setpoints_Valid)[XIO(BYPASS.Recovery_Required) ,XIC(BYPASS.Recovery_Required) XIC(BLENDER_XFR.CONVEY_FAULT_CLEAR) ][XIO(BYPASS.Abort_Pending) MOVE(1,BYPASS.Phase) ,XIC(BYPASS.Abort_Pending) MOVE(8,BYPASS.Phase) ]OTU(BYPASS.Recovery_Required)OTU(BYPASS.Purge_Seen)CLR(BYPASS.Fault_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="28" Type="N">
+<Comment>
+<![CDATA[SPG_BLP_XFR fault interruption: stop and require recovery; material may remain.]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase_Scan,1) ,EQ(BYPASS.Phase_Scan,2) ,EQ(BYPASS.Phase_Scan,3) ,EQ(BYPASS.Phase_Scan,4) ,EQ(BYPASS.Phase_Scan,8) ]XIC(SPG_BLP_XFR.TRANS.10)[MOVE(7,BYPASS.Phase) ,MOVE(1,BYPASS.Fault_Reason) ,OTL(BYPASS.Recovery_Required) ,OTU(BYPASS.Complete) ,OTU(BYPASS.Purge_Complete) ,OTU(BYPASS.Purge_Seen) ];]]>
+</Text>
+</Rung>
+<Rung Number="29" Type="N">
+<Comment>
+<![CDATA[Abort: feed off, requalify the route when it is still valid and purge once; otherwise stop with recovery required (purge blocked, material may remain).]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase_Scan,1) ,EQ(BYPASS.Phase_Scan,2) ,EQ(BYPASS.Phase_Scan,3) ,EQ(BYPASS.Phase_Scan,6) ,EQ(BYPASS.Phase_Scan,7) ]XIC(BYPASS.Abort_PB)XIO(BYPASS.Abort_Pending)[OTL(BYPASS.Abort_Pending) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Purge_Seen) ,XIC(BYPASS.Route_Valid) MOVE(8,BYPASS.Phase) ,XIO(BYPASS.Route_Valid) MOVE(7,BYPASS.Phase) MOVE(4,BYPASS.Fault_Reason) OTL(BYPASS.Recovery_Required) ];]]>
+</Text>
+</Rung>
+<Rung Number="30" Type="N">
+<Comment>
+<![CDATA[Shared Stop / sequence reset releases bypass immediately. Recovery_Required stays set until a later clean purge.]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(SPG_BLP_XFR.Stop_PB) ,XIC(SPG_BLP_XFR.SEQ_RST_PB) ]XIC(BYPASS.Active)[MOVE(0,BYPASS.Phase) ,MOVE(2,BYPASS.Fault_Reason) ,OTL(BYPASS.Recovery_Required) ,OTU(BYPASS.Complete) ,OTU(BYPASS.Purge_Complete) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ];]]>
+</Text>
+</Rung>
+<Rung Number="31" Type="N">
+<Comment>
+<![CDATA[Pause/recovery uses the existing SPG Paused path (SPG to idle, blower/fan/airlocks off).]]>
+</Comment>
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)[EQ(BYPASS.Phase,6) ,EQ(BYPASS.Phase,7) ]OTL(SPG_BLP_XFR.Paused);]]>
+</Text>
+</Rung>
+<Rung Number="32" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)[EQ(BYPASS.Phase,1) ,EQ(BYPASS.Phase,2) ,EQ(BYPASS.Phase,3) ,EQ(BYPASS.Phase,4) ,EQ(BYPASS.Phase,8) ]OTU(SPG_BLP_XFR.Paused);]]>
+</Text>
+</Rung>
+<Rung Number="33" Type="N">
+<Text>
+<![CDATA[NE(BYPASS.Phase,0)OTE(BYPASS.Active);]]>
+</Text>
+</Rung>
+<Rung Number="34" Type="N">
+<Text>
+<![CDATA[[EQ(BYPASS.Phase,6) ,EQ(BYPASS.Phase,7) ]OTE(BYPASS.Paused);]]>
+</Text>
+</Rung>
+<Rung Number="35" Type="N">
+<Comment>
+<![CDATA[Call for the selected lane (UTILITY aa_CALL_signal). Dropped in phase 4 so SPG purges.]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase,1) ,EQ(BYPASS.Phase,2) ,EQ(BYPASS.Phase,3) ,EQ(BYPASS.Phase,8) ]OTE(BYPASS.Convey_Call);]]>
+</Text>
+</Rung>
+<Rung Number="36" Type="N">
+<Comment>
+<![CDATA[Requests SPG_BLP_XFR Enabled (single OTE in BLENDER_XFR r145).]]>
+</Comment>
+<Text>
+<![CDATA[[EQ(BYPASS.Phase,1) ,EQ(BYPASS.Phase,2) ,EQ(BYPASS.Phase,3) ,EQ(BYPASS.Phase,4) ,EQ(BYPASS.Phase,8) ]OTE(BYPASS.Convey_Enable);]]>
+</Text>
+</Rung>
+<Rung Number="37" Type="N">
+<Comment>
+<![CDATA[SPG state 4 is reached only after valve proof and airflow proof, so it is the approved downstream-established condition.]]>
+</Comment>
+<Text>
+<![CDATA[XIC(BYPASS.Active)XIC(BYPASS.Convey_Call)XIC(SPG_BLP_XFR.STATES.4)XIO(SPG_BLP_XFR.Paused)XIO(SPG_BLP_XFR.TRANS.10)OTE(BYPASS.Downstream_Air_Established);]]>
+</Text>
+</Rung>
+<Rung Number="38" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Downstream_Air_Established)XIC(X02FAN01_MCY.High_TMR.DN)XIO(X02FLT01_LS_LSH.ALM.A)XIC(BYPASS.Setpoints_Valid)XIC(BYPASS.Route_Valid)XIO(BYPASS.End_Pending)XIO(BYPASS.Abort_Pending)OTE(BYPASS.Feed_Permission);]]>
+</Text>
+</Rung>
+<Rung Number="39" Type="N">
+<Comment>
+<![CDATA[Only phase 2 can feed: End, Pause, Abort and Recovery all remove it in the same scan.]]>
+</Comment>
+<Text>
+<![CDATA[EQ(BYPASS.Phase,2)XIC(BYPASS.Feed_Permission)XIO(BYPASS.High_Level_Feed_Hold)OTE(BYPASS.Feed_Cmd);]]>
+</Text>
+</Rung>
+<Rung Number="40" Type="N">
+<Text>
+<![CDATA[[EQ(BYPASS.Phase,4) ,EQ(BYPASS.Phase,8) ]XIC(SPG_BLP_XFR.STATES.5)OTE(BYPASS.Purge_Active);]]>
+</Text>
+</Rung>
+<Rung Number="41" Type="N">
+<Comment>
+<![CDATA[Display-only operation mode: 0 idle, 1 campaign, 2 bypass, 3 wet CIP, 4 dry CIP. Interlocks use the source bits.]]>
+</Comment>
+<Text>
+<![CDATA[MOVE(0,OPERATION_MODE);]]>
+</Text>
+</Rung>
+<Rung Number="42" Type="N">
+<Text>
+<![CDATA[XIC(CIP_DRY.Enable)MOVE(4,OPERATION_MODE);]]>
+</Text>
+</Rung>
+<Rung Number="43" Type="N">
+<Text>
+<![CDATA[XIC(CIP_MODE.Enable)MOVE(3,OPERATION_MODE);]]>
+</Text>
+</Rung>
+<Rung Number="44" Type="N">
+<Text>
+<![CDATA[XIC(BLENDER_XFR.ENABLED)MOVE(1,OPERATION_MODE);]]>
+</Text>
+</Rung>
+<Rung Number="45" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)MOVE(2,OPERATION_MODE);]]>
+</Text>
+</Rung>
+<Rung Number="46" Type="N">
+<Comment>
+<![CDATA[Wait_Reason: 1 mode not granted (system busy), 2 setpoints invalid, 3 route not confirmed, 4 system fault/alarm, 5 establishing downstream, 6 feeding, 7 feed held hopper high, 8 feed waiting (downstream air/dust), 9 End clearing hopper, 10 End purge, 11 paused, 12 recovery required, 13 abort purge, 14 complete, 15 ready.]]>
+</Comment>
+<Text>
+<![CDATA[CLR(BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="47" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Selected)XIO(BYPASS.Mode_Granted)MOVE(1,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="48" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIC(BYPASS.Ready)MOVE(15,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="49" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIO(BYPASS.Ready)XIC(BYPASS.Setpoints_Valid)XIC(BYPASS.Route_Valid)MOVE(4,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="50" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIO(BYPASS.Route_Valid)MOVE(3,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="51" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIO(BYPASS.Setpoints_Valid)MOVE(2,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="52" Type="N">
+<Text>
+<![CDATA[XIC(BYPASS.Mode_Granted)EQ(BYPASS.Phase,0)XIC(BYPASS.Complete)MOVE(14,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="53" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,1)MOVE(5,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="54" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,2)XIO(BYPASS.Feed_Cmd)MOVE(8,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="55" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,2)XIC(BYPASS.Feed_Cmd)MOVE(6,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="56" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,2)XIC(BYPASS.High_Level_Feed_Hold)MOVE(7,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="57" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,3)MOVE(9,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="58" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,4)MOVE(10,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="59" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,6)MOVE(11,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="60" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,7)MOVE(12,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="61" Type="N">
+<Text>
+<![CDATA[EQ(BYPASS.Phase,8)MOVE(13,BYPASS.Wait_Reason);]]>
+</Text>
+</Rung>
+<Rung Number="62" Type="N">
+<Comment>
+<![CDATA[Momentary HMI commands are consumed (or discarded) every scan; none can queue.]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(BYPASS.Hose_Confirm_PB) OTU(BYPASS.Hose_Confirm_PB) ,XIC(BYPASS.Start_PB) OTU(BYPASS.Start_PB) ,XIC(BYPASS.End_PB) OTU(BYPASS.End_PB) ,XIC(BYPASS.Pause_PB) OTU(BYPASS.Pause_PB) ,XIC(BYPASS.Resume_PB) OTU(BYPASS.Resume_PB) ,XIC(BYPASS.Abort_PB) OTU(BYPASS.Abort_PB) ];]]>
 </Text>
 </Rung>
 </RLLContent>
@@ -57691,22 +58159,22 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="5" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,1) XIC(SIM_ACTIVE_CASE.SCH01_Selected) ,XIC(SIM_HMI_ACTIVE) EQ(BLENDER_XFR.BLENDER_CONFIG,1) XIC(BLENDER_XFR.SCH01_SELECTED) ,XIC(SIM_ENABLED) XIC(X01VLV09_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.0)OTE(X01VLV09_ZS_ZSC.SIM.MI);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,1) XIC(SIM_ACTIVE_CASE.SCH01_Selected) ,XIC(SIM_HMI_ACTIVE) [EQ(BLENDER_XFR.CONVEY_CONFIG,1) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] ,XIC(SIM_ENABLED) XIC(X01VLV09_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.0)OTE(X01VLV09_ZS_ZSC.SIM.MI);]]>
 </Text>
 </Rung>
 <Rung Number="6" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,2) XIC(SIM_ACTIVE_CASE.SCH01_Selected) ,XIC(SIM_HMI_ACTIVE) EQ(BLENDER_XFR.BLENDER_CONFIG,2) XIC(BLENDER_XFR.SCH01_SELECTED) ,XIC(SIM_ENABLED) XIC(X01VLV08_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.0)OTE(X01VLV08_ZS_ZSC.SIM.MI);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,2) XIC(SIM_ACTIVE_CASE.SCH01_Selected) ,XIC(SIM_HMI_ACTIVE) [EQ(BLENDER_XFR.CONVEY_CONFIG,4) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] ,XIC(SIM_ENABLED) XIC(X01VLV08_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.0)OTE(X01VLV08_ZS_ZSC.SIM.MI);]]>
 </Text>
 </Rung>
 <Rung Number="7" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,1) XIC(SIM_ACTIVE_CASE.SCH02_Selected) ,XIC(SIM_HMI_ACTIVE) EQ(BLENDER_XFR.BLENDER_CONFIG,1) XIC(BLENDER_XFR.SCH02_SELECTED) ,XIC(SIM_ENABLED) XIC(X01VLV07_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.1)OTE(X01VLV07_ZS_ZSC.SIM.MI);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,1) XIC(SIM_ACTIVE_CASE.SCH02_Selected) ,XIC(SIM_HMI_ACTIVE) [EQ(BLENDER_XFR.CONVEY_CONFIG,2) ,EQ(BLENDER_XFR.CONVEY_CONFIG,3) ] ,XIC(SIM_ENABLED) XIC(X01VLV07_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.1)OTE(X01VLV07_ZS_ZSC.SIM.MI);]]>
 </Text>
 </Rung>
 <Rung Number="8" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,2) XIC(SIM_ACTIVE_CASE.SCH02_Selected) ,XIC(SIM_HMI_ACTIVE) EQ(BLENDER_XFR.BLENDER_CONFIG,2) XIC(BLENDER_XFR.SCH02_SELECTED) ,XIC(SIM_ENABLED) XIC(X01VLV10_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.1)OTE(X01VLV10_ZS_ZSC.SIM.MI);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIO(SIM_HMI_ACTIVE) EQ(SIM_ACTIVE_CASE.Blender_Config,2) XIC(SIM_ACTIVE_CASE.SCH02_Selected) ,XIC(SIM_HMI_ACTIVE) [EQ(BLENDER_XFR.CONVEY_CONFIG,5) ,EQ(BLENDER_XFR.CONVEY_CONFIG,6) ] ,XIC(SIM_ENABLED) XIC(X01VLV10_ZS_ZSC.SIM.Enabled) ]XIO(SIM_PLANT.Faults.1)OTE(X01VLV10_ZS_ZSC.SIM.MI);]]>
 </Text>
 </Rung>
 <Rung Number="9" Type="N">
@@ -57815,12 +58283,12 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="2" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)XIC(BLENDER_XFR.BBU01_BAG_ACTIVE)XIO(SIM_PLANT.BBU01_Bag_Active_Prev)MOVE(SIM_ACTIVE_CASE.BBU01_Bag_Mass,SIM_PLANT.BBU01_Mass_Remaining);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIC(BLENDER_XFR.BBU01_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ]XIO(SIM_PLANT.BBU01_Bag_Active_Prev)MOVE(SIM_ACTIVE_CASE.BBU01_Bag_Mass,SIM_PLANT.BBU01_Mass_Remaining);]]>
 </Text>
 </Rung>
 <Rung Number="3" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)XIC(BLENDER_XFR.BBU02_BAG_ACTIVE)XIO(SIM_PLANT.BBU02_Bag_Active_Prev)MOVE(SIM_ACTIVE_CASE.BBU02_Bag_Mass,SIM_PLANT.BBU02_Mass_Remaining);]]>
+<![CDATA[XIC(SIM_PLANT.Active)[XIC(BLENDER_XFR.BBU02_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ]XIO(SIM_PLANT.BBU02_Bag_Active_Prev)MOVE(SIM_ACTIVE_CASE.BBU02_Bag_Mass,SIM_PLANT.BBU02_Mass_Remaining);]]>
 </Text>
 </Rung>
 <Rung Number="4" Type="N">
@@ -57865,7 +58333,7 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="12" Type="N">
 <Text>
-<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)XIC(BLENDER_XFR.SCH01_REFILL)XIC(X01ALK01_M.MO)XIC(X01ALK01_MCY.MI)XIC(BLENDER_XFR.BBU01_BAG_ACTIVE)[ADD(X01SCH01_LDC01.WT.SIM.Value,SIM_PLANT.SCH01_Transfer_Step,X01SCH01_LDC01.WT.SIM.Value) ,SUB(SIM_PLANT.BBU01_Mass_Remaining,SIM_PLANT.SCH01_Transfer_Step,SIM_PLANT.BBU01_Mass_Remaining) ];]]>
+<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)XIC(BLENDER_XFR.SCH01_REFILL)XIC(X01ALK01_M.MO)XIC(X01ALK01_MCY.MI)[XIC(BLENDER_XFR.BBU01_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ][ADD(X01SCH01_LDC01.WT.SIM.Value,SIM_PLANT.SCH01_Transfer_Step,X01SCH01_LDC01.WT.SIM.Value) ,SUB(SIM_PLANT.BBU01_Mass_Remaining,SIM_PLANT.SCH01_Transfer_Step,SIM_PLANT.BBU01_Mass_Remaining) ];]]>
 </Text>
 </Rung>
 <Rung Number="13" Type="N">
@@ -57900,7 +58368,7 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="19" Type="N">
 <Text>
-<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)XIC(BLENDER_XFR.SCH02_REFILL)XIC(X01ALK02_M.MO)XIC(X01ALK02_MCY.MI)XIC(BLENDER_XFR.BBU02_BAG_ACTIVE)[ADD(X01SCH02_LDC01.WT.SIM.Value,SIM_PLANT.SCH02_Transfer_Step,X01SCH02_LDC01.WT.SIM.Value) ,SUB(SIM_PLANT.BBU02_Mass_Remaining,SIM_PLANT.SCH02_Transfer_Step,SIM_PLANT.BBU02_Mass_Remaining) ];]]>
+<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)XIC(BLENDER_XFR.SCH02_REFILL)XIC(X01ALK02_M.MO)XIC(X01ALK02_MCY.MI)[XIC(BLENDER_XFR.BBU02_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ][ADD(X01SCH02_LDC01.WT.SIM.Value,SIM_PLANT.SCH02_Transfer_Step,X01SCH02_LDC01.WT.SIM.Value) ,SUB(SIM_PLANT.BBU02_Mass_Remaining,SIM_PLANT.SCH02_Transfer_Step,SIM_PLANT.BBU02_Mass_Remaining) ];]]>
 </Text>
 </Rung>
 <Rung Number="20" Type="N">
@@ -57915,7 +58383,7 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="22" Type="N">
 <Text>
-<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1)XIC(SPG_BLP_XFR.STATES.4)XIC(X01ALK03_VFD.M.MO)XIC(X01ALK03_VFD.MCY.MI)GT(X01ALK03_VFD.CMD_SPD.MO,0.0)XIC(X01BLP01_M.MO)XIC(X01BLP01_MCY.MI)XIC(BLENDER_XFR.CONVEY_DEFAULT_VALVES_OK)XIC(BLENDER_XFR.CONVEY_BDR_VALVES_OK)XIC(BLENDER_XFR.CONVEY_SCH_VALVES_OK)XIO(SIM_PLANT.Faults.9)[SUB(X01SCH01_LDC01.WT.SIM.Value,SIM_PLANT.SCH01_Transfer_Step,X01SCH01_LDC01.WT.SIM.Value) ,LT(X01SCH01_LDC01.WT.SIM.Value,0.0) MOVE(0.0,X01SCH01_LDC01.WT.SIM.Value) ];]]>
+<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ]XIC(SPG_BLP_XFR.STATES.4)XIC(X01ALK03_VFD.M.MO)XIC(X01ALK03_VFD.MCY.MI)GT(X01ALK03_VFD.CMD_SPD.MO,0.0)XIC(X01BLP01_M.MO)XIC(X01BLP01_MCY.MI)XIC(BLENDER_XFR.CONVEY_DEFAULT_VALVES_OK)XIC(BLENDER_XFR.CONVEY_BDR_VALVES_OK)XIC(BLENDER_XFR.CONVEY_SCH_VALVES_OK)XIO(SIM_PLANT.Faults.9)[SUB(X01SCH01_LDC01.WT.SIM.Value,SIM_PLANT.SCH01_Transfer_Step,X01SCH01_LDC01.WT.SIM.Value) ,LT(X01SCH01_LDC01.WT.SIM.Value,0.0) MOVE(0.0,X01SCH01_LDC01.WT.SIM.Value) ];]]>
 </Text>
 </Rung>
 <Rung Number="23" Type="N">
@@ -57925,27 +58393,27 @@ PLC/Comm/Flex
 </Rung>
 <Rung Number="24" Type="N">
 <Text>
-<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2)XIC(SPG_BLP_XFR.STATES.4)XIC(X01ALK04_VFD.M.MO)XIC(X01ALK04_VFD.MCY.MI)GT(X01ALK04_VFD.CMD_SPD.MO,0.0)XIC(X01BLP01_M.MO)XIC(X01BLP01_MCY.MI)XIC(BLENDER_XFR.CONVEY_DEFAULT_VALVES_OK)XIC(BLENDER_XFR.CONVEY_BDR_VALVES_OK)XIC(BLENDER_XFR.CONVEY_SCH_VALVES_OK)XIO(SIM_PLANT.Faults.10)[SUB(X01SCH02_LDC01.WT.SIM.Value,SIM_PLANT.SCH02_Transfer_Step,X01SCH02_LDC01.WT.SIM.Value) ,LT(X01SCH02_LDC01.WT.SIM.Value,0.0) MOVE(0.0,X01SCH02_LDC01.WT.SIM.Value) ];]]>
+<![CDATA[XIC(SIM_HEARTBEAT_TIMER.DN)[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ]XIC(SPG_BLP_XFR.STATES.4)XIC(X01ALK04_VFD.M.MO)XIC(X01ALK04_VFD.MCY.MI)GT(X01ALK04_VFD.CMD_SPD.MO,0.0)XIC(X01BLP01_M.MO)XIC(X01BLP01_MCY.MI)XIC(BLENDER_XFR.CONVEY_DEFAULT_VALVES_OK)XIC(BLENDER_XFR.CONVEY_BDR_VALVES_OK)XIC(BLENDER_XFR.CONVEY_SCH_VALVES_OK)XIO(SIM_PLANT.Faults.10)[SUB(X01SCH02_LDC01.WT.SIM.Value,SIM_PLANT.SCH02_Transfer_Step,X01SCH02_LDC01.WT.SIM.Value) ,LT(X01SCH02_LDC01.WT.SIM.Value,0.0) MOVE(0.0,X01SCH02_LDC01.WT.SIM.Value) ];]]>
 </Text>
 </Rung>
 <Rung Number="25" Type="N">
 <Text>
-<![CDATA[XIC(SIM_PLANT.Active)[XIC(BLENDER_XFR.BBU01_BAG_ACTIVE) OTE(SIM_PLANT.BBU01_Bag_Active_Prev) ,XIC(BLENDER_XFR.BBU02_BAG_ACTIVE) OTE(SIM_PLANT.BBU02_Bag_Active_Prev) ,XIC(BLENDER_XFR.BGD_LOAD_ACTIVE) OTE(SIM_PLANT.BGD_Load_Active_Prev) ];]]>
+<![CDATA[XIC(SIM_PLANT.Active)[[XIC(BLENDER_XFR.BBU01_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ] OTE(SIM_PLANT.BBU01_Bag_Active_Prev) ,[XIC(BLENDER_XFR.BBU02_BAG_ACTIVE) ,XIC(BYPASS.Active) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ] OTE(SIM_PLANT.BBU02_Bag_Active_Prev) ,XIC(BLENDER_XFR.BGD_LOAD_ACTIVE) OTE(SIM_PLANT.BGD_Load_Active_Prev) ];]]>
 </Text>
 </Rung>
 <Rung Number="26" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1)MOVE(X01ALK03_VFD.CMD_SPD.MO,SIM_PLANT.Active_Airlock_Hz);]]>
+<![CDATA[[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,1) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,1) ,EQ(BYPASS.Route_Config,4) ] ]MOVE(X01ALK03_VFD.CMD_SPD.MO,SIM_PLANT.Active_Airlock_Hz);]]>
 </Text>
 </Rung>
 <Rung Number="27" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2)MOVE(X01ALK04_VFD.CMD_SPD.MO,SIM_PLANT.Active_Airlock_Hz);]]>
+<![CDATA[[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,2) ,XIC(BYPASS.Convey_Enable) [EQ(BYPASS.Route_Config,2) ,EQ(BYPASS.Route_Config,5) ] ]MOVE(X01ALK04_VFD.CMD_SPD.MO,SIM_PLANT.Active_Airlock_Hz);]]>
 </Text>
 </Rung>
 <Rung Number="28" Type="N">
 <Text>
-<![CDATA[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,0)MOVE(0.0,SIM_PLANT.Active_Airlock_Hz);]]>
+<![CDATA[EQ(BLENDER_XFR.ACTIVE_CONVEY_HOPPER,0)XIO(BYPASS.Convey_Enable)MOVE(0.0,SIM_PLANT.Active_Airlock_Hz);]]>
 </Text>
 </Rung>
 <Rung Number="29" Type="N">

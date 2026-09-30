@@ -113,7 +113,7 @@ UDT = "SPG_BYPASS_CONTROL"
 B, S, D, R, T = "BOOL", "SINT", "DINT", "REAL", "TIMER"
 members = [
     # HMI-written inputs (momentary commands self-clear in BYPASS_XFR)
-    ("Mode_Selected", B, "HMI: bypass mode selected while all operations are idle. Selection alone never commands equipment."),
+    ("Mode_Selected", B, "HMI: request bypass mode. Takes effect (Mode_Granted) only while all operations are idle. Selection alone never commands equipment."),
     ("Hose_Confirm_PB", B, "HMI momentary: operator confirms the displayed hose route (no-switch installation)"),
     ("Start_PB", B, "HMI momentary: start bypass"),
     ("End_PB", B, "HMI momentary: end bypass (stop feed, clear hopper and line, purge, release)"),
@@ -126,6 +126,7 @@ members = [
     ("High_Resume_Weight_SP", R, "Feed resumes only when hopper weight is below this after a high-level hold (must exceed Line_Clear_Weight_SP)"),
     ("Line_Clear_Timeout_SP", R, "Seconds End waits for the hopper to clear before recovery-required (zero = unset, blocks Start)"),
     # PLC-owned status
+    ("Mode_Granted", B, "PLC grants bypass mode only when the campaign and both CIP modes are idle; excludes every other mode while set"),
     ("Hose_Confirmed", B, "Operator hose confirmation matches Route_Config"),
     ("Route_Valid", B, "Physical route proof or matching operator confirmation"),
     ("Ready", B, "All Start permissives true"),
@@ -147,7 +148,7 @@ members = [
     ("Convey_Call", B, "Call for the selected lane to SPG_BLP_XFR"),
     ("Convey_Enable", B, "Bypass requests SPG_BLP_XFR Enabled"),
     ("Phase", D, "0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort"),
-    ("Resume_Phase", D, "Phase to return to after Resume"),
+    ("Phase_Scan", D, "Phase snapshot taken at scan start; all transition conditions test this so only one transition can act per scan"),
     ("Wait_Reason", D, "Plain wait code for the HMI"),
     ("Fault_Reason", D, "Fault code for the HMI"),
     ("Hold_Count", D, "Number of high-level feed holds this run (bypass diagnostic only)"),

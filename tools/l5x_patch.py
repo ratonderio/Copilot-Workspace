@@ -100,6 +100,18 @@ class Patch:
         self.text = self.text[:close] + self._rung_xml(number, text, comment) + "\n" + self.text[close:]
         return number
 
+    def insert_rung(self, program: str, routine: str, at: int, text: str, comment: str | None = None) -> None:
+        """Insert a rung before rung `at`, renumbering the following rungs of that routine."""
+        rs, re_ = self._routine_span(program, routine)
+        block = self.text[rs:re_]
+        if at > self.rung_count(program, routine):
+            raise IndexError(at)
+        block = re.sub(r'<Rung Number="(\d+)" Type="N">', lambda m: f'<Rung Number="{int(m.group(1)) + (1 if int(m.group(1)) >= at else 0)}" Type="N">', block)
+        marker = f'<Rung Number="{at + 1}" Type="N">' if at < self.rung_count(program, routine) else "</RLLContent>"
+        pos = block.index(marker)
+        block = block[:pos] + self._rung_xml(at, text, comment) + "\n" + block[pos:]
+        self.text = self.text[:rs] + block + self.text[re_:]
+
     def add_routine(self, program: str, name: str, rungs: list[tuple[str, str | None]]) -> None:
         ps, pe = self._program_span(program)
         close = self.text.index("</Routines>", ps)

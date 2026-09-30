@@ -50,6 +50,23 @@ for routine, rungs in changed.items():
         parse_rung(xml_text)
         count += 1
 
+# Full synchronization: every rung of every program routine in the L5X must equal the readable dump.
+all_count = 0
+for program in tree.getroot().iter("Program"):
+    for routine in program.iter("Routine"):
+        if routine.get("Type") != "RLL":
+            continue
+        heading = f"### {program.get('Name')} / {routine.get('Name')}  (RLL)"
+        section = logic.split(heading, 1)[1].split("\n### ", 1)[0]
+        for rung in routine.findall("./RLLContent/Rung"):
+            number = int(rung.get("Number"))
+            xml_text = rung.findtext("Text").strip()
+            match = re.search(rf"(?m)^Rung {number}: (.*)$", section)
+            assert match and match.group(1) == xml_text, (program.get("Name"), routine.get("Name"), number, "dump differs")
+            parse_rung(xml_text)
+            all_count += 1
+print(f"Full dump synchronization: {all_count} program rungs parsed and matched")
+
 tags = [row[0] for row in csv.reader((current / "Adjuvants_current_tags.csv").open(encoding="utf-8", newline="")) if row]
 for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "BYPASS", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "SIM_HMI_BYPASS_BAG_PB"):
     assert tags.count(tag) == 1, (tag, "CSV count")
