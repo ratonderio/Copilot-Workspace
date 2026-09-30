@@ -107,6 +107,15 @@ Exact rung text is in `tools/adjuvants_changes/PHASE1_PROPOSED_EDITS.md`; applie
 
 `X01SCH06_ZSC.MI` proof hardware and polarity; BGD01 load-cell module presence; installed hose switches; pump-off proof for wet CIP; inlet valve open during convey (above); blower/pressure thresholds; Studio import/verify; Weintek bindings.
 
-## 6. Next
+## 6. Later phases (closed 2026-09-30)
 
-Phase 2 (structural package: 100-record history, `BYPASS` data, `OPERATION_MODE`) then Phase 3 bypass logic, per `BYPASS_DESIGN_2026-09-30.md`.
+| Phase | Outcome |
+|---|---|
+| 2 structural | History 100, `SPG_BYPASS_CONTROL`, `BYPASS`, `OPERATION_MODE`, lane and pause tags. Applied. |
+| 3 bypass | `BYPASS_XFR` and its consumer edits. Applied. As-built notes in `BYPASS_DESIGN_2026-09-30.md` section 10. |
+| 4 SIM | Bypass-aware `SIM_PLANT`, bag reload, baseline setpoints, loader defect S1 fixed. Applied. |
+| 5 normal-campaign regression | Six routes identical to a golden trace recorded from the pre-bypass ladder (offline emulation). |
+| 6 CIP regression / exclusion | Wet and dry circuits complete; exclusion proven both ways. **W1 is still open** (wet CIP confirmation) and is preserved, not fixed. |
+| 7 bug hunt | B1 to B4 found and fixed (see `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` section 3). |
+
+Findings W1 and the inlet-valve question stay in section 4 above. The release candidate document is the current entry point.

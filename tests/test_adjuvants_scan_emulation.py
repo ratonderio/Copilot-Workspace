@@ -539,6 +539,67 @@ class BypassBehaviour(unittest.TestCase):
         b.scan(5)
         self.assertGreater(b.g("SIM_PLANT.BBU01_Mass_Remaining"), 0)
 
+    def test_abort_in_every_early_phase_releases_cleanly(self):
+        """Abort while establishing downstream (phase 1) and during End line clear (phase 3): one purge path, no feed, clean release."""
+        for origin in ("establish", "end_clear"):
+            with self.subTest(abort=origin):
+                if origin == "establish":
+                    b = bypass_bench(bag_mass=300.0)
+                    bypass_select_and_start(b, 1, 1)
+                    b.scan(10)
+                    self.assertEqual(int(b.g("BYPASS.Phase")), 1)
+                else:
+                    b = self.running()
+                    b.scan(100)
+                    b.set("BLENDER_XFR.WEIGHT_STABILITY_TIME_SP", 100.0)  # line never proves clear while the abort arrives
+                    b.press("BYPASS.End_PB")
+                    self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 3, 30))
+                b.press("BYPASS.Abort_PB")
+                fed = False
+                for _ in range(3000):
+                    b.scan()
+                    fed = fed or bool(b.g("BYPASS.Feed_Cmd")) or bool(b.g("BLENDER_XFR.SCH01_REFILL"))
+                    if int(b.g("BYPASS.Phase")) == 0:
+                        break
+                self.assertEqual(int(b.g("BYPASS.Phase")), 0)
+                self.assertFalse(fed)
+                self.assertEqual((b.g("BYPASS.Purge_Complete"), b.g("BYPASS.Recovery_Required"), int(b.g("BYPASS.Fault_Reason"))), (1, 0, 0))
+                invariants(self, b)
+
+    def test_abort_from_recovery_and_clean_release_clears_fault_code(self):
+        b = self.running()
+        b.scan(100)
+        b.set("SIM_PLANT.Forced_Faults", 1 << 6)
+        self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 7, 40))
+        self.assertEqual(int(b.g("BYPASS.Fault_Reason")), 1)
+        clear_faults(b)
+        b.press("BYPASS.Abort_PB")
+        self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 0, 120))
+        self.assertEqual((b.g("BYPASS.Recovery_Required"), int(b.g("BYPASS.Fault_Reason")), b.g("BYPASS.Purge_Complete")), (0, 0, 1))
+        self.assertFalse(b.g("BYPASS.Complete"), "an abort is not a normal completion")
+        invariants(self, b)
+
+    def test_abort_is_ignored_during_purge(self):
+        b = self.running()
+        b.scan(100)
+        b.press("BYPASS.End_PB")
+        self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 4, 120))
+        b.press("BYPASS.Abort_PB")
+        b.scan(5)
+        self.assertEqual(int(b.g("BYPASS.Phase")), 4)
+        self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 0, 120))
+        self.assertEqual((b.g("BYPASS.Complete"), b.g("BYPASS.Purge_Complete")), (1, 1), "End still finishes as a normal completion")
+
+    def test_line_clear_timeout_raises_fault_code_3(self):
+        b = self.running()
+        b.scan(100)
+        b.set("BYPASS.Line_Clear_Timeout_SP", 6.0)
+        b.set("BLENDER_XFR.WEIGHT_STABILITY_TIME_SP", 100.0)  # stability can never complete inside the timeout
+        b.press("BYPASS.End_PB")
+        self.assertTrue(until(b, lambda e: int(e.g("BYPASS.Phase")) == 7, 60))
+        self.assertEqual((int(b.g("BYPASS.Fault_Reason")), b.g("BYPASS.Recovery_Required"), b.g("BYPASS.Feed_Cmd")), (3, 1, 0))
+        invariants(self, b)
+
 
 @unittest.skipIf(SKIP, "emulation skipped")
 class ModeExclusion(unittest.TestCase):
@@ -649,6 +710,128 @@ class CipRegression(unittest.TestCase):
         b.scan(5)
         self.assertFalse(b.g("CIP_MODE.Enable") or b.g("CIP_DRY.Enable"))
         invariants(self, b)
+
+
+@unittest.skipIf(SKIP, "emulation skipped")
+class NormalLifecycle(unittest.TestCase):
+    def test_pause_and_abort_in_short_states_account_once_and_release_owner(self):
+        for state, label in ((2, "preconvey"), (5, "postconvey")):
+            for action in ("pause", "abort"):
+                with self.subTest(state=label, action=action):
+                    b = normal_bench()
+                    self.assertTrue(run_until(b, lambda e: bits(e.g("BLENDER_XFR.STATES")) == (state,), 300))
+                    if action == "abort":
+                        b.press("SPG_BLP_XFR.Abort_PB")
+                        b.scan(2)
+                        b.press("SPG_BLP_XFR.Accept_PB")
+                    else:
+                        b.press("SPG_BLP_XFR.Pause_PB")
+                        step(b, 8)
+                        self.assertTrue(b.g("BLENDER_XFR.CAMPAIGN_PAUSED"))
+                        b.press("SPG_BLP_XFR.Resume_PB")
+                    self.assertTrue(run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 400))
+                    self.assertEqual(b.g("BLENDER_XFR.CAMPAIGN_INDEX"), 1, "exactly one history commit")
+                    self.assertLessEqual(b.g("BLENDER_XFR.SCH01_CONVEY_COUNT"), 1, "no duplicate accounting")
+                    self.assertEqual((b.g("BLENDER_XFR.ACTIVE_CONVEY_HOPPER"), b.g("BLENDER_XFR.ACTIVE_REFILL_SOURCE"), b.g("SPG_BLP_XFR.Enabled")), (0, 0, 0))
+                    rec = "BLENDER_XFR.CAMPAIGN_HISTORY[0]"
+                    if action == "pause":
+                        self.assertAlmostEqual(b.g(rec + ".CAMPAIGN_WEIGHT"), 199.5, places=1)
+                        self.assertEqual(b.g(rec + ".COMPLETED_SUCCESSFULLY"), 1)
+                    else:
+                        self.assertEqual((b.g(rec + ".COMPLETED_SUCCESSFULLY"), b.g(rec + ".ABORT_REASON")), (0, 1))
+                    invariants(self, b)
+
+    def test_one_bag_spans_multiple_hopper_fills(self):
+        b = Bench(dt_ms=100)
+        b.start_sim_session(bag_mass=700.0)
+        r = b.run_campaign(1, True, False, 1)
+        self.assertEqual((r["sch01_conveys"], r["bags_completed"], r["history_commits"]), (2, 1, 1))
+        self.assertAlmostEqual(r["campaign_weight"], 700.0, places=1)
+        invariants(self, b)
+
+    def test_route_confirmation_invalidated_by_any_route_change(self):
+        b = Bench(dt_ms=100)
+        b.start_sim_session()
+        for tag, val in (("BLENDER_XFR.BLENDER_CONFIG", 1), ("BLENDER_XFR.SCH01_SELECTED", 1), ("BLENDER_XFR.BBU_BAGS_REQUESTED", 1)):
+            b.set(tag, val)
+        b.scan(2)
+        b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
+        b.scan(2)
+        self.assertTrue(b.g("BLENDER_XFR.CONFIG_VALID"))
+        for change in (("BLENDER_XFR.SCH02_SELECTED", 1), ("BLENDER_XFR.BLENDER_CONFIG", 2)):
+            with self.subTest(change=change):
+                b.set(*change)
+                b.scan(2)
+                self.assertFalse(b.g("BLENDER_XFR.HOSE_LINEUP_CONFIRMED"))
+                self.assertFalse(b.g("BLENDER_XFR.CONFIG_VALID"))
+                b.set(change[0], 0 if change[0].endswith("SELECTED") else 1)
+                b.scan(2)
+                b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
+                b.scan(2)
+
+    def test_bgd_load_is_distinct_from_bbu_bag(self):
+        b = Bench(dt_ms=100)
+        b.start_sim_session()
+        b.set("SIM_ACTIVE_CASE.BGD_Load_Mass", 200.0)
+        for tag, val in (("BLENDER_XFR.BLENDER_CONFIG", 1), ("BLENDER_XFR.SCH01_SELECTED", 0), ("BLENDER_XFR.SCH02_SELECTED", 1),
+                         ("BLENDER_XFR.BAG_DUMP_SELECTED", 1), ("BLENDER_XFR.BGD_LOADS_REQUESTED", 1), ("BLENDER_XFR.BBU_BAGS_REQUESTED", 0)):
+            b.set(tag, val)
+        b.scan(2)
+        b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
+        b.scan(2)
+        b.press("SPG_BLP_XFR.Start_PB")
+        b.scan(5)
+        b.press("SIM_HMI_LOAD_BGD_PB")
+        self.assertTrue(until(b, lambda e: e.g("BLENDER_XFR.BGD_WT_STABLE_TMR.DN") and e.g("BLENDER_XFR.BGD01_WEIGHT") >= e.g("BLENDER_XFR.BGD_MIN_LOAD_WT_SP"), 30))
+        b.press("BLENDER_XFR.BGD_LOAD_READY_PB")
+        self.assertTrue(b.g("BLENDER_XFR.BGD_LOAD_ACTIVE"))
+        self.assertTrue(until(b, lambda e: not e.g("BLENDER_XFR.ENABLED") and e.scans > 100, 400))
+        self.assertEqual((b.g("BLENDER_XFR.BGD_LOADS_COMPLETED"), b.g("BLENDER_XFR.BBU_BAGS_COMPLETED"), b.g("BLENDER_XFR.SCH02_CONVEY_COUNT")), (1, 0, 1))
+        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 199.5, places=1)
+        self.assertAlmostEqual(b.g("BLENDER_XFR.BGD_CAMPAIGN_WT"), 200.0, places=1)
+        invariants(self, b)
+
+
+@unittest.skipIf(SKIP, "emulation skipped")
+class SimIsolation(unittest.TestCase):
+    def test_outputs_follow_commands_only_when_sim_is_off(self):
+        """Non-vacuous isolation check: the same manual command energizes a real point with SIM off and not with SIM on."""
+        results = {}
+        for sim in (0, 1):
+            b = Bench(dt_ms=100)
+            b.scan(3)
+            b.set("SIM_ENABLED", sim)
+            b.set("X01SCH03.Manual_PB", 1)
+            b.scan(5)
+            results[sim] = (b.g("X01SCH03_FYO.MO"), b.g("Local:6:O.Pt02.Data"))
+        self.assertEqual(results[0], (1, 1))
+        self.assertEqual(results[1], (1, 0))
+
+    def test_no_temporary_test_bit_forces_live_blower_feedback(self):
+        b = Bench(dt_ms=100)
+        b.scan(3)
+        b.set("TEST_DINT", 1 << 10)
+        b.scan(5)
+        self.assertFalse(b.g("X01BLP01_MCY.MI"))
+
+    def test_first_scan_clears_sim_enable(self):
+        b = Bench(dt_ms=100)
+        b.scan(2)
+        b.set("SIM_ENABLED")
+        b.v["s:fs"] = 1
+        b.scan(1)
+        self.assertFalse(b.g("SIM_ENABLED"))
+
+
+@unittest.skipIf(SKIP, "emulation skipped")
+class BypassFuzz(unittest.TestCase):
+    def test_random_operator_and_fault_sequences_hold_invariants(self):
+        from adjuvants_scenarios import bypass_fuzz
+        for seed in (1, 2, 3):
+            with self.subTest(seed=seed):
+                result = bypass_fuzz(seed)
+                self.assertEqual(result["problems"], [], result["log_tail"])
+                self.assertTrue(result["recovered"], result)
 
 
 if __name__ == "__main__":

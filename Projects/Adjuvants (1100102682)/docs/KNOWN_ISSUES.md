@@ -1,5 +1,22 @@
 # Known Issues / Review Queue
 
+## 2026-09-30 baseline release candidate status
+
+Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architecture; the 2026-09-30 candidate has static and offline-emulation evidence for them (see `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` and `tests/TEST_MATRIX.md`) but **none is closed until Studio import/verify and bench/field tests are done**. Bypass (item 12) is now implemented. Open items after this revision:
+
+| ID | Item | Type |
+|---|---|---|
+| F1 | Hopper inlet valve open during same-hopper convey (`Valves` r2 lineup proof relaxed only in bypass phases 2 and 3) | FIELD |
+| F2 | `X01SCH06_ZSC.MI` installed proof and polarity | FIELD |
+| F3 | BGD01 load-cell communication fault gating `WEIGHTS_VALID` | FIELD |
+| F4 | Bypass thresholds `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` | PROCESS |
+| W1 | Wet CIP confirmation is not bound to its own circuit selection (relies on campaign or dry-CIP confirmation) | DESIGN, preserved |
+| S1 | Studio import/verify, structural download (history 100, `SPG_BYPASS_CONTROL`), Weintek bindings | STUDIO/HMI |
+| Q1 | `ONS` storage on the HMI history inc/dec tags | preserved quirk |
+| Q2 | `Mode_Selected` left on blocks campaigns and CIP while idle | operator note |
+
+No software defect is known in the candidate. Purge-only mode remains deferred.
+
 ## 2026-09-29 implementation status
 
 The engineer has resolved the former open questions about installed hose and BBU bag/door switches (none), complete-route HMI confirmation, BAG LOADED/EMPTY behavior, blower-off Pause, conditional-purge Abort, fixed `HA_SP` airlock frequency, 100-record history target, and HMI-driven SIM. The edited current L5X implements the ladder/tag changes recorded in `IMPLEMENTATION_PROGRESS_2026-09-29.md`; do not read the older question wording below as still undecided. The 100-record history and bypass UDT remain a combined **pending offline package**. Studio import/verify, six-route and dual-hopper dynamic tests, field proof of `X01SCH06_ZSC.MI`, and Weintek binding remain open validation items. A separate purge-only mode is deferred; existing `CIP_DRY` already provides selected timed airflow but follows a CIP route/proof/acknowledgment sequence.

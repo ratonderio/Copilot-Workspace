@@ -175,6 +175,20 @@ The exact bag/load completion semantics must be reconstructed from the restored/
 
 ## Direct dump / bypass
 
+**Implemented 2026-09-30 (`MainProgram/BYPASS_XFR`); not yet run on a controller.**
+
+1. Operator selects bypass mode, source hopper (1 BBU01/SCH01, 2 BBU02/SCH02) and destination (1 BDR01, 2 BDR02). PLC grants the mode only when the campaign and both CIP modes are idle.
+2. Operator confirms the hose route (no hose switches installed) and presses Start. Start needs a valid route, nonzero coherent setpoints, weights valid, vessels closed, no convey fault and SPG idle.
+3. Phase 1: bypass calls the lane and enables SPG. SPG positions route valves, starts the blower and establishes airflow. No feed yet.
+4. Phase 2: when SPG is in convey state 4, BBU feed runs through the existing refill devices. High hopper level holds feed (convey continues); feed resumes below `High_Resume_Weight_SP`.
+5. End: feed stops, convey continues until the hopper is at or below `Line_Clear_Weight_SP` for the weight stability time, then the call drops, SPG purges, and bypass releases with `Complete` set. Timeout goes to recovery (`Fault_Reason` 3).
+6. Pause: feed, blower, fan and airlocks stop; ownership kept. Resume requalifies route, valves and airflow. Abort: feed off, fault-aware purge, release with `Complete` clear; ignored during purge.
+7. Faults, Stop or sequence reset and power-up leave `Recovery_Required` set (material may remain); bypass never resumes by itself.
+
+Bypass never changes campaign weight, bag counts, convey counts, campaign index or history. State model, scan rules and as-built notes: `BYPASS_DESIGN_2026-09-30.md`.
+
+### Earlier requirement statement (kept for traceability)
+
 The direct dump-to-blender path is a distinct operating function intended to move material onward without normal scale-hopper weighing/accounting.
 
 It must:

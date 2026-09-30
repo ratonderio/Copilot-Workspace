@@ -56949,7 +56949,7 @@ The state machine will loop to this state for each piece of equipment in the CIP
 <![CDATA[Purge finished: release ownership and report Complete. No counted-campaign tag is written.]]>
 </Comment>
 <Text>
-<![CDATA[EQ(BYPASS.Phase_Scan,4)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Complete) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ];]]>
+<![CDATA[EQ(BYPASS.Phase_Scan,4)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Complete) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ,CLR(BYPASS.Fault_Reason) ];]]>
 </Text>
 </Rung>
 <Rung Number="25" Type="N">
@@ -56957,7 +56957,7 @@ The state machine will loop to this state for each piece of equipment in the CIP
 <![CDATA[Abort purge finished: release ownership. Complete stays false for an abort.]]>
 </Comment>
 <Text>
-<![CDATA[EQ(BYPASS.Phase_Scan,8)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ];]]>
+<![CDATA[EQ(BYPASS.Phase_Scan,8)XIC(BYPASS.Purge_Seen)[XIC(SPG_BLP_XFR.STATES.0) ,XIC(SPG_BLP_XFR.STATES.1) ]XIO(SPG_BLP_XFR.TRANS.10)[MOVE(0,BYPASS.Phase) ,OTL(BYPASS.Purge_Complete) ,OTU(BYPASS.Recovery_Required) ,OTU(BYPASS.End_Pending) ,OTU(BYPASS.Abort_Pending) ,OTU(BYPASS.Hose_Confirmed) ,OTU(BYPASS.High_Level_Feed_Hold) ,OTU(BYPASS.Purge_Seen) ,CLR(BYPASS.Fault_Reason) ];]]>
 </Text>
 </Rung>
 <Rung Number="26" Type="N">

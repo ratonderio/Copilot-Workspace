@@ -1,6 +1,6 @@
 # Direct Discharge Bypass: implementation design (2026-09-30)
 
-**Status: DESIGN ONLY. Nothing in this document has been applied to `Adjuvants_current.L5X`.** It turns the contract in `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` into a rung-level change list, derived from a full read of the 2026-09-29 candidate. It supersedes that package only where it says so explicitly (section 9).
+**Status: APPLIED (Phase 3, 2026-09-30). The as-built deviations are listed in section 10; where they differ from sections 2 to 9, section 10 governs.** It turns the contract in `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` into a rung-level change list, derived from a full read of the 2026-09-29 candidate. It supersedes that package only where it says so explicitly (section 9).
 
 Governing decisions (from the engineer, not reopened here): `SPG_BLP_XFR` stays the only blower/convey owner; bypass uses the existing physical lane (BBU01 to SCH01 or BBU02 to SCH02, to BDR01 or BDR02); BGD is not part of bypass; bypass never touches counted-campaign accounting or history; Pause and Abort follow the 2026-09-29 semantics.
 
@@ -98,3 +98,26 @@ Numeric `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP`
 ## 9. Differences from the 2026-09-29 offline package
 
 `Resume_Phase`, `Convey_*`, `Feed_Cmd`, `Setpoints_Valid`, `Ready`, `Recovery_Required`, `Purge_Seen`, `Hold_Count` and two timers are added to the UDT; `CONVEY_LANE*_CALL` and `OP_PAUSED` are added as controller tags; `OPERATION_MODE` is display-only.
+
+## 10. As-built notes (2026-09-30)
+
+What changed between this design and the applied logic, in the order a reader is likely to trip over them:
+
+| Design said | As built | Why |
+|---|---|---|
+| `Resume_Phase` member | Removed. Resume goes to phase 1 (or 8 when `Abort_Pending`) and `Purge_Seen` is cleared | A stored resume phase is a second state; requalifying from phase 1 is the safer single path |
+| Phase written by a MOVE chain guarded on `Phase` | `Phase_Scan` snapshot is taken at scan start and every transition tests it; later rungs win | Guarantees one transition per scan without depending on rung order |
+| `Mode_Selected` alone excludes other modes | PLC-owned `Mode_Granted` (only while campaign and both CIP modes idle) does the excluding | HMI cannot take the system by merely writing a bit |
+| `Convey_*` only | `Convey_Call`, `Convey_Enable`, `Feed_Permission`, `Feed_Cmd`, `Purge_Active`, `Purge_Seen`, `Purge_Complete`, `Line_Clear` added; timers `Line_Clear_TMR`, `Line_Clear_Timeout_TMR` | See `SPG_BYPASS_CONTROL` in `Adjuvants_current_datatypes.md` |
+| No power-up rule | Rung 0 resets phase and flags on `S:FS`; `Recovery_Required` is set if bypass was active | Bypass never resumes after a power cycle |
+| Line-clear via weight only | Also `XIO(BYPASS.Line_Clear_TMR.EN)` in `SPG_BLP_XFR` r29 (B1) so an emptied hopper cannot trip the no-weight monitor during End | Found by emulation |
+| Fault during abort purge | Fault rung clears `Purge_Seen`; Resume clears `Purge_Seen` and `Fault_Reason` (B3) so the purge must run again | A clean abort is never reported without a purge |
+| Clean release | End purge (r24) and abort purge (r25) also `CLR(BYPASS.Fault_Reason)` (B4) | Stale fault code on the HMI |
+| Abort during phase 4 | Ignored (purge always finishes). Abort with no valid route goes to recovery with `Fault_Reason` 4 | Decided during build |
+| `UTILITY` r28 NOP writer | `CONVEY_CONFIG` follows `BYPASS.Route_Config` while `BYPASS.Active` | As designed |
+| `BLENDER_XFR` r137 | Also clears bag/load lifecycle flags at campaign end | Prevents stale lifecycle state leaking into the next mode |
+| Lane/pause tags in `UTILITY` | Appended at `BLENDER_XFR` r162 to r164 | Kept `UTILITY` numbering stable; still one OTE each |
+
+Fault codes: 1 SPG fault, 2 Stop or sequence reset, 3 line-clear timeout, 4 abort without a valid route. Wait codes are in `BYPASS_XFR` r46 to r61.
+
+The inlet-valve lineup question (section 4, `Valves` r2) remains FIELD VERIFICATION REQUIRED.

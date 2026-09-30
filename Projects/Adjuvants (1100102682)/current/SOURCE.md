@@ -6,6 +6,10 @@ The files in this directory are the authoritative repository **working PLC repre
 
 They are not automatically authoritative for intended behavior. Intended behavior is defined by the current project decision and sequence documentation.
 
+## 2026-09-30 baseline release candidate
+
+The working L5X now includes the Phase 1 repairs, 100-record history, `BYPASS_XFR` and bypass-aware SIM. It is still a repository working representation: not imported or verified in Studio 5000, not downloaded. SHA-256 and change summary: `../docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`. Edits were made by scripts in `tools/adjuvants_changes/` through `tools/l5x_patch.py`, then the four companion files were regenerated with `tools/regen_adjuvants_exports.py`.
+
 ## Promoted source
 
 Working source: `Adjuvants_current.L5X`, based on the export made 2026-09-29 12:12:17 by Studio 5000 revision 37.00 and surgically edited afterward. Its synchronized companions are:

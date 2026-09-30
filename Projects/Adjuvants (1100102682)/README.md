@@ -4,7 +4,7 @@ This folder is the AI/Git working context for the Adjuvants controls project.
 
 ## Current source
 
-`current/` contains the single repository PLC working representation. The 2026-09-29 L5X is an **engineering candidate**; its edits are not yet Studio-verified or downloaded to the controller.
+`current/` contains the single repository PLC working representation. It is the **2026-09-30 baseline release candidate** (repairs, history 100, Direct Discharge Bypass, bypass-aware SIM); it is not yet Studio-verified or downloaded to the controller. Start with `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
 
 Current files:
 

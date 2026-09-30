@@ -16,4 +16,32 @@
 | A012 | Stop | Stop during convey | Convey active | Press Stop | Convey/purge/campaign behavior matches documented semantics | Not Run | |
 | A013 | Accounting | Bag/load count normal cycle | Dry-run accounting test configured | Simulate required material events | Counts change exactly once per defined event | Not Run | Definition must be finalized |
 | A014 | Accounting | No duplicate count on state re-entry | Relevant bag/load active | Stop/resume or re-enter state | No duplicate completion count | Not Run | |
-| A015 | Bypass | Dump-to-blender | Bypass operation enabled | Run bypass | Material path operates without normal weighed campaign accounting | Not Run | |
+| A015 | Bypass | Dump-to-blender | Bypass operation enabled | Run bypass | Material path operates without normal weighed campaign accounting | Not Run | Offline emulation: pass (see section below). Controller/field: Not Run |
+
+## How to read Status
+
+`Not Run` means not run on a controller, in Studio or in the field. Nothing in this table has been run there. The second table records the **offline scan emulation** and static checks (`tools/plc_scan_emulator.py`, `tests/`), which interpret the ladder text; they are an engineering aid and do not satisfy the Not Run rows above.
+
+## Offline results for the 2026-09-30 baseline release candidate
+
+Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 78 tests, OK. L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
+
+| ID | Area | Scenario | Offline evidence | Offline result | Controller / field |
+|---|---|---|---|---|---|
+| B001 | Regression | Six normal routes (SCH01, SCH02, both; BDR01, BDR02) complete, one history commit each | `NormalCampaignRegression` | Pass; trace identical to pre-bypass golden trace | Not Run |
+| B002 | Regression | Pause/abort in refill, convey, short states; account once; owner released | `NormalPauseAbort`, `NormalLifecycle` | Pass | Not Run |
+| B003 | History | 100-record wrap; view index clamp | `HistoryDepth` | Pass | Not Run |
+| B004 | Bypass | Four lane/destination combinations: right route valve, one lane, no output in SIM, accounting untouched | `BypassLaneCombinations` | Pass | Not Run |
+| B005 | Bypass | Downstream established before feed; high hold/resume; End order; Pause/Resume; Stop; power-up | `BypassBehaviour` | Pass | Not Run |
+| B006 | Bypass | Abort from phases 1, 2, 3, 6, 7; ignored in purge; one purge; never re-feeds; fault during abort purge re-purges | `BypassBehaviour` | Pass | Not Run |
+| B007 | Bypass | Faults (blower feedback, dust fan, pressure LOLO, dust high, high pressure, no weight change, line-clear timeout) | `BypassBehaviour` | Pass | Not Run |
+| B008 | Bypass | Unset setpoints or unconfirmed route block Start | `BypassBehaviour` | Pass | Not Run |
+| B009 | Exclusion | Bypass vs campaign vs wet/dry CIP in both directions | `ModeExclusion`, `test_adjuvants_bypass_static.py` | Pass | Not Run |
+| B010 | CIP | Wet and dry, every circuit and all circuits | `CipRegression` | Pass | Not Run |
+| B011 | SIM | Outputs follow commands only with SIM off; first scan clears SIM; no test bit forces blower feedback | `SimIsolation` | Pass | Not Run |
+| B012 | Stress | Random presses and faults, per-scan invariants, recovery procedure reaches idle | `BypassFuzz` (3 seeds; 20 run in development) | Pass | Not Run |
+| B013 | Static | Single writers, no accounting writers in bypass, sync of dump and L5X | `test_adjuvants_bypass_static.py`, `verify_adjuvants_implementation.py` | Pass | n/a |
+| F001 | Field | Hopper inlet valve open during same-hopper convey | none | n/a | Not Run (blocker for bypass with material) |
+| F002 | Field | `X01SCH06_ZSC.MI` proof and polarity | none | n/a | Not Run |
+| F003 | Field | Bypass thresholds entered and proven against process | none | n/a | Not Run |
+| F004 | Studio | Import, Verify, structural download, Weintek bindings | none | n/a | Not Run |

@@ -1,6 +1,8 @@
 # Combined offline change package — history 100 and bypass data
 
-**Status:** Prepared; not applied to the current L5X. Stage this as one Studio 5000 offline datatype/tag change with the future bypass sequence, then validate before download. The current export still has 30 history records and no active bypass mode. The new `BBU2_Bag_Empty`, dry-CIP confirmation and Abort purge status controller tags in the current engineering candidate also require coordinated deployment.
+**Status (updated 2026-09-30): APPLIED to the working L5X.** History is 100 records and the bypass UDT, `BYPASS` tag and sequence are in place; `BYPASS_DESIGN_2026-09-30.md` section 10 lists where the as-built data differs from the minimum contract below (extra UDT members). The download is still a Studio-side structural change: existing 30 history records are not migrated. Historical text follows.
+
+**Original status:** Prepared; not applied to the current L5X. Stage this as one Studio 5000 offline datatype/tag change with the future bypass sequence, then validate before download. The current export still has 30 history records and no active bypass mode. The new `BBU2_Bag_Empty`, dry-CIP confirmation and Abort purge status controller tags in the current engineering candidate also require coordinated deployment.
 
 ## 1. History expansion: exact source changes
 

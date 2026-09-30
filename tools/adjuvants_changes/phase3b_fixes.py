@@ -6,6 +6,7 @@ B1  End with the hopper already at/below the clear weight: nothing is left to co
 
 B2  Power-up reset of bypass ownership (first scan).
 B3  Fault during abort purge must not leave Purge_Seen set; Resume clears Fault_Reason.
+B4  Clean release clears Fault_Reason.
 """
 import sys
 from pathlib import Path
@@ -33,6 +34,11 @@ n = find_rung("BYPASS_XFR", "XIC(BYPASS.Resume_PB)XIC(BYPASS.Route_Valid)")
 P.edit_rung(MP, "BYPASS_XFR", n, "]OTU(BYPASS.Recovery_Required);", "]OTU(BYPASS.Recovery_Required)OTU(BYPASS.Purge_Seen)CLR(BYPASS.Fault_Reason);")
 n = find_rung("BYPASS_XFR", "MOVE(1,BYPASS.Fault_Reason)")
 P.edit_rung(MP, "BYPASS_XFR", n, ",OTU(BYPASS.Purge_Complete) ];", ",OTU(BYPASS.Purge_Complete) ,OTU(BYPASS.Purge_Seen) ];")
+
+# B4  A clean release (End purge or abort purge) must not leave an earlier fault code on the HMI.
+for marker in ("EQ(BYPASS.Phase_Scan,4)XIC(BYPASS.Purge_Seen)", "EQ(BYPASS.Phase_Scan,8)XIC(BYPASS.Purge_Seen)"):
+    n = find_rung("BYPASS_XFR", marker)
+    P.edit_rung(MP, "BYPASS_XFR", n, ",OTU(BYPASS.Purge_Seen) ];", ",OTU(BYPASS.Purge_Seen) ,CLR(BYPASS.Fault_Reason) ];")
 
 # B2  Power-up: bypass state is retentive but SPG/BLENDER reset on the first scan. Reset bypass too; if it was active,
 #     flag recovery (material may remain). Inserted as rung 0 so the phase snapshot sees the reset.

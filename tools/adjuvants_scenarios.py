@@ -242,3 +242,101 @@ def cip_run(b: Bench, kind: str, include: tuple[str, ...], all_circuits: bool = 
     return {"available": available, "states": states_seen, "circuits": circuits_seen, "finished": bits(b.g(f"{cip}.STATES")) == (0,),
             "fault": int(b.g(f"{cip}.Fault_Code")), "drains_open_during_wash": drains_open_during_wash,
             "enable": int(b.g(f"{cip}.Enable")), "done": {c: int(b.g(f"{cip}.{c.replace('_Include', '_Done')}")) for c in CIRCUITS}}
+
+
+# -------------------------------------------------------------------- fuzz
+def bypass_fuzz(seed: int, events: int = 60, spacing_s: float = 6.0) -> dict:
+    """Random HMI presses and engineering faults against the bypass; checks invariants on every scan.
+
+    Returns violation descriptions (empty = none) and whether the documented recovery procedure reached idle.
+    """
+    import random
+
+    rnd = random.Random(seed)
+    b = Bench(dt_ms=100)
+    b.start_sim_session(bag_mass=400.0)
+    b.set("SIM_PLANT.Hopper_High_SP", 120.0)
+    b.set("BYPASS.High_Resume_Weight_SP", 70.0)
+    src, dst = rnd.choice([(1, 1), (2, 1), (1, 2), (2, 2)])
+    b.set("BYPASS.Mode_Selected")
+    b.set("BYPASS.Source_Hopper", src)
+    b.set("BYPASS.Destination", dst)
+    b.scan(5)
+    acct0 = {t: b.g(t) for t in ("BLENDER_XFR.CAMPAIGN_WEIGHT", "BLENDER_XFR.BBU_BAGS_COMPLETED", "BLENDER_XFR.SCH01_CONVEY_COUNT", "BLENDER_XFR.SCH02_CONVEY_COUNT",
+                                 "BLENDER_XFR.CAMPAIGN_INDEX", "BLENDER_XFR.STATES", "BLENDER_XFR.ACTIVE_CONVEY_HOPPER")}
+    problems: list[str] = []
+    log: list[str] = []
+
+    def check():
+        phase = int(b.g("BYPASS.Phase"))
+        spg = bits(b.g("SPG_BLP_XFR.STATES"))
+        # Scan order (BYPASS_XFR before SPG_BLP_XFR) allows the feed command to lag an SPG state change by one scan; a violation must persist.
+        bad_feed = b.g("BYPASS.Feed_Cmd") and not (phase == 2 and spg == (4,) and not b.g("SPG_BLP_XFR.Paused") and not b.g("BYPASS.High_Level_Feed_Hold"))
+        check.bad_feed = (getattr(check, "bad_feed", 0) + 1) if bad_feed else 0
+        if check.bad_feed == 3:
+            problems.append(f"feed outside run for 3 scans: phase={phase} spg={spg} t={b.scans / 10:.1f}")
+        if (b.g("BLENDER_XFR.SCH01_REFILL") or b.g("BLENDER_XFR.SCH02_REFILL")) and not (b.g("BYPASS.Feed_Cmd") or b.g("BLENDER_XFR.ENABLED")):
+            problems.append(f"refill without a feed command t={b.scans / 10:.1f}")
+        if phase in (6, 7) and (b.g("X01BLP01_M.MO") or b.g("X01ALK03_VFD.M.MO") or b.g("X01ALK04_VFD.M.MO")) and b.scans % 1 == 0:
+            paused_for = getattr(check, "paused_since", None)
+            if paused_for is None:
+                check.paused_since = b.scans
+            elif b.scans - paused_for > 3:
+                problems.append(f"equipment running while paused/recovery t={b.scans / 10:.1f}")
+        else:
+            check.paused_since = None
+        if phase == 0 and (b.g("BYPASS.Convey_Enable") or b.g("BYPASS.Feed_Cmd")):
+            problems.append(f"idle but requesting equipment t={b.scans / 10:.1f}")
+        if b.g("SPG_BLP_XFR.Enabled") and phase == 0 and b.scans % 5 == 0 and b.g("BYPASS.Convey_Enable") == 0 and getattr(check, "enabled_idle", 0) > 5:
+            problems.append("SPG enabled while bypass idle")
+
+    actions = [
+        ("BYPASS.Hose_Confirm_PB", 3), ("BYPASS.Start_PB", 6), ("BYPASS.End_PB", 2), ("BYPASS.Pause_PB", 2), ("BYPASS.Resume_PB", 3),
+        ("BYPASS.Abort_PB", 2), ("SPG_BLP_XFR.Stop_PB", 0.5), ("fault", 2), ("clearfault", 2), ("alarmreset", 2), ("reload", 1), ("wait", 3),
+    ]
+    names = [a for a, w in actions for _ in range(int(max(1, w * 2)))]
+    check.paused_since = None
+    for _ in range(events):
+        a = rnd.choice(names)
+        log.append(f"{b.scans / 10:.0f}s {a} ph={int(b.g('BYPASS.Phase'))}")
+        if a == "fault":
+            b.set("SIM_PLANT.Forced_Faults", 1 << rnd.choice([2, 3, 4, 5, 6, 9]))
+        elif a == "clearfault":
+            b.set("SIM_PLANT.Forced_Faults", 0)
+        elif a == "alarmreset":
+            b.set("SPG_BLP_XFR.Alarm_Reset_PB", 1)
+        elif a == "reload":
+            b.set("SIM_HMI_BYPASS_BAG_PB", 1)
+        elif a != "wait":
+            b.set(a, 1)
+        for _ in range(int(spacing_s * rnd.random() * 10) + 3):
+            b.scan()
+            check()
+        b.set("SPG_BLP_XFR.Alarm_Reset_PB", 0)
+    # documented recovery procedure: clear faults, reset alarms, Resume while paused/recovery, End while running
+    recovered = False
+    b.set("SIM_PLANT.Forced_Faults", 0)
+    for step in range(120):
+        phase = int(b.g("BYPASS.Phase"))
+        if phase == 0:
+            recovered = True
+            break
+        if phase in (6, 7):
+            b.set("SPG_BLP_XFR.Alarm_Reset_PB", 1)
+            b.scan(5)
+            b.set("SPG_BLP_XFR.Alarm_Reset_PB", 0)
+            b.scan(10)
+            b.set("BYPASS.Resume_PB", 1)
+        elif phase in (1, 2, 3):
+            b.set("BYPASS.End_PB", 1)
+        for _ in range(50):
+            b.scan()
+            check()
+    acct1 = {t: b.g(t) for t in acct0}
+    if acct1 != acct0:
+        problems.append(f"accounting changed {acct0} -> {acct1}")
+    if b.out_violations:
+        problems.append(f"physical outputs energized in {b.out_violations} scans")
+    if b.owner_overlap or b.two_lane_scans:
+        problems.append(f"ownership overlap {b.owner_overlap} / two lanes {b.two_lane_scans}")
+    return {"seed": seed, "problems": problems[:8], "recovered": recovered, "final_phase": int(b.g("BYPASS.Phase")), "log_tail": log[-6:]}
