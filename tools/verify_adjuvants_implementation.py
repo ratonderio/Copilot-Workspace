@@ -12,7 +12,7 @@ from plc_helper.neutral_text import parse_rung  # noqa: E402
 from plc_helper.backends.extracted import load  # noqa: E402
 from plc_helper.analysis import build_references  # noqa: E402
 
-current = ROOT / "projects/Adjuvants (1100102682)/current"
+current = ROOT / "Projects/Adjuvants (1100102682)/current"
 tree = ET.parse(current / "Adjuvants_current.L5X")
 logic = (current / "Adjuvants_current_logic.md").read_text(encoding="utf-8")
 

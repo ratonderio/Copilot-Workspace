@@ -9,7 +9,7 @@ from plc_helper.analysis import build_references, query_references
 from plc_helper.backends.extracted import load
 
 
-PROJECT = Path(__file__).resolve().parents[1] / "projects" / "Adjuvants (1100102682)"
+PROJECT = Path(__file__).resolve().parents[1] / "Projects" / "Adjuvants (1100102682)"
 
 
 @unittest.skipUnless((PROJECT / "current" / "Adjuvants_current_index.md").is_file(), "Promoted source unavailable")
