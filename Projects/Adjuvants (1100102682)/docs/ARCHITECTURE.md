@@ -1,5 +1,9 @@
 # Architecture
 
+## Bypass (2026-09-30)
+
+`BYPASS_XFR` is a fourth requester of the shared convey resource alongside the campaign and the two CIP modes. It produces intent bits (`Convey_Call`, `Convey_Enable`, `Feed_Cmd`, `Abort_Pending`) and never drives hardware. Consumers read lane tags (`CONVEY_LANE1_CALL`, `CONVEY_LANE2_CALL`, built in `BLENDER_XFR` r162 to r163) and `OP_PAUSED` instead of reading campaign states directly, so campaign and bypass look identical to devices. Every physical output, `X01BLP01_M`, `X01FAN01_M`, `SPG_BLP_XFR.STATES` and `SPG_BLP_XFR.Enabled` keeps a single writer. Scan order: `aa_SIM_TEST_PRE`, `BYPASS_XFR`, `UTILITY`, `BLENDER_XFR`, `SPG_BLP_XFR`, `SPG_CIP`. `OPERATION_MODE` is display only; interlocks use the source bits.
+
 ## Current implementation boundary (2026-09-29)
 
 `BLENDER_XFR` owns the counted campaign, source budget, next-hopper scheduler, weighed delivery and history commit. `SPG_BLP_XFR` alone owns one physical convey/purge cycle through the shared blower. `UTILITY` resolves `CONVEY_CONFIG` for the selected destination and hopper set. With no installed hose switches, an HMI operator confirmation of that complete configuration is the route permissive. The existing `HOSE_SWITCHES_INSTALLED` selector retains a future physical-proof path.

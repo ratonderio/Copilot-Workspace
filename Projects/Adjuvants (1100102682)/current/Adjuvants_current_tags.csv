@@ -14,7 +14,7 @@ ab_STATE_PLACE_HOLDER,controller,Base,BOOL,,,
 ALK_ZS_INSTALLED,controller,Base,BOOL,,,
 all_to_auto,controller,Base,BOOL,,,
 all_to_manual,controller,Base,BOOL,,,
-ABORT_PURGE_COMPLETE,controller,Base,BOOL,,,"Abort convey-line purge completed; retained until campaign reset"
+ABORT_PURGE_COMPLETE,controller,Base,BOOL,,,Abort convey-line purge completed; retained until campaign reset
 BBU1_Bag_Empty,controller,Base,BOOL,,,"Opperator
 Pushed HMI
 PB to indicate Bag is Empty"
@@ -40,10 +40,10 @@ CIP_BDR01_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_BDR02_VESSEL_OPEN,controller,Base,BOOL,,,
 CIP_DRY,controller,Base,SPG_CIP,,,
 CIP_DRY_VALVE_PROOF_LOST,controller,Base,BOOL,,,
-CIP_DRY_HOSE_CONFIRM_PB,controller,Base,BOOL,,,"Operator confirms the selected dry-CIP hose lineup; self-clears"
-CIP_DRY_HOSE_CONFIRMED,controller,Base,BOOL,,,"Selected dry-CIP hose lineup confirmed"
+CIP_DRY_HOSE_CONFIRM_PB,controller,Base,BOOL,,,Operator confirms the selected dry-CIP hose lineup; self-clears
+CIP_DRY_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confirmed
 CIP_DRY_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
-CIP_DRY_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,"Dry-CIP circuit bitmask accepted by operator"
+CIP_DRY_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Dry-CIP circuit bitmask accepted by operator
 CIP_MODE,controller,Base,SPG_CIP,,,
 CIP_MODE_VALVE_PROOF_LOST,controller,Base,BOOL,,,
 CIP_VESSELS_CLOSED_OK,controller,Base,BOOL,,,
@@ -282,6 +282,12 @@ X02VLV04_FYO,controller,Base,SPG_DO,,,SYSTEM 02 PROFILE DUST COLLECTION BUTTERFL
 X02VLV04_ZSC,controller,Base,SPG_DI,,,SYSTEM 02 PROFILE DUST COLLECTION BUTTERFLY VALVE Closed Proof Sw
 X02VLV04_ZSO,controller,Base,SPG_DI,,,SYSTEM 02 PROFILE DUST COLLECTION BUTTERFLY VALVE Open Proof Sw
 ZZ_ALARM_INDICATION,controller,Base,SPG_ALARM_HOA_RESET_ACK,,,
+BYPASS,controller,Base,SPG_BYPASS_CONTROL,,,"Direct Discharge Bypass. HMI writes Mode_Selected, Source_Hopper, Destination, setpoints and momentary commands; everything else is PLC-owned (BYPASS_XFR)."
+OPERATION_MODE,controller,Base,DINT,,,"PLC-owned display value: 0 idle, 1 counted campaign, 2 bypass, 3 wet CIP, 4 dry CIP. Interlocks use the source bits, not this tag."
+CONVEY_LANE1_CALL,controller,Base,BOOL,,,SCH01 lane is in a convey state (counted campaign BLENDER state 3 or bypass lane 1). Single writer: UTILITY.
+CONVEY_LANE2_CALL,controller,Base,BOOL,,,SCH02 lane is in a convey state (counted campaign BLENDER state 4 or bypass lane 2). Single writer: UTILITY.
+OP_PAUSED,controller,Base,BOOL,,,Counted campaign or bypass is paused. Single writer: UTILITY.
+SIM_HMI_BYPASS_BAG_PB,controller,Base,BOOL,,,HMI SIM session: reload the simulated bypass source bag mass. Self-clears.
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).

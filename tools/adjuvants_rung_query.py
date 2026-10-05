@@ -6,7 +6,7 @@ import re
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "projects/Adjuvants (1100102682)/current/Adjuvants_current_logic.md"
+SOURCE = ROOT / "Projects/Adjuvants (1100102682)/current/Adjuvants_current_logic.md"
 
 
 def main():

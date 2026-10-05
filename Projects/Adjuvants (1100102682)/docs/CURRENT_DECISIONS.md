@@ -176,3 +176,18 @@ Pause stops upstream feed and the blower, retains campaign configuration, source
 Normal transfer airlocks run at their adjustable VFD `HA_SP` frequency. Obsolete target-pressure/deadband calculations must not block transfer; high-pressure recovery stays. Target campaign history depth is 100 records, grouped with bypass structural changes for one offline package where practical. HMI-driven SIM runs the real production sequence with simulated plant feedback and isolated physical outputs. A separate purge-only mode is deferred; review `CIP_DRY` first.
 
 The current customer sequence defines SCH01 initial priority if both hoppers are ready. After a transfer, wait for the expected alternate when it still has work but is not ready; continue on the remaining hopper when the other has no work. Opposite-hopper refill may overlap convey, while a normal same-hopper refill may not.
+
+## 2026-09-30 baseline release-candidate decisions
+
+Resolved by the engineer; they supersede older wording above (including "bypass has not been activated" and the 30-record history).
+
+- **Bypass is implemented** as `MainProgram/BYPASS_XFR`. `SPG_BLP_XFR` is the single blower/convey owner; bypass is only an additional requester. Lane is the existing BBU01 to SCH01 or BBU02 to SCH02, to BDR01 or BDR02. BGD is not a bypass source.
+- Bypass never touches counted-campaign weight, bag counts, convey counts, campaign index or history. It is mutually exclusive with the campaign and both CIP modes (the PLC grants the mode; the HMI only requests it).
+- Feed and convey on the same hopper are allowed only in bypass, and only after SPG has established convey/airflow. Normal campaigns keep the rule that a hopper does not refill during its own convey.
+- End: stop feed, keep convey until the hopper is at or below `Line_Clear_Weight_SP` for the weight stability time, then purge and release. Timeout goes to recovery (nothing is falsely reported clean). Pause keeps ownership; Resume requalifies. Abort is fault-aware and is ignored during purge.
+- Numeric bypass thresholds remain open for process engineering. Start is blocked while any is zero.
+- History depth is 100 records; the 30 existing records are not migrated by the structural download.
+- `CONVEY_CONFIG` is the route code in force; entering bypass therefore invalidates the campaign hose confirmation. Accepted.
+- SIM: the operator drives the real sequence; SIM changes field feedback only and forces no state. Bypass baseline SIM setpoints (2.0 / 300.0 / 120.0) are SIM values, not process values.
+- Legacy tags are retained. No broad refactor was done.
+- Open by decision: wet CIP confirmation (W1) is preserved, not fixed; hopper inlet valve versus convey is a field question.

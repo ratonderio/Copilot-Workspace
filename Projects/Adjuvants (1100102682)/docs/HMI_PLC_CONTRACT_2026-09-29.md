@@ -58,6 +58,34 @@ With `HOSE_SWITCHES_INSTALLED=1`, the PLC uses installed route `.MI` proof inste
 
 The autonomous `SIM_TEST_*` runner/driver remains an engineering regression tool. Its case/phase commands are not required for manual HMI SIM and should not be placed on the normal operator screen.
 
-## Bypass screen contract
+## Bypass screen contract (active, 2026-09-30)
 
-Bypass has not been activated in the current PLC. The exact future tags, datatype and mutually exclusive mode state are in `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md`. The HMI should reserve controls for mode, source/hopper, destination, full hose confirmation, Start, End, Pause, Resume and Abort; display downstream air, feed permission, high-level hold, line clear, purge and wait/fault reason. Do not bind a Start control or show “ready” until the bypass PLC sequence exists and is tested.
+Structure: controller tag `BYPASS` of type `SPG_BYPASS_CONTROL`. Bind only the members below for input; everything else is PLC-owned and read-only on the HMI. Full member descriptions are in `Adjuvants_current_datatypes.md`.
+
+| Direction | Members |
+|---|---|
+| HMI writes | `Mode_Selected`, `Source_Hopper` (1 or 2), `Destination` (1 or 2), `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` |
+| HMI momentary (PLC consumes/clears) | `Hose_Confirm_PB`, `Start_PB`, `End_PB`, `Pause_PB`, `Resume_PB`, `Abort_PB` |
+| HMI reads | `Mode_Granted`, `Route_Config`, `Hose_Confirmed`, `Route_Valid`, `Setpoints_Valid`, `Ready`, `Active`, `Phase`, `Paused`, `End_Pending`, `Abort_Pending`, `Recovery_Required`, `Complete`, `Purge_Complete`, `Downstream_Air_Established`, `Feed_Cmd`, `High_Level_Feed_Hold`, `Line_Clear`, `Hold_Count`, `Wait_Reason`, `Fault_Reason` |
+
+`Phase`: 0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort purge.
+
+`Wait_Reason`: 0 none, 1 mode not granted, 2 setpoints unset, 3 route not confirmed, 4 other start permissive missing, 5 establishing downstream, 6 feeding, 7 high-level hold, 8 waiting to feed, 9 clearing hopper, 10 purging, 11 paused, 12 recovery required, 13 abort purge, 14 previous run complete, 15 ready to start.
+
+`Fault_Reason`: 0 none, 1 SPG fault, 2 Stop or reset, 3 line-clear timeout, 4 abort with no valid route.
+
+Rules for the screen:
+
+- Mode selection alone commands nothing; show "Ready" only from `BYPASS.Ready`. Clear `Mode_Selected` when leaving the screen; leaving it on blocks campaigns and CIP while the system is idle.
+- Changing source or destination invalidates `Hose_Confirmed`. Lock selections while `Active`.
+- The hose confirmation must be for the route shown from `Route_Config` (1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02).
+- Show the recovery instruction when `Recovery_Required` is set: material may remain in the hopper or line.
+- Abort is ignored during purge (`Phase` 4); show that.
+- Campaign screens must ignore bypass totals; bypass never writes campaign weight, bag counts, convey counts or history.
+
+Other 2026-09-30 contract changes:
+
+- `OPERATION_MODE` (DINT, display only): 0 idle, 1 campaign, 2 bypass, 3 wet CIP, 4 dry CIP. Do not use it as an interlock.
+- `CAMPAIGN_HISTORY` has 100 records; `CAMPAIGN_HIST_VIEW_INDX` valid range is 0 to 99 (out of range resets to 0). Existing 30 records are not migrated.
+- `SIM_HMI_BYPASS_BAG_PB` (BOOL, momentary): places a new simulated source bag for the running bypass. SIM page only.
+- Wet CIP relies on the campaign or dry-CIP hose confirmation (finding W1); do not present a wet-CIP-specific confirmation that the PLC does not have.

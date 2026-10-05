@@ -82,6 +82,10 @@ The later customer-requested direct dump-to-blender / bypass behavior remains a 
 
 Restoring the original hose-routing architecture does not imply that bypass material should be included in normal scale-hopper weight accounting.
 
+### 2026-09-30 - Bypass and baseline release candidate
+
+Bypass is implemented in the working L5X but has not been run on a controller. Before any bypass with material: resolve whether the hopper inlet valve may be open during pressure convey (the normal lineup proof requires it closed; bypass relaxes that only in phases 2 and 3), enter the three bypass thresholds, and confirm the hose route for the code shown by `Route_Config`. In SIM, use the HMI session; bypass source bags are placed with `SIM_HMI_BYPASS_BAG_PB`. Follow the testing order in `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` section 8.
+
 ## Historical note
 
 ### 2026-09-29 — Current no-switch operating basis
