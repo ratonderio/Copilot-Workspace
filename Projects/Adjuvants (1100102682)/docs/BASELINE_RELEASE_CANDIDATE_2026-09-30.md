@@ -1,5 +1,7 @@
 # Adjuvants Baseline Release Candidate (2026-09-30)
 
+**Update 2026-10-06: Direct Discharge Bypass is implemented but DORMANT pending customer approval (see `CURRENT_DECISIONS.md`). Test the rest of this candidate first; the bypass sections of the test procedure are deferred.**
+
 **Status: release candidate for Studio 5000 import and bench/field testing. It has NOT been imported into Studio, verified by the Logix compiler, downloaded to a controller, or tested on hardware.** Everything in the "Static and offline results" section was produced by repository tools that read the L5X text. The scan emulator interprets ladder text with Logix rung semantics and a fixed virtual scan time; it is an engineering aid, not a controller.
 
 ## 1. Source revision

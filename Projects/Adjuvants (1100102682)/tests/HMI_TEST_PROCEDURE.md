@@ -71,6 +71,8 @@ Reminder: after a download the first 30 records keep old values only if the proj
 
 ## 5. Direct Discharge Bypass (D)
 
+**DEFERRED while the customer has not approved bypass (2026-10-06). Skip sections 5 and 6 until it does; the rows stay valid.** Section 6 rows E1, E2, E2b and E4 involve bypass mode; E3 is also a bypass row. Run sections 1 to 4, 7 and 8 in the meantime. The closing check G2 still needs `BYPASS.Mode_Selected` = 0, which it is by default.
+
 HMI controls (all in `BYPASS`): `Mode_Selected`, `Source_Hopper`, `Destination`, `Hose_Confirm_PB`, `Start_PB`, `End_PB`, `Pause_PB`, `Resume_PB`, `Abort_PB`, and the three setpoints. Stop uses `SPG_BLP_XFR.Stop_PB`. Everything else is read only.
 
 ### 5.1 Mode and permissives
@@ -128,6 +130,8 @@ Record `BLENDER_XFR.CAMPAIGN_INDEX`, `BBU_BAGS_COMPLETED`, `SCH01_CONVEY_COUNT`,
 | D18 | During a bypass run press the campaign buttons: `SPG_BLP_XFR.Start_PB`, `Pause_PB`, `Abort_PB`, `Accept_PB`, `BBU01_BAG_LOADED_PB`, `BBU1_Bag_Empty`. Then End the bypass and wait 10 s | All ignored; bypass unchanged. After End no campaign starts by itself and the accounting tags are unchanged | [ ] |
 
 ## 6. Mutual exclusion (E)
+
+(Bypass rows, deferred with section 5.)
 
 | ID | Do | Expect | Pass |
 |---|---|---|---|

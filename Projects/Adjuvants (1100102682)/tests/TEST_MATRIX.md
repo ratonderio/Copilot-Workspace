@@ -41,6 +41,7 @@ Full repository suite on the candidate: `python3 -m unittest discover -s tests -
 | B011 | SIM | Outputs follow commands only with SIM off; first scan clears SIM; no test bit forces blower feedback | `SimIsolation` | Pass | Not Run |
 | B012 | Stress | Random presses and faults, per-scan invariants, recovery procedure reaches idle | `BypassFuzz` (3 seeds; 20 run in development) | Pass | Not Run |
 | B013 | Static | Single writers, no accounting writers in bypass, sync of dump and L5X | `test_adjuvants_bypass_static.py`, `verify_adjuvants_implementation.py` | Pass | n/a |
+| R001 | Review queue | Items 1 to 16 of the pre-baseline review prompts | `tests/test_adjuvants_review_queue.py` (static and emulation) and `docs/REVIEW_QUEUE_RESOLUTION_2026-10-06.md` | Pass offline; H1 and D1 are characterized, not fixed | Not Run |
 | F001 | Field | Hopper inlet valve open during same-hopper convey | none | n/a | Not Run (blocker for bypass with material) |
 | F002 | Field | `X01SCH06_ZSC.MI` proof and polarity | none | n/a | Not Run |
 | F003 | Field | Bypass thresholds entered and proven against process | none | n/a | Not Run |

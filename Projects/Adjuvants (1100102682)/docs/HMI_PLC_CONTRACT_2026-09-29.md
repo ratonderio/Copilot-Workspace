@@ -58,7 +58,7 @@ With `HOSE_SWITCHES_INSTALLED=1`, the PLC uses installed route `.MI` proof inste
 
 The autonomous `SIM_TEST_*` runner/driver remains an engineering regression tool. Its case/phase commands are not required for manual HMI SIM and should not be placed on the normal operator screen.
 
-## Bypass screen contract (active, 2026-09-30)
+## Bypass screen contract (defined, DORMANT: do not build or bind until the customer approves bypass)
 
 Structure: controller tag `BYPASS` of type `SPG_BYPASS_CONTROL`. Bind only the members below for input; everything else is PLC-owned and read-only on the HMI. Full member descriptions are in `Adjuvants_current_datatypes.md`.
 
