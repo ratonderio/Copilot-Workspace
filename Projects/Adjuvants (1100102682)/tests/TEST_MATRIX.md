@@ -24,7 +24,7 @@
 
 ## Offline results for the 2026-09-30 baseline release candidate
 
-Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 113 tests, OK (78 original plus the 35-test HMI procedure replay added 2026-10-05). L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
+Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 133 tests, OK as of 2026-10-06 (78 original, 35 HMI procedure replay, 20 review-queue and R6 checks). L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
 
 | ID | Area | Scenario | Offline evidence | Offline result | Controller / field |
 |---|---|---|---|---|---|

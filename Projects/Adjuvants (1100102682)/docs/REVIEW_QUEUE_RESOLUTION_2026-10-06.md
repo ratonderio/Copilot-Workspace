@@ -1,6 +1,6 @@
 # Review queue resolution (2026-10-06)
 
-This closes out, as far as can be done without the engineer or the field, the 16 review prompts in `KNOWN_ISSUES.md` that were written before the baseline work. Evidence is the ladder text (queries and `tests/test_adjuvants_review_queue.py`) and the offline scan emulator. The emulator interprets ladder text; it is not a controller, Studio or field test, so "verified" below means "verified offline". Nothing in the PLC source was changed in this pass.
+This closes out, as far as can be done without the engineer or the field, the 16 review prompts in `KNOWN_ISSUES.md` that were written before the baseline work. Evidence is the ladder text (queries and `tests/test_adjuvants_review_queue.py`) and the offline scan emulator. The emulator interprets ladder text; it is not a controller, Studio or field test, so "verified" below means "verified offline". One PLC change was made after the review (R6, below); everything else is reporting.
 
 Status words: **Resolved** (offline evidence settles it), **Resolved, field open** (code is fine, a physical fact is still needed), **Finding** (behavior worth a decision), **Out of scope here** (needs the Weintek project or the customer).
 
@@ -57,3 +57,15 @@ Verified in the emulator for wet CIP circuits SCH01, SCH02, BDR01 line, BDR02 li
 ## 4. What is not covered
 
 SPG state 6 (see H1), real hose-station behavior, real I/O, HMI, Studio runtime and every field item. The numbers quoted (timings, weights) are emulator values with the SIM baseline setpoints.
+
+## 5. Change made: R6, Start blocked while a selected airlock's auto speed is 0
+
+| Field | Content |
+|---|---|
+| Routine / location | `MainProgram/BLENDER_XFR` r3 (`SEQUENCE_SETPOINTS_VALID`) |
+| Current behavior (before) | After a download `X01ALK03_VFD.CMD_SPD.HA_SP` and `X01ALK04_VFD.CMD_SPD.HA_SP` are 0. In Auto the airlock command equals `HA_SP` (`X01ALK03` r11), so a campaign started, filled the hopper and then could not convey, ending in recovery required with no hint |
+| Required behavior | Start is blocked until the auto speed of each selected hopper's airlock is entered, the same convention as R5 (required setpoints at 0 block Start) |
+| Minimal modification | Two OR-branches appended to r3: `[XIO(SCH01_SELECTED) ,GT(X01ALK03_VFD.CMD_SPD.HA_SP,0.0) ]` and the SCH02/ALK04 equivalent. `tools/adjuvants_changes/phase6_ha_sp_start_permissive.py` |
+| Affected tags | `SEQUENCE_SETPOINTS_VALID`, `CONFIG_VALID` (read only by the Start permissive, `BLENDER_XFR` r4) |
+| Side effects / scan | R6 itself does nothing mid-campaign (only Start reads the term). Separately, and as before R6, setting a selected hopper's airlock to 0 Hz during a convey stops the convey and the campaign pauses in recovery required. Bypass (dormant) is not changed. After a download the HMI must show airlock speed entry before Start can be used |
+| Validation | Static test (`test_R6_setpoints_valid_requires_selected_airlock_auto_speed`), emulation tests for SCH01 only, SCH02 only, both, and mid-campaign change, procedure row B9; full suite re-run; Studio verify still required |

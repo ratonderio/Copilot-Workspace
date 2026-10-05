@@ -11,6 +11,7 @@ Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architect
 | F3 | BGD01 load-cell communication fault gating `WEIGHTS_VALID` | FIELD |
 | F4 | Bypass thresholds `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` (deferred with bypass) | PROCESS, deferred |
 | F5 | BBU airlock run-proof inputs `Local:4:I.Pt02`/`Pt03` wired? Used by the airlock mismatch alarm, BBU stall timer and inlet valve follow | FIELD |
+| R6 | Start is now blocked while a selected hopper's airlock auto speed (`HA_SP`) is 0 (was a silent no-convey after a download). Applied 2026-10-06 | FIXED |
 | H1 | High-high pressure alarm in convey purges and restarts; SPG state 6 in-place recovery is never reached (call timer drops first). Behavior is safe and accounted correctly. Decision: keep or restore state 6 | DESIGN |
 | D1 | Stop is a hard reset: no purge, no history record, bag flag cleared. Decision: keep, guard on the HMI, or write an aborted record | DESIGN |
 | W1 | Wet CIP confirmation is not bound to its own circuit selection (relies on campaign or dry-CIP confirmation) | DESIGN, preserved |

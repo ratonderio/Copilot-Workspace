@@ -82,6 +82,14 @@ class StaticQueue(unittest.TestCase):
             if h in ("Devices / X01BBU01_ZS", "Devices / X01BBU02_ZS") and n == 3:
                 self.assertTrue(t.startswith("XIC(BBU_SWITCHES_INSTALLED)"))
 
+    def test_R6_setpoints_valid_requires_selected_airlock_auto_speed(self):
+        text = {(h, n): t for h, n, t in rungs()}
+        r3 = text[("MainProgram / BLENDER_XFR", 3)]
+        self.assertIn("[XIO(BLENDER_XFR.SCH01_SELECTED) ,GT(X01ALK03_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
+        self.assertIn("[XIO(BLENDER_XFR.SCH02_SELECTED) ,GT(X01ALK04_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
+        readers = [(h, n) for h, n, t in rungs() if "SEQUENCE_SETPOINTS_VALID" in t and "OTE(BLENDER_XFR.SEQUENCE_SETPOINTS_VALID)" not in t]
+        self.assertEqual(readers, [("MainProgram / BLENDER_XFR", 4)], "only the Start permissive reads it")
+
     def test_item8_item9_timer_index_assignment(self):
         text = {(h, n): t for h, n, t in rungs()}
         r29 = text[("MainProgram / SPG_BLP_XFR", 29)]
@@ -217,6 +225,49 @@ class DynamicQueue(unittest.TestCase):
                 states.append(spg(b))
         self.assertEqual(states[:3], [(4,), (5,), (1,)])
         self.assertNotIn((6,), states)
+
+    def test_R6_zero_airlock_auto_speed_blocks_start_only_for_selected_hoppers(self):
+        b = sim_session()
+        def configure(s1, s2):
+            b.set("BLENDER_XFR.BLENDER_CONFIG", 1)
+            b.set("BLENDER_XFR.SCH01_SELECTED", s1)
+            b.set("BLENDER_XFR.SCH02_SELECTED", s2)
+            b.set("BLENDER_XFR.BBU_BAGS_REQUESTED", 1)
+            b.scan(2)
+            b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
+            b.scan(2)
+        b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 0.0)
+        configure(1, 0)
+        self.assertEqual((b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), b.g("BLENDER_XFR.CONFIG_VALID")), (0, 0))
+        b.press("SPG_BLP_XFR.Start_PB")
+        b.scan(5)
+        self.assertEqual(b.g("BLENDER_XFR.ENABLED"), 0)
+        configure(0, 1)  # SCH02 only: ALK03 at 0 Hz is irrelevant
+        self.assertEqual((b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), b.g("BLENDER_XFR.CONFIG_VALID")), (1, 1))
+        b.set("X01ALK04_VFD.CMD_SPD.HA_SP", 0.0)
+        configure(0, 1)
+        self.assertEqual(b.g("BLENDER_XFR.CONFIG_VALID"), 0)
+        configure(1, 1)  # both selected: either airlock at 0 blocks
+        self.assertEqual(b.g("BLENDER_XFR.CONFIG_VALID"), 0)
+        b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 30.0)
+        b.set("X01ALK04_VFD.CMD_SPD.HA_SP", 30.0)
+        b.scan(3)
+        self.assertEqual(b.g("BLENDER_XFR.CONFIG_VALID"), 1)
+
+    def test_R6_only_the_start_permissive_reads_the_new_term(self):
+        """R6 does nothing mid-campaign. An unselected hopper's airlock speed is irrelevant to a running campaign; zeroing the SELECTED
+        airlock during a convey stops the convey and the campaign pauses in recovery (existing behavior, not caused by R6)."""
+        b = normal_bench()  # SCH01 only
+        run_until(b, lambda e: spg(e) == (4,), 300)
+        b.set("X01ALK04_VFD.CMD_SPD.HA_SP", 0.0)  # SCH02 airlock, not selected
+        self.assertEqual(b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), 1)
+        self.assertTrue(run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 400))
+        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 199.5, places=1)
+        b = normal_bench()
+        run_until(b, lambda e: spg(e) == (4,), 300)
+        b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 0.0)
+        step(b, 2)
+        self.assertEqual((b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), b.g("BLENDER_XFR.ENABLED"), b.g("BLENDER_XFR.ABORT_PENDING")), (0, 1, 0))
 
     def test_item10_solimar_pulses_only_during_own_lane_convey(self):
         for route, tag, other in (((1, True, False, 1), "X01SCH04_FYO.MO", "X01SCH08_FYO.MO"), ((2, False, True, 1), "X01SCH08_FYO.MO", "X01SCH04_FYO.MO")):

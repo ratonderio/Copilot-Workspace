@@ -42,7 +42,7 @@ Searched this review, with the result:
 
 ### Will trip a tester but are known and explained
 
-3. **Airlock speed `HA_SP` is 0 after a download and the baseline loader does not set it.** At 0 Hz nothing conveys. Bypass shows normal feeding and no fault (the no-weight monitor stands down while feeding) and the hopper just fills to the bag mass. In the emulator a campaign convey does not complete and the campaign ends up in recovery required (campaign wait reason 10). Procedure A3 sets it. (Pre-existing behavior.)
+3. **(Fixed 2026-10-06 by R6, campaign only.) Airlock speed `HA_SP` is 0 after a download and the baseline loader does not set it.** At 0 Hz nothing conveys. Bypass shows normal feeding and no fault (the no-weight monitor stands down while feeding) and the hopper just fills to the bag mass. In the emulator a campaign convey does not complete and the campaign ends up in recovery required (campaign wait reason 10). Procedure A3 sets it. (Pre-existing behavior.)
 4. **Devices must be in Auto.** In Manual the commands do nothing and nothing says so (A4). (Pre-existing.)
 5. **`BYPASS.Mode_Selected` left on silently blocks campaigns, CIP and ending the SIM session.** No message appears on the campaign or CIP screens. `OPERATION_MODE` = 2 is the only clue; show it as a banner on every operating screen. When a campaign finishes with `Mode_Selected` still on, bypass mode is granted automatically.
 6. **While the mode is granted, the campaign screen shows the bypass route.** `CONVEY_CONFIG` and `BDR01/02_SELECTED` follow `Route_Config` from selection (even at idle) and return when the mode is released. Entering bypass mode therefore drops the campaign hose confirmation.

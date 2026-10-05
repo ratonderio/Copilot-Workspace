@@ -34,6 +34,7 @@ To confirm a checkout: `sha256sum` the L5X and compare; the commit that adds thi
 | R3 | `BLENDER_XFR` r36, r37 | BAG EMPTY counts only while `CAMPAIGN_ACTIVE` |
 | R4 | `BLENDER_XFR` r11, r15 | Pause ignored while `ABORT_PENDING`, so the abort purge cannot be stranded |
 | R5 | `BLENDER_XFR` r3 | Start blocked until BBU stall band, stall time and minimum delivery are entered (no-switch mode) |
+| R6 (2026-10-06) | `BLENDER_XFR` r3 | Start blocked while a selected hopper's airlock auto speed (`X01ALK03/04_VFD.CMD_SPD.HA_SP`) is 0. L5X SHA-256 after R6: `98b1e1c0519c925c58f7cd74d8911d44aef5ceec544fcaec5ae8675625b2ee84` (the `d4ae6124…` value in section 1 is the merged baseline before R6) |
 
 ### 2.2 Direct Discharge Bypass (behavior)
 

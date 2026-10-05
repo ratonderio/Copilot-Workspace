@@ -287,6 +287,20 @@ class PartB_Campaign(unittest.TestCase):
         self.assertTrue(b.g("BLENDER_XFR.CONFIG_VALID"))
 
 
+    def test_B9_zero_airlock_speed_blocks_start(self):
+        b = sim_session()
+        b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 0.0)
+        self.setup_campaign(b, 1, True, False, 1)
+        b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
+        b.scan(3)
+        self.assertEqual((b.g("BLENDER_XFR.HOSE_LINEUP_CONFIRMED"), b.g("BLENDER_XFR.CONFIG_VALID")), (1, 0))
+        b.press("SPG_BLP_XFR.Start_PB")
+        b.scan(5)
+        self.assertEqual(b.g("BLENDER_XFR.ENABLED"), 0)
+        b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 30.0)
+        b.scan(3)
+        self.assertEqual(b.g("BLENDER_XFR.CONFIG_VALID"), 1)
+
 @unittest.skipIf(SKIP, "emulation skipped")
 class PartC_History(unittest.TestCase):
     def test_C1_view_index_clamp_and_stepping(self):

@@ -34,7 +34,7 @@ Pass/fail: tick the box when the expectation is met, write what you saw when it 
 |---|---|---|---|
 | A1 | Write `SIM_ENABLED` = 1, `SIM_TEST.Engineer_Permit` = 1 | Read `SIM_BASELINE_LOAD_OK` = 1, `SIM_HMI_PREP_OK` = 1 | [ ] |
 | A2 | Press `SIM_LOAD_BASELINE_PB` | `BLENDER_XFR.BBU_STALL_BAND_SP` 1.0, `BBU_STALL_TIME_SP` 5.0, `WEIGHT_STABILITY_TIME_SP` 2.0. `BYPASS.Line_Clear_Weight_SP` 2.0, `High_Resume_Weight_SP` 300.0, `Line_Clear_Timeout_SP` 120.0 (SIM values, not process values) | [ ] |
-| A3 | Write `X01ALK03_VFD.CMD_SPD.HA_SP` = 30 and `X01ALK04_VFD.CMD_SPD.HA_SP` = 30 | The baseline does not set these. **At 0 Hz the airlock never conveys: bypass keeps feeding, the hopper fills and nothing moves, with no fault.** Check this first if a convey seems stuck | [ ] |
+| A3 | Write `X01ALK03_VFD.CMD_SPD.HA_SP` = 30 and `X01ALK04_VFD.CMD_SPD.HA_SP` = 30 | The baseline does not set these. Since R6 a campaign cannot Start while a selected hopper's airlock auto speed is 0 (`CONFIG_VALID` stays 0, see B9). **Bypass (dormant) has no such check: at 0 Hz it keeps feeding and nothing moves, with no fault** | [ ] |
 | A4 | Put every device in Auto (HOA faceplates, or write engineering tag `all_to_auto` = 1 for a moment then 0). Press `SPG_BLP_XFR.Alarm_Reset_PB` | No active alarms | [ ] |
 | A5 | Press `SIM_HMI_PREP_PB` | `SIM_HMI_ACTIVE` = 1, `SIM_PLANT.Active` = 1, `SIM_ACTIVE_CASE.BBU01_Bag_Mass` and `BBU02_Bag_Mass` = 200. `BLENDER_XFR.STATES` bit 0 only, `SPG_BLP_XFR.STATES` bit 0 only, `OPERATION_MODE` = 0, both hopper weights 0 | [ ] |
 | A6 | Check all 48 physical outputs (`Local:6:O`, `Local:7:O`, `Local:8:O`, points 0 to 15) | All 0 for the rest of this procedure while `SIM_ENABLED` = 1. Re-check after each part | [ ] |
@@ -58,6 +58,7 @@ These must behave exactly as before the bypass work. Start each from idle.
 | B6 | Immediately after B5 press `BBU1_Bag_Empty` | `BBU_BAGS_COMPLETED` does not change; `BBU01_BAG_ACTIVE` = 0 | [ ] |
 | B7 | Select a route but do not press hose confirm. Press Start | Nothing starts; `ENABLED` stays 0 | [ ] |
 | B8 | Write `BBU_STALL_TIME_SP` = 0 and confirm the hose | `CONFIG_VALID` = 0. Restore 5.0 | [ ] |
+| B9 | Write `X01ALK03_VFD.CMD_SPD.HA_SP` = 0, select SCH01 only, confirm the hose, press Start | `HOSE_LINEUP_CONFIRMED` = 1 but `CONFIG_VALID` = 0 and Start does nothing. Only the airlock of a selected hopper matters (SCH01 uses ALK03, SCH02 uses ALK04). Restore 30 and `CONFIG_VALID` becomes 1 | [ ] |
 
 ## 4. History (C)
 
