@@ -65,7 +65,7 @@ S1 (defect): `SIM_TEST_SETUP` cleared `SIM_LOAD_BASELINE_PB` before the BBU stal
 
 Important consequences to know before reading the diff:
 
-- `CONVEY_CONFIG` is now "the route code in force". While bypass is active it follows `BYPASS.Route_Config`, so entering bypass invalidates the campaign hose confirmation. That is deliberate and conservative.
+- `CONVEY_CONFIG` is now "the route code in force". While bypass mode is granted (from selection, even at idle) it follows `BYPASS.Route_Config`, so entering bypass mode invalidates the campaign hose confirmation. That is deliberate and conservative.
 - Bypass feed reuses `BLENDER_XFR.SCH01_REFILL` and `SCH02_REFILL` through an added OR leg, so every refill device rung is unchanged and each refill tag still has one OTE.
 - `SPG_BLP_XFR.Enabled` is still written at one place only (`BLENDER_XFR` r145), now with a bypass OR leg.
 - The history array grew and the new UDT was added; both are structural (section 6).
@@ -104,7 +104,7 @@ Not covered by anything above: Logix compile, AOI behavior (the emulator treats 
 
 ### 5.1 STUDIO and HMI VERIFICATION REQUIRED
 
-1. Import the L5X (offline) and run Verify on every routine. The repository tools are not the Logix compiler.
+1. Import the L5X (offline) and run Verify on every routine. The repository tools are not the Logix compiler. **Update 2026-10-05: the engineer reported that the project opened and built from the current L5X. Warnings, if any, were not captured here.**
 2. Structural download plan: `CAMPAIGN_HISTORY` array resize and the new UDT `SPG_BYPASS_CONTROL` are data-type/tag structure changes. Do them offline, expect the existing 30 history records **not** to be migrated (the new records 31 to 100 start empty), and plan for that in the HMI and reports.
 3. Confirm online edits are not attempted on the changed datatypes.
 4. Weintek bindings: bypass screen per the contract in `HMI_PLC_CONTRACT_2026-09-29.md`; history screen for 100 records and the view index range 0 to 99; `OPERATION_MODE` display; `SIM_HMI_BYPASS_BAG_PB`.

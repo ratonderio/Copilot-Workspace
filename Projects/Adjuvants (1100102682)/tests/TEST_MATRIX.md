@@ -24,7 +24,7 @@
 
 ## Offline results for the 2026-09-30 baseline release candidate
 
-Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 78 tests, OK. L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
+Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 113 tests, OK (78 original plus the 35-test HMI procedure replay added 2026-10-05). L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
 
 | ID | Area | Scenario | Offline evidence | Offline result | Controller / field |
 |---|---|---|---|---|---|
@@ -44,4 +44,5 @@ Full repository suite on the candidate: `python3 -m unittest discover -s tests -
 | F001 | Field | Hopper inlet valve open during same-hopper convey | none | n/a | Not Run (blocker for bypass with material) |
 | F002 | Field | `X01SCH06_ZSC.MI` proof and polarity | none | n/a | Not Run |
 | F003 | Field | Bypass thresholds entered and proven against process | none | n/a | Not Run |
-| F004 | Studio | Import, Verify, structural download, Weintek bindings | none | n/a | Not Run |
+| F004 | Studio | Import, Verify, structural download, Weintek bindings | none | n/a | Import and build reported successful by the engineer 2026-10-05 (warnings not recorded); download and bindings Not Run |
+| H001 | HMI SIM | Full HMI procedure `HMI_TEST_PROCEDURE.md` (sections 1 to 8) | `tests/test_adjuvants_hmi_procedure.py` replays every row on the emulator | Pass (emulator) | Not Run |

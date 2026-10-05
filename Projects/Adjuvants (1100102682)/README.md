@@ -21,6 +21,8 @@ Do not use a dated snapshot under `history/` as current unless the engineer expl
 
 The original reconciliation/execution plan is `docs/IMPLEMENTATION_REVIEW_2026-09-29.md`. The edited engineering candidate and its remaining validation are recorded in `docs/IMPLEMENTATION_PROGRESS_2026-09-29.md`. `docs/HMI_PLC_CONTRACT_2026-09-29.md` defines the Weintek tag behavior; `docs/OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` holds the pending 100-record history and bypass structural changes.
 
+Current testing entry points: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md` (what is in the candidate), `docs/PRE_TEST_REVIEW_2026-10-05.md` (goals versus state and ranked blockers), and `tests/HMI_TEST_PROCEDURE.md` (explicit HMI/SIM test routine).
+
 Read these before making significant PLC recommendations:
 
 1. `docs/SOURCE_AUTHORITY.md`

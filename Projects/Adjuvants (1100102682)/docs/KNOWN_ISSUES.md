@@ -11,7 +11,7 @@ Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architect
 | F3 | BGD01 load-cell communication fault gating `WEIGHTS_VALID` | FIELD |
 | F4 | Bypass thresholds `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` | PROCESS |
 | W1 | Wet CIP confirmation is not bound to its own circuit selection (relies on campaign or dry-CIP confirmation) | DESIGN, preserved |
-| S1 | Studio import/verify, structural download (history 100, `SPG_BYPASS_CONTROL`), Weintek bindings | STUDIO/HMI |
+| S1 | Studio import/verify: engineer reported the project opens and builds from the L5X (2026-10-05; warnings not captured). Still open: structural download (history 100, `SPG_BYPASS_CONTROL`), Weintek bindings | STUDIO/HMI |
 | Q1 | `ONS` storage on the HMI history inc/dec tags | preserved quirk |
 | Q2 | `Mode_Selected` left on blocks campaigns and CIP while idle | operator note |
 
