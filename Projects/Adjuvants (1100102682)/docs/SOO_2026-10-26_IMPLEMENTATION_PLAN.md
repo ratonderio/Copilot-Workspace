@@ -6,7 +6,7 @@ Inputs:
 - **Customer SOO draft** "Customer review draft, 26 October 2026" (`Adjuvants_Sequence_of_Operations_for_Approval_2026-10-26.docx`), sent for approval after the customer meeting. Text extract: `../reference/derived/SOO_2026-10-26_customer_review_draft.md`.
 - **Engineer instruction (2026-10-29):** the bypass routine is no longer desired; update the program to the new SOO so the next implementation can be opened in Logix and tested through the HMI emulation. `X01SCH04`/`X01SCH08` are Solimar pads (the SOO naming them hopper CIP water valves is an SOO error); the hopper CIP water valves have no P&ID tags.
 
-Result: `current/Adjuvants_current.L5X` and all four scrub files regenerated. Edits are scripted (`tools/adjuvants_changes/phase6_ha_sp_start_permissive.py`, then `phase7_soo_2026_10_26.py`). Not yet imported in Studio; **structural download required** (section 6).
+Result: `current/Adjuvants_current.L5X` (as committed, LF line endings: SHA-256 `26a6e3ee3ec8585c839b96247d3c39dd700305ea8d42f66bd515f776408e9719`; a Windows checkout with CRLF conversion hashes differently) and all four scrub files regenerated. Edits are scripted (`tools/adjuvants_changes/phase6_ha_sp_start_permissive.py`, then `phase7_soo_2026_10_26.py`). Not yet imported in Studio; **structural download required** (section 6).
 
 ## 1. Scrub of the new export (what changed since the last session)
 
