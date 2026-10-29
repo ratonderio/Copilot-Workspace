@@ -58,7 +58,7 @@ With `HOSE_SWITCHES_INSTALLED=1`, the PLC uses installed route `.MI` proof inste
 
 The autonomous `SIM_TEST_*` runner/driver remains an engineering regression tool. Its case/phase commands are not required for manual HMI SIM and should not be placed on the normal operator screen.
 
-## Bypass screen contract (active, 2026-09-30)
+## Bypass screen contract (defined, DORMANT: do not build or bind until the customer approves bypass)
 
 Structure: controller tag `BYPASS` of type `SPG_BYPASS_CONTROL`. Bind only the members below for input; everything else is PLC-owned and read-only on the HMI. Full member descriptions are in `Adjuvants_current_datatypes.md`.
 
@@ -70,12 +70,13 @@ Structure: controller tag `BYPASS` of type `SPG_BYPASS_CONTROL`. Bind only the m
 
 `Phase`: 0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort purge.
 
-`Wait_Reason`: 0 none, 1 mode not granted, 2 setpoints unset, 3 route not confirmed, 4 other start permissive missing, 5 establishing downstream, 6 feeding, 7 high-level hold, 8 waiting to feed, 9 clearing hopper, 10 purging, 11 paused, 12 recovery required, 13 abort purge, 14 previous run complete, 15 ready to start.
+`Wait_Reason`: 0 none, 1 mode not granted (system busy), 2 setpoints invalid, 3 route not confirmed, 4 system fault or alarm (start permissive missing), 5 establishing downstream, 6 feeding, 7 feed held (hopper high), 8 feed waiting (downstream air or dust), 9 End clearing hopper, 10 End purge, 11 paused, 12 recovery required, 13 abort purge, 14 complete, 15 ready.
 
 `Fault_Reason`: 0 none, 1 SPG fault, 2 Stop or reset, 3 line-clear timeout, 4 abort with no valid route.
 
 Rules for the screen:
 
+- While `Mode_Granted` is set, `BLENDER_XFR.CONVEY_CONFIG` and `BDR01/BDR02_SELECTED` show the bypass route (even at idle), and campaign Start and CIP Start are rejected with no message on those screens. Show `OPERATION_MODE` as a banner on every operating screen.
 - Mode selection alone commands nothing; show "Ready" only from `BYPASS.Ready`. Clear `Mode_Selected` when leaving the screen; leaving it on blocks campaigns and CIP while the system is idle.
 - Changing source or destination invalidates `Hose_Confirmed`. Lock selections while `Active`.
 - The hose confirmation must be for the route shown from `Route_Config` (1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02).

@@ -30,3 +30,4 @@ For the 2026-09-29 Adjuvants engineering candidate, run `python tools/verify_adj
 | `verify_adjuvants_implementation.py` | Static consistency check (XML, dump sync, new tags, extracted project). |
 | `plc_scan_emulator.py` | Offline scan emulator with Logix rung semantics. An engineering aid only; it is not a controller, Studio or bench test. AOIs are treated as no-ops. |
 | `adjuvants_scenarios.py` | Bench, routes, bypass, CIP and fuzz scenarios built on the emulator. |
+| `adjuvants_udt_usage.py` | Reports UDT members that no rung references (report only; HMI use is invisible to it, so never remove members from this alone). |

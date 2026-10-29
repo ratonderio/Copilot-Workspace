@@ -6,16 +6,20 @@ Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architect
 
 | ID | Item | Type |
 |---|---|---|
-| F1 | Hopper inlet valve open during same-hopper convey (`Valves` r2 lineup proof relaxed only in bypass phases 2 and 3) | FIELD |
+| F1 | Hopper inlet valve open during same-hopper convey (`Valves` r2 lineup proof relaxed only in bypass phases 2 to 4 and 8). Deferred: bypass is dormant pending customer approval | FIELD, deferred |
 | F2 | `X01SCH06_ZSC.MI` installed proof and polarity | FIELD |
 | F3 | BGD01 load-cell communication fault gating `WEIGHTS_VALID` | FIELD |
-| F4 | Bypass thresholds `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` | PROCESS |
+| F4 | Bypass thresholds `Line_Clear_Weight_SP`, `High_Resume_Weight_SP`, `Line_Clear_Timeout_SP` (deferred with bypass) | PROCESS, deferred |
+| F5 | BBU airlock run-proof inputs `Local:4:I.Pt02`/`Pt03` wired? Used by the airlock mismatch alarm, BBU stall timer and inlet valve follow | FIELD |
+| R6 | Start is now blocked while a selected hopper's airlock auto speed (`HA_SP`) is 0 (was a silent no-convey after a download). Applied 2026-10-06 | FIXED |
+| H1 | High-high pressure alarm in convey purges and restarts; SPG state 6 in-place recovery is never reached (call timer drops first). Behavior is safe and accounted correctly. Decision: keep or restore state 6 | DESIGN |
+| D1 | Stop is a hard reset: no purge, no history record, bag flag cleared. Decision: keep, guard on the HMI, or write an aborted record | DESIGN |
 | W1 | Wet CIP confirmation is not bound to its own circuit selection (relies on campaign or dry-CIP confirmation) | DESIGN, preserved |
-| S1 | Studio import/verify, structural download (history 100, `SPG_BYPASS_CONTROL`), Weintek bindings | STUDIO/HMI |
+| S1 | Studio import/verify: engineer reported the project opens and builds from the L5X (2026-10-05; warnings not captured). Still open: structural download (history 100, `SPG_BYPASS_CONTROL`), Weintek bindings | STUDIO/HMI |
 | Q1 | `ONS` storage on the HMI history inc/dec tags | preserved quirk |
 | Q2 | `Mode_Selected` left on blocks campaigns and CIP while idle | operator note |
 
-No software defect is known in the candidate. Purge-only mode remains deferred.
+No software defect is known in the candidate. Purge-only mode remains deferred. The review prompts below (items 1 to 16) were worked through on 2026-10-06; results and evidence are in `REVIEW_QUEUE_RESOLUTION_2026-10-06.md` and `tests/test_adjuvants_review_queue.py`; they are kept as the original questions.
 
 ## 2026-09-29 implementation status
 

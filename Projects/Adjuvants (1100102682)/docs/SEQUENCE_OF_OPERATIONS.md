@@ -175,7 +175,7 @@ The exact bag/load completion semantics must be reconstructed from the restored/
 
 ## Direct dump / bypass
 
-**Implemented 2026-09-30 (`MainProgram/BYPASS_XFR`); not yet run on a controller.**
+**Implemented 2026-09-30 (`MainProgram/BYPASS_XFR`); not yet run on a controller. DORMANT: the customer has not approved this function (sequence of operations sent for approval 2026-10-05). Do not bind a Start control or present it to operators until the customer approves.**
 
 1. Operator selects bypass mode, source hopper (1 BBU01/SCH01, 2 BBU02/SCH02) and destination (1 BDR01, 2 BDR02). PLC grants the mode only when the campaign and both CIP modes are idle.
 2. Operator confirms the hose route (no hose switches installed) and presses Start. Start needs a valid route, nonzero coherent setpoints, weights valid, vessels closed, no convey fault and SPG idle.
@@ -257,3 +257,31 @@ Dry-CIP logic must:
 - complete the required dry cycle before the sequence is acknowledged complete
 
 Wet and dry circuit selection must be reviewed independently rather than assumed to be identical.
+
+## Implemented behavior notes (verified offline 2026-10-06)
+
+Rung references are to `Adjuvants_current.L5X`; checks are in `tests/test_adjuvants_review_queue.py` and the scan emulator, not on a controller.
+
+### Next-hopper scheduler (`BLENDER_XFR` r67 to r95)
+
+- At Start `NEXT_HOPPER` is set to SCH01 when SCH01 is selected, otherwise SCH02 (r22, r23). With both selected and no convey yet (`LAST_CONVEY_HOPPER` = 0) the first transfer goes to SCH01 if it is transfer-ready, otherwise to SCH02 (r93, r94). After each convey (TRANS.7, r130, r131) `LAST_CONVEY_HOPPER` records it and `NEXT_HOPPER` becomes the alternate hopper if the alternate still has expected work, otherwise stays on the same hopper. While waiting in state 1 with no owner, r89 and r90 move `NEXT_HOPPER` to the other hopper if the expected one has no work left.
+- A hopper is transfer-ready when its high-level switch timer is done, or when its source work is finished and usable material remains (r72 to r74).
+- If the expected hopper is not ready the campaign waits (wait reasons 1 to 8, 15, 16); if the other hopper still has work it waits for it; when only one hopper has work left it continues alone.
+- Ownership: `ACTIVE_CONVEY_HOPPER` is set at the hand-over (r91 to r94), cleared at TRANS.7 or TRANS.9 after accounting and purge. Same-hopper refill never overlaps its own convey (`NE(ACTIVE_CONVEY_HOPPER,n)`, r70, r71). The alternate hopper refills during a convey once its bag is armed. A shared bag budget holds the last bag for the next hopper (`BBUnn` arming r26 to r29), so with exactly two bags requested the second BBU is armed only when it becomes next.
+- `ACTIVE_REFILL_SOURCE` (1 BBU01, 2 BBU02, 3 BGD01) is a single value, so only one source refills at a time.
+
+### Campaign accounting (`BLENDER_XFR` r114 to r133)
+
+1. At state 2 the preconvey weight is taken once stable (`PRECONVEY_STABLE_TMR`) into `SCHnn_PRECONVEY_WT` (r114, r118, r119).
+2. In state 5, once the postconvey weight is stable (`POSTCONVEY_STABLE_TMR`), delivered = preconvey minus current weight (r125, r127).
+3. If delivered is at least `MIN_VALID_DELIVERED_WT_SP` it is added to that hopper's campaign weight and the campaign total and the hopper convey count increments; otherwise delivered is set to 0 and nothing counts (r126, r128).
+4. `ACCOUNT_DONE` guards against a second count; TRANS.7 or TRANS.9 clears it and the owner.
+5. History is written once in state 6 (`BLENDER_XFR_HISTORY_COMMIT_DONE`). Bags are counted only by BAG EMPTY, not by hopper-high or stall; a bag may span several hopper fills.
+6. Pause keeps the preconvey weight so a resumed convey is committed once. A high-pressure or other mid-convey stop commits the partial delivered amount, and the resumed convey commits the rest (two conveys counted, correct total).
+
+### Stop, Pause and Abort as implemented
+
+- **Pause** (`SPG_BLP_XFR.Pause_PB`): `CAMPAIGN_PAUSED` set, SPG to idle, blower, fan, airlock and refill off. Configuration, bag budget, counts, hopper material and preconvey weight are kept. Ignored while an abort is pending. **Resume** requalifies route, valves, blower and airflow, then continues; the delivered weight is committed once.
+- **Abort** (`Abort_PB`, then `Accept_PB`): `ABORT_PENDING`, feed stops, the line is purged when physical conditions permit (otherwise `CONVEY_RECOVERY_REQUIRED`, material may remain), then the campaign ends and a history record is written with `COMPLETED_SUCCESSFULLY` = 0, `ABORT_REASON` = 1 and the delivered weight so far. Pause during a pending abort is ignored; BAG EMPTY after an abort counts nothing.
+- **Stop** (`SPG_BLP_XFR.Stop_PB`, also sequence reset): hard reset in one scan. The campaign ends with no purge and **no history record**; equipment stops; the active bag flag is cleared; totals stay displayed until the next Start. See decision D1 in `REVIEW_QUEUE_RESOLUTION_2026-10-06.md`.
+- **High-pressure alarm in convey**: convey stops, purges, returns to idle; after the alarm is cleared and reset the campaign restarts the convey. SPG state 6 is not reached (finding H1).

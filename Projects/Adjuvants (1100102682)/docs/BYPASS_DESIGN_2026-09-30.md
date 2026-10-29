@@ -114,7 +114,7 @@ What changed between this design and the applied logic, in the order a reader is
 | Fault during abort purge | Fault rung clears `Purge_Seen`; Resume clears `Purge_Seen` and `Fault_Reason` (B3) so the purge must run again | A clean abort is never reported without a purge |
 | Clean release | End purge (r24) and abort purge (r25) also `CLR(BYPASS.Fault_Reason)` (B4) | Stale fault code on the HMI |
 | Abort during phase 4 | Ignored (purge always finishes). Abort with no valid route goes to recovery with `Fault_Reason` 4 | Decided during build |
-| `UTILITY` r28 NOP writer | `CONVEY_CONFIG` follows `BYPASS.Route_Config` while `BYPASS.Active` | As designed |
+| `UTILITY` gating on `Active` | The route code and destination in `UTILITY` r4, r6, r7 to r10, r13 to r19 and r28 are gated on `BYPASS.Mode_Granted`, not `BYPASS.Active`. `CONVEY_CONFIG` and `BDR0n_SELECTED` therefore follow `Route_Config` from the moment the mode is granted (even idle) until it is released | The route must be stable while the operator confirms hoses; a campaign confirmation can never satisfy a bypass route. Consequence: the campaign screen shows the bypass route while the mode is granted |
 | `BLENDER_XFR` r137 | Also clears bag/load lifecycle flags at campaign end | Prevents stale lifecycle state leaking into the next mode |
 | Lane/pause tags in `UTILITY` | Appended at `BLENDER_XFR` r162 to r164 | Kept `UTILITY` numbering stable; still one OTE each |
 

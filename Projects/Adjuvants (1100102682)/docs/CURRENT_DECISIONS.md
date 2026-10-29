@@ -191,3 +191,9 @@ Resolved by the engineer; they supersede older wording above (including "bypass 
 - SIM: the operator drives the real sequence; SIM changes field feedback only and forces no state. Bypass baseline SIM setpoints (2.0 / 300.0 / 120.0) are SIM values, not process values.
 - Legacy tags are retained. No broad refactor was done.
 - Open by decision: wet CIP confirmation (W1) is preserved, not fixed; hopper inlet valve versus convey is a field question.
+
+## 2026-10-06 bypass status
+
+- **Bypass is implemented but dormant.** The customer has not approved it; the sequence of operations was sent for approval on 2026-10-05 and the function may never be used. Do not bind the bypass HMI controls or test bypass in the field until the customer approves. No campaign or CIP function depends on it: it does nothing unless `BYPASS.Mode_Selected` is written, and the extra gating terms in the campaign and CIP start permissives are inert while it is idle.
+- Keep the code. It is tested offline and cheap to carry; removing it would be a structural change.
+- If the customer declines, removal is a scripted revert of the Phase 3 and Phase 4 edits plus the UDT and tags; ask before doing it.

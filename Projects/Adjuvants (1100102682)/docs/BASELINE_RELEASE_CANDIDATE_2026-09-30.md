@@ -1,5 +1,7 @@
 # Adjuvants Baseline Release Candidate (2026-09-30)
 
+**Update 2026-10-06: Direct Discharge Bypass is implemented but DORMANT pending customer approval (see `CURRENT_DECISIONS.md`). Test the rest of this candidate first; the bypass sections of the test procedure are deferred.**
+
 **Status: release candidate for Studio 5000 import and bench/field testing. It has NOT been imported into Studio, verified by the Logix compiler, downloaded to a controller, or tested on hardware.** Everything in the "Static and offline results" section was produced by repository tools that read the L5X text. The scan emulator interprets ladder text with Logix rung semantics and a fixed virtual scan time; it is an engineering aid, not a controller.
 
 ## 1. Source revision
@@ -32,6 +34,7 @@ To confirm a checkout: `sha256sum` the L5X and compare; the commit that adds thi
 | R3 | `BLENDER_XFR` r36, r37 | BAG EMPTY counts only while `CAMPAIGN_ACTIVE` |
 | R4 | `BLENDER_XFR` r11, r15 | Pause ignored while `ABORT_PENDING`, so the abort purge cannot be stranded |
 | R5 | `BLENDER_XFR` r3 | Start blocked until BBU stall band, stall time and minimum delivery are entered (no-switch mode) |
+| R6 (2026-10-06) | `BLENDER_XFR` r3 | Start blocked while a selected hopper's airlock auto speed (`X01ALK03/04_VFD.CMD_SPD.HA_SP`) is 0. L5X SHA-256 after R6: `98b1e1c0519c925c58f7cd74d8911d44aef5ceec544fcaec5ae8675625b2ee84` (the `d4ae6124…` value in section 1 is the merged baseline before R6) |
 
 ### 2.2 Direct Discharge Bypass (behavior)
 
@@ -65,7 +68,7 @@ S1 (defect): `SIM_TEST_SETUP` cleared `SIM_LOAD_BASELINE_PB` before the BBU stal
 
 Important consequences to know before reading the diff:
 
-- `CONVEY_CONFIG` is now "the route code in force". While bypass is active it follows `BYPASS.Route_Config`, so entering bypass invalidates the campaign hose confirmation. That is deliberate and conservative.
+- `CONVEY_CONFIG` is now "the route code in force". While bypass mode is granted (from selection, even at idle) it follows `BYPASS.Route_Config`, so entering bypass mode invalidates the campaign hose confirmation. That is deliberate and conservative.
 - Bypass feed reuses `BLENDER_XFR.SCH01_REFILL` and `SCH02_REFILL` through an added OR leg, so every refill device rung is unchanged and each refill tag still has one OTE.
 - `SPG_BLP_XFR.Enabled` is still written at one place only (`BLENDER_XFR` r145), now with a bypass OR leg.
 - The history array grew and the new UDT was added; both are structural (section 6).
@@ -104,7 +107,7 @@ Not covered by anything above: Logix compile, AOI behavior (the emulator treats 
 
 ### 5.1 STUDIO and HMI VERIFICATION REQUIRED
 
-1. Import the L5X (offline) and run Verify on every routine. The repository tools are not the Logix compiler.
+1. Import the L5X (offline) and run Verify on every routine. The repository tools are not the Logix compiler. **Update 2026-10-05: the engineer reported that the project opened and built from the current L5X. Warnings, if any, were not captured here.**
 2. Structural download plan: `CAMPAIGN_HISTORY` array resize and the new UDT `SPG_BYPASS_CONTROL` are data-type/tag structure changes. Do them offline, expect the existing 30 history records **not** to be migrated (the new records 31 to 100 start empty), and plan for that in the HMI and reports.
 3. Confirm online edits are not attempted on the changed datatypes.
 4. Weintek bindings: bypass screen per the contract in `HMI_PLC_CONTRACT_2026-09-29.md`; history screen for 100 records and the view index range 0 to 99; `OPERATION_MODE` display; `SIM_HMI_BYPASS_BAG_PB`.
