@@ -1,5 +1,23 @@
 # Known Issues / Review Queue
 
+## 2026-10-29 revision status (SOO draft of 26 Oct 2026, bypass removed)
+
+Open items after this revision (none closed until Studio import/verify and bench/field tests). Detail and SOO questions: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`.
+
+| ID | Item | Type |
+|---|---|---|
+| S2 | Studio import/verify of the 2026-10-29 L5X; structural download (`SPG_LAST_BAG`/`LAST_BAG` added, `SPG_BYPASS_CONTROL`/`BYPASS` removed); Weintek bindings (Last Bag screen, empty indications, bypass screen removed, bag-count entry removed, Stop/Continue bound to Pause/Resume) | STUDIO/HMI |
+| Q3 | SOO draft names `X01SCH04`/`X01SCH08` as hopper CIP water valves; they are the Solimar pads, and the water valves are untagged. Correct in the SOO revision | SOO |
+| Q4 | One bag per hopper load (SOO N3 to N7): a bag larger than the hopper needs BAG EMPTY at high level and a second BAG LOADED for the same physical bag (counted twice). Confirm bag size against hopper capacity | SOO/PROCESS |
+| Q5 | Last Bag small-remainder rule (refill at least half of Remaining when Remaining is under twice the cutoff allowance) is Proposed | PROCESS |
+| Q6 | Last Bag in a mixed BBU01 + BGD01 campaign; bag-dump End Operation not implemented | SOO |
+| P1 | Last Bag settings `Max_Qty_SP`, `Cutoff_SP`, `Settle_Time_SP`, `Tolerance_SP` and the Empty Hopper Weights need commissioning values (zero maximum or settling time blocks Last Bag) | PROCESS |
+| X1 | Deferred by scope: optional dual campaign (SOO s3), bag-dump accumulation/Transfer Hopper/End Operation (s3, Open), fixed-order wet CIP and drying (s5 to s8, open flow paths) | SCOPE |
+| T1 | Autonomous `SIM_TEST_*` harness still uses the removed bag budget; use the HMI SIM session | TEST TOOL |
+| R6 | Re-applied 2026-10-29 (missing from the Oct 29 Studio project) | FIXED |
+| F2, F3, F5, H1, D1, W1, Q1 | Unchanged from the table below | as below |
+| F1, F4, Q2 | Closed: bypass removed | CLOSED |
+
 ## 2026-09-30 baseline release candidate status
 
 Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architecture; the 2026-09-30 candidate has static and offline-emulation evidence for them (see `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` and `tests/TEST_MATRIX.md`) but **none is closed until Studio import/verify and bench/field tests are done**. Bypass (item 12) is now implemented. Open items after this revision:

@@ -2,6 +2,41 @@
 
 This contract uses Logix tags in the edited current export. The Weintek project is not available here; the HMI builder must bind these exact tags and use momentary commands. The screenshots supplied by the engineer show the intended equipment, sources, destination choice, bag indications and campaign controls, but do not establish actual tag bindings. PLC permissives remain authoritative even if an HMI button is shown enabled.
 
+## 2026-10-29 changes (SOO draft of 26 Oct 2026; read this first)
+
+These rows supersede the older rows below where they conflict.
+
+**Removed:** the whole bypass screen (`BYPASS.*`, `SIM_HMI_BYPASS_BAG_PB`) and the bag-count entry. `BBU_BAGS_REQUESTED` and `BBU_BAGS_UNASSIGNED` no longer drive the campaign; do not ask for them at setup (`BBU_BAGS_COMPLETED` stays as the emptied-bag count). Value 2 of `OPERATION_MODE` is no longer used.
+
+### Campaign setup and status
+
+| PLC tag / datatype | HMI control and display | Enable/permissive and operator text |
+|---|---|---|
+| `SCH01_EMPTY`, `SCH02_EMPTY` / BOOL, read only | Empty indication next to each hopper weight | "Empty (at or below Empty Hopper Weight)". Requires a valid load cell |
+| `X01SCH01_LDC01.EMPTYALM.SP`, `X01SCH02_LDC01.EMPTYALM.SP` / REAL | Empty Hopper Weight setting per hopper (lb), supervisor level | A status setting; it does not tare or zero the scale. Also the convey stop point |
+| `CAMPAIGN_HOPPERS_EMPTY` / BOOL, read only | Start ready condition | "Start blocked: an assigned hopper is not empty". Unassigned hoppers do not matter |
+| `SPG_BLP_XFR.Start_PB` | Start | Enable with `CONFIG_VALID`, `CAMPAIGN_HOPPERS_EMPTY`, BLENDER idle. Dialog: "Start campaign for [material], [route]?" (no bag count) |
+| `BLENDER_XFR.BBU01_BAG_LOADED_PB`, `.BBU02_BAG_LOADED_PB` | BAG LOADED | Enable while `LAST_BAG.BBU0n_Arm_Window`, the hopper is selected and `BBU0n_BAG_ACTIVE` = 0. One press authorizes one bag for one hopper load |
+| `BBU1_Bag_Empty`, `BBU2_Bag_Empty` | BAG EMPTY | Enable while `BBU0n_BAG_ACTIVE` and `BBU0n_MATERIAL_SEEN`. "This stops the feed and releases the hopper to convey" (normal loading). During the final charge it only ends the bag |
+| `BLENDER_XFR.WAIT_REASON` / DINT | New codes 18 (SCH01) / 19 (SCH02): "Bag loaded, hopper not filling (high level, no flow or dust collection): press BAG EMPTY when the bag is done" | Other codes unchanged |
+| `SPG_BLP_XFR.Pause_PB` / `.Resume_PB` | The SOO **Stop / Continue** buttons | "Stop: feed stops; a running convey stops its feed and purges the line, then holds." Do not label `SPG_BLP_XFR.Stop_PB` (hard reset, no purge, no history) as Stop |
+
+### Last Bag screen (`LAST_BAG`)
+
+| PLC tag / datatype | HMI control and display | Enable/permissive and operator text |
+|---|---|---|
+| `LAST_BAG.Target_Entry` / REAL | Final addition entry, lb | Range 0 to `Max_Qty_SP`; editable in phases 0 to 2. Show `Max_Qty_SP` beside it |
+| `LAST_BAG.Hopper` / DINT | Final-charge hopper (1 SCH01, 2 SCH02) | Only with both hoppers selected; the PLC sets it for a one-hopper campaign. Not editable after the request |
+| `LAST_BAG.Request_PB` / BOOL momentary | LAST BAG | Enable when `BLENDER_XFR.CAMPAIGN_ACTIVE`, `LAST_BAG.Phase` = 0, `Entry_Valid`. Dialog shows campaign, destination, hopper and target. On `Request_Rejected` show `Reject_Reason`: 1 no campaign or abort in progress, 2 settings or target invalid, 3 hopper not usable |
+| `LAST_BAG.Confirm_PB` / BOOL momentary | CONFIRM FINAL TARGET | Phase 2 and `Hopper_Empty`. Shows destination, hopper, target, maximum |
+| `LAST_BAG.Cancel_PB` / BOOL momentary | CANCEL LAST BAG (Proposed) | Phases 1 and 2 only |
+| `LAST_BAG.Convey_Continue_PB` / BOOL momentary | CONVEY AND CONTINUE (Proposed) | Only while `Convey_Continue_Avail`. "Transfer the partial charge now and refill for the rest" |
+| `LAST_BAG.Phase`, `.Wait_Reason` / DINT, read only | Step and prompt | Phase: 0 normal, 1 finishing normal loads, 2 confirm target, 3 final fill, 4 final convey, 5 complete. Wait: 1 finish normal loads (BAG EMPTY each), 2 confirm target, 3 final hopper not empty, 4 capturing start weight, 5 load the final bag (BAG LOADED), 6 filling, 7 no flow (BAG EMPTY then a new bag, Convey and Continue, or Abort), 8 stopped short (Convey and Continue or Abort), 9 target reached, settling, 10 final convey, 11 complete |
+| `LAST_BAG.Target`, `.Transferred`, `.Remaining`, `.Fill_Progress`, `.Fill_Target_Wt`, `.Start_Wt` / REAL, read only | Original Final Target, Final Quantity Transferred, Remaining Final Quantity, current refill progress | Required by SOO section 4 campaign display |
+| `LAST_BAG.High_Level_Hold`, `.Request_Rejected`, `.Complete` / BOOL, read only | Indications | "High level: refill stopped, target retained" |
+| `LAST_BAG.Max_Qty_SP`, `.Cutoff_SP`, `.Settle_Time_SP`, `.Tolerance_SP` / REAL | Supervisor settings: Maximum Final Quantity (lb), feed cutoff allowance (lb), settling time (s), completion tolerance (lb) | Zero maximum or settling time blocks Last Bag (`Settings_Valid` = 0) |
+
+
 ## Normal campaign setup and route
 
 | PLC tag / datatype | HMI control and display | Enable/permissive and operator text |
@@ -58,7 +93,7 @@ With `HOSE_SWITCHES_INSTALLED=1`, the PLC uses installed route `.MI` proof inste
 
 The autonomous `SIM_TEST_*` runner/driver remains an engineering regression tool. Its case/phase commands are not required for manual HMI SIM and should not be placed on the normal operator screen.
 
-## Bypass screen contract (defined, DORMANT: do not build or bind until the customer approves bypass)
+## Bypass screen contract (REMOVED 2026-10-29: do not build; the PLC tags no longer exist)
 
 Structure: controller tag `BYPASS` of type `SPG_BYPASS_CONTROL`. Bind only the members below for input; everything else is PLC-owned and read-only on the HMI. Full member descriptions are in `Adjuvants_current_datatypes.md`.
 

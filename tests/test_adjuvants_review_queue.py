@@ -45,11 +45,11 @@ def writers(tag):
 class StaticQueue(unittest.TestCase):
     def test_item3_route_table_matches_hose_station(self):
         text = {(h, n): t for h, n, t in rungs()}
-        valves = text[("Devices / Valves", 2)]
+        valves = text[("Devices / Valves", 2)].replace(" ", "")  # spacing carries no meaning in neutral text
         sch1, sch2 = valves.split(",XIC(CONVEY_LANE2_CALL)")[0], "XIC(CONVEY_LANE2_CALL)" + valves.split(",XIC(CONVEY_LANE2_CALL)")[1]
         for lane, destination_valve, wanted in ((sch1, "BDR01_SELECTED", "X01VLV09"), (sch1, "BDR02_SELECTED", "X01VLV08"),
                                                 (sch2, "BDR01_SELECTED", "X01VLV07"), (sch2, "BDR02_SELECTED", "X01VLV10")):
-            leg = lane.split(f"XIC(BLENDER_XFR.{destination_valve}) ")[1].split(" ,")[0].split("]")[0]
+            leg = lane.split(f"XIC(BLENDER_XFR.{destination_valve})")[1].split(",")[0].split("]")[0]
             self.assertTrue(leg.startswith(f"XIC({wanted}_FYO.MO)"), (destination_valve, wanted, leg[:60]))
             for other in {"X01VLV07", "X01VLV08", "X01VLV09", "X01VLV10"} - {wanted}:
                 self.assertIn(f"XIO({other}_FYO.MO)", leg)
@@ -122,20 +122,11 @@ class DynamicQueue(unittest.TestCase):
         from test_adjuvants_scan_emulation import normal_bench, step, run_until
 
     def test_item1_item4_dual_hopper_priority_overlap_and_ownership(self):
-        """3 shared bags: BBU01 and BBU02 are both armed up front (the last bag is held for the next hopper), so the alternate hopper refills during a convey."""
-        b = sim_session()
-        b.set("BLENDER_XFR.BLENDER_CONFIG", 1)
-        b.set("BLENDER_XFR.SCH01_SELECTED", 1)
-        b.set("BLENDER_XFR.SCH02_SELECTED", 1)
-        b.set("BLENDER_XFR.BBU_BAGS_REQUESTED", 3)
-        b.scan(2)
-        b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
-        b.scan(2)
-        b._armed = {1: False, 2: False}
-        b.press("SPG_BLP_XFR.Start_PB")
+        """Both BBUs loaded up front: SCH01 conveys first, the alternate hopper refills during a convey, strict alternation after."""
+        b = normal_bench(route=(1, True, True), bags={1: 2, 2: 1}, final=None)
         order, overlap, same_hopper, both_lanes = [], 0, 0, 0
-        for _ in range(1500):
-            b.operator_bags(True, True)
+        for _ in range(4000):
+            b.operator_step()
             b.scan()
             owner = int(b.g("BLENDER_XFR.ACTIVE_CONVEY_HOPPER"))
             if owner and (not order or order[-1] != owner):
@@ -145,29 +136,16 @@ class DynamicQueue(unittest.TestCase):
             if (owner == 1 and b.g("BLENDER_XFR.SCH01_REFILL")) or (owner == 2 and b.g("BLENDER_XFR.SCH02_REFILL")):
                 same_hopper += 1
             both_lanes += 1 if (b.g("CONVEY_LANE1_CALL") and b.g("CONVEY_LANE2_CALL")) else 0
-        self.assertEqual(order[:2], [1, 2], "SCH01 has startup priority, then the alternate hopper")
+        self.assertEqual(order, [1, 2, 1], "SCH01 has startup priority, then strict alternation")
         self.assertGreater(overlap, 0, "opposite-hopper refill overlaps a convey")
         self.assertEqual((same_hopper, both_lanes), (0, 0), "never the same hopper, never two lanes")
 
-    def test_item4_single_bag_with_both_hoppers_selected_finishes_without_waiting_forever(self):
-        b = sim_session()
-        b.set("BLENDER_XFR.BLENDER_CONFIG", 1)
-        b.set("BLENDER_XFR.SCH01_SELECTED", 1)
-        b.set("BLENDER_XFR.SCH02_SELECTED", 1)
-        b.set("BLENDER_XFR.BBU_BAGS_REQUESTED", 1)
-        b.scan(2)
-        b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
-        b.scan(2)
-        b._armed = {1: False, 2: False}
-        b.press("SPG_BLP_XFR.Start_PB")
-        for _ in range(6000):
-            b.operator_bags(True, True)
-            b.scan()
-            if not b.g("BLENDER_XFR.ENABLED") and b.scans > 50:
-                break
-        self.assertFalse(b.g("BLENDER_XFR.ENABLED"))
+    def test_item4_last_bag_ends_a_dual_hopper_campaign_when_one_hopper_has_no_more_work(self):
+        b = normal_bench(route=(1, True, True), bags={1: 1, 2: 0}, final=(1, 100.0))
+        self.assertTrue(run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED") and e.scans > 50, 900))
         self.assertEqual(int(b.g("BLENDER_XFR.BBU_BAGS_COMPLETED")), 1)
-        self.assertEqual(int(b.g("BLENDER_XFR.CAMPAIGN_INDEX")), 1)
+        self.assertEqual((int(b.g("BLENDER_XFR.CAMPAIGN_INDEX")), int(b.g("BLENDER_XFR.CAMPAIGN_HISTORY[0].COMPLETED_SUCCESSFULLY"))), (1, 1))
+        self.assertEqual(int(b.g("BLENDER_XFR.SCH02_CONVEY_COUNT")), 0)
 
     def test_item13_stop_is_a_hard_reset_with_no_purge_and_no_history(self):
         for where in ("refill", "convey"):
@@ -196,7 +174,7 @@ class DynamicQueue(unittest.TestCase):
         b.set("SIM_PLANT.Forced_Faults", 1 << 4)
         seen = []
         for _ in range(300):
-            b.operator_bags(True, False)
+            b.operator_step()
             b.scan()
             if not seen or seen[-1] != spg(b):
                 seen.append(spg(b))
@@ -204,10 +182,11 @@ class DynamicQueue(unittest.TestCase):
         b.set("SIM_PLANT.Forced_Faults", 0)
         step(b, 30)
         alarm_reset(b)
-        done = run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 400)
+        done = run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 600)
         self.assertTrue(done)
-        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 199.5, places=1)
-        self.assertEqual((int(b.g("BLENDER_XFR.SCH01_CONVEY_COUNT")), int(b.g("BLENDER_XFR.CAMPAIGN_INDEX"))), (2, 1))
+        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 349.5, places=1, msg="200 lb bag (split over two conveys) plus 150 lb Last Bag")
+        self.assertGreaterEqual(int(b.g("BLENDER_XFR.SCH01_CONVEY_COUNT")), 3)
+        self.assertEqual(int(b.g("BLENDER_XFR.CAMPAIGN_INDEX")), 1)
 
     def test_item2_finding_H1_hihi_pressure_goes_to_purge_not_to_state_6(self):
         """CHARACTERIZATION of current behavior (finding H1, decision needed): a high-high pressure alarm drops the call timer
@@ -219,7 +198,7 @@ class DynamicQueue(unittest.TestCase):
         b.set("SIM_PLANT.P_Air", 13.0)  # SIM page: pushes simulated line pressure above X01BLP01_PT.HIHIALM.SP (12.0)
         states = []
         for _ in range(600):
-            b.operator_bags(True, False)
+            b.operator_step()
             b.scan()
             if not states or states[-1] != spg(b):
                 states.append(spg(b))
@@ -232,7 +211,6 @@ class DynamicQueue(unittest.TestCase):
             b.set("BLENDER_XFR.BLENDER_CONFIG", 1)
             b.set("BLENDER_XFR.SCH01_SELECTED", s1)
             b.set("BLENDER_XFR.SCH02_SELECTED", s2)
-            b.set("BLENDER_XFR.BBU_BAGS_REQUESTED", 1)
             b.scan(2)
             b.press("BLENDER_XFR.HOSE_LINEUP_CONFIRM_PB")
             b.scan(2)
@@ -261,8 +239,8 @@ class DynamicQueue(unittest.TestCase):
         run_until(b, lambda e: spg(e) == (4,), 300)
         b.set("X01ALK04_VFD.CMD_SPD.HA_SP", 0.0)  # SCH02 airlock, not selected
         self.assertEqual(b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), 1)
-        self.assertTrue(run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 400))
-        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 199.5, places=1)
+        self.assertTrue(run_until(b, lambda e: not e.g("BLENDER_XFR.ENABLED"), 600))
+        self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 349.5, places=1)
         b = normal_bench()
         run_until(b, lambda e: spg(e) == (4,), 300)
         b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 0.0)
@@ -270,13 +248,12 @@ class DynamicQueue(unittest.TestCase):
         self.assertEqual((b.g("BLENDER_XFR.SEQUENCE_SETPOINTS_VALID"), b.g("BLENDER_XFR.ENABLED"), b.g("BLENDER_XFR.ABORT_PENDING")), (0, 1, 0))
 
     def test_item10_solimar_pulses_only_during_own_lane_convey(self):
-        for route, tag, other in (((1, True, False, 1), "X01SCH04_FYO.MO", "X01SCH08_FYO.MO"), ((2, False, True, 1), "X01SCH08_FYO.MO", "X01SCH04_FYO.MO")):
+        for route, tag, other in (((1, True, False), "X01SCH04_FYO.MO", "X01SCH08_FYO.MO"), ((2, False, True), "X01SCH08_FYO.MO", "X01SCH04_FYO.MO")):
             with self.subTest(tag):
-                b = normal_bench(route)
-                use = (route[1], route[2])
+                b = normal_bench(route, final=(1 if route[1] else 2, 150.0))
                 edges, last, outside, other_edges = 0, 0, 0, 0
-                for _ in range(3000):
-                    b.operator_bags(*use)
+                for _ in range(5000):
+                    b.operator_step()
                     b.scan()
                     v = int(b.g(tag))
                     edges += 1 if v != last else 0

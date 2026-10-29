@@ -1,5 +1,7 @@
 # Direct Discharge Bypass: implementation design (2026-09-30)
 
+**REMOVED 2026-10-29.** The engineer withdrew the bypass; `phase7_soo_2026_10_26.py` removed the routine, UDT, tags and every bypass leg. This document is historical.
+
 **Status: APPLIED (Phase 3, 2026-09-30). The as-built deviations are listed in section 10; where they differ from sections 2 to 9, section 10 governs.** It turns the contract in `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` into a rung-level change list, derived from a full read of the 2026-09-29 candidate. It supersedes that package only where it says so explicitly (section 9).
 
 Governing decisions (from the engineer, not reopened here): `SPG_BLP_XFR` stays the only blower/convey owner; bypass uses the existing physical lane (BBU01 to SCH01 or BBU02 to SCH02, to BDR01 or BDR02); BGD is not part of bypass; bypass never touches counted-campaign accounting or history; Pause and Abort follow the 2026-09-29 semantics.

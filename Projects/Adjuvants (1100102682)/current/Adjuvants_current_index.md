@@ -88,14 +88,14 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:MainProgram | aa_SIM_TEST_PRE | RLL | 5 |
 | Program:MainProgram | BLENDER_XFR | RLL | 165 |
 | Program:MainProgram | MainRoutine | RLL | 6 |
-| Program:MainProgram | SIM_HMI_SESSION | RLL | 12 |
+| Program:MainProgram | SIM_HMI_SESSION | RLL | 10 |
 | Program:MainProgram | SIM_TEST_DRIVER | RLL | 18 |
 | Program:MainProgram | SIM_TEST_RUNNER | RLL | 15 |
 | Program:MainProgram | SIM_TEST_SETUP | RLL | 17 |
 | Program:MainProgram | SPG_BLP_XFR | RLL | 47 |
 | Program:MainProgram | SPG_CIP | RLL | 65 |
-| Program:MainProgram | UTILITY | RLL | 41 |
-| Program:MainProgram | BYPASS_XFR | RLL | 63 |
+| Program:MainProgram | UTILITY | RLL | 48 |
+| Program:MainProgram | LAST_BAG | RLL | 43 |
 | Program:Mapping | MainRoutine | RLL | 5 |
 | Program:Mapping | Panel_1_AI | RLL | 3 |
 | Program:Mapping | Panel_1_AO | RLL | 1 |
@@ -118,6 +118,6 @@ Programs execute in the order listed within each task. Scan order is where a sur
 ## Size
 
 
-- Raw L5X: 2,790,006 bytes (~697,501-871,876 tokens)
-- Scrubbed: 413,498 bytes (~103,374-129,218 tokens)
-- Reduction: 6.7x
+- Raw L5X: 2,850,668 bytes (~712,667-890,833 tokens)
+- Scrubbed: 413,691 bytes (~103,422-129,278 tokens)
+- Reduction: 6.9x

@@ -2,7 +2,7 @@
 
 This file contains the project decisions that an agent should treat as current until the engineer changes them.
 
-Last consolidated: 2026-09-29.
+Last consolidated: 2026-09-29. **Read the 2026-10-29 section at the end first: it supersedes the bypass, bag-budget, hopper-high release and Pause wording above.**
 
 ## Campaign routing
 
@@ -192,8 +192,23 @@ Resolved by the engineer; they supersede older wording above (including "bypass 
 - Legacy tags are retained. No broad refactor was done.
 - Open by decision: wet CIP confirmation (W1) is preserved, not fixed; hopper inlet valve versus convey is a field question.
 
-## 2026-10-06 bypass status
+## 2026-10-06 bypass status (SUPERSEDED 2026-10-29: bypass removed)
 
 - **Bypass is implemented but dormant.** The customer has not approved it; the sequence of operations was sent for approval on 2026-10-05 and the function may never be used. Do not bind the bypass HMI controls or test bypass in the field until the customer approves. No campaign or CIP function depends on it: it does nothing unless `BYPASS.Mode_Selected` is written, and the extra gating terms in the campaign and CIP start permissives are inert while it is idle.
 - Keep the code. It is tested offline and cheap to carry; removing it would be a structural change.
 - If the customer declines, removal is a scripted revert of the Phase 3 and Phase 4 edits plus the UDT and tags; ask before doing it.
+
+## 2026-10-29 decisions (SOO customer review draft of 26 Oct 2026)
+
+Engineer instruction 2026-10-29 plus the SOO draft sent for approval after the customer meeting. Implementation record: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`. They supersede older wording above where they conflict.
+
+- **Bypass is removed.** It is no longer desired. `BYPASS_XFR`, `SPG_BYPASS_CONTROL`, `BYPASS` and `SIM_HMI_BYPASS_BAG_PB` are gone; the "dump to blender" requirement is withdrawn. Do not reintroduce it without a new instruction.
+- **Empty Hopper Weight** is `X01SCHnn_LDC01.EMPTYALM.SP` (customer-configurable, a status setting, never a tare). Every hopper assigned to a campaign must be at or below it to Start; an unassigned hopper does not block. Convey discharge ends at or below it, then the timed purge runs.
+- **BAG EMPTY is the only normal convey release** for a BBU hopper. Hopper high and refill stall stop refill only; stall never counts a bag. One Bag Loaded/Bag Empty pair serves one hopper load (open question 2 in the plan document: bags larger than the hopper).
+- **A campaign runs until Last Bag.** `BBU_BAGS_REQUESTED` no longer limits arming or ends a campaign and is not required at Start (tag kept for HMI and history).
+- **Strict alternation** while both hoppers are selected; SCH01 has startup priority; an incomplete convey keeps the turn.
+- **Last Bag / final quantity** is implemented as `MainProgram/LAST_BAG` (tag `LAST_BAG`). Settings: `Max_Qty_SP` and `Settle_Time_SP` must be nonzero; `Cutoff_SP`, `Tolerance_SP`. Proposed items implemented as proposed: Convey and Continue, Cancel before confirmation, half-of-Remaining minimum refill.
+- **Pause (HMI Stop/Continue)** during a running convey stops the discharge airlock and lets SPG finish the purge before holding; the partial delivery is accounted once and the hopper keeps its turn. The hard `SPG_BLP_XFR.Stop_PB` is unchanged (D1) and is not the SOO Stop.
+- **`X01SCH04` / `X01SCH08` are the Solimar pads** (confirmed by the engineer). The SOO draft naming them hopper CIP water valves is an error; those water valves have no P&ID tags and no PLC I/O.
+- **Deferred until approved or decided:** the optional dual campaign (SOO section 3), the bag-dump Load Ready accumulation / Transfer Hopper / End Operation rework (section 3, marked Open), and the fixed-order wet CIP and drying sequences (sections 5 to 8, open flow paths). Existing CIP and bag-dump behavior is unchanged.
+- R6 (Start blocked while a selected hopper's `HA_SP` is 0) is kept; it was missing from the Oct 29 Studio project and was re-applied.

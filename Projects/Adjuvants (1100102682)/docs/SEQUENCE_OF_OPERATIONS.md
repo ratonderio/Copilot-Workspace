@@ -6,9 +6,20 @@ Exact state numbers and exact tag names must be verified against the files under
 
 The 2026-09-29 design direction restores the original flexible hopper-to-blender routing. The late-September single-lane-per-campaign simplification is superseded.
 
+## 2026-10-29 basis (customer SOO review draft of 26 Oct 2026)
+
+Implemented 2026-10-29, offline-tested only. Where this section and older text below disagree, this section governs.
+
+1. **Setup and Start.** Destination, material, one or both hoppers, hose lineup confirmed for the full `CONVEY_CONFIG`. Start needs every assigned hopper at or below its Empty Hopper Weight (`X01SCHnn_LDC01.EMPTYALM.SP`, valid load cell): `CAMPAIGN_HOPPERS_EMPTY`. No bag count is entered.
+2. **Per hopper load.** BAG LOADED authorizes one bag; refill runs when the hopper is free (not transfer-ready, not conveying). Hopper high or a refill stall stops refill only (`WAIT_REASON` 18/19). BAG EMPTY counts the bag, stops its feed and releases the hopper for convey.
+3. **Turn and convey.** SCH01 first when both are selected, then strict alternation; the expected hopper is waited for. Convey runs until the hopper is at or below its Empty Hopper Weight, then the timed purge; pre/post settled weights are accounted once. An incomplete convey keeps the turn. Opposite-hopper refill may overlap a convey; same-hopper refill never does.
+4. **Last Bag.** Request with a target (at or below `LAST_BAG.Max_Qty_SP`) and, with both hoppers, the final hopper. New normal bags stop; authorized bags finish with their BAG EMPTY and convey. Confirm the target with the final hopper empty, load the final bag, fill to the target less the cutoff allowance, settle, convey, credit the measured decrease; repeat on the same hopper until Remaining is within tolerance, then the campaign completes and writes history. High level, no flow or an emptied final bag stop short: Convey and Continue (or BAG EMPTY then a new BAG LOADED, or Abort). Details: *Last Bag / final quantity* below.
+5. **Stop/Continue (Pause/Resume).** Feed and new transfers stop; a running convey stops its discharge airlock, finishes the line purge, accounts the partial delivery and keeps the turn. Resume requalifies route, valves and airflow. **Abort** (with Accept) purges when permitted and ends the campaign with an unsuccessful record; retained hopper material is not transferred. The hard Stop (`SPG_BLP_XFR.Stop_PB`) is unchanged and is not the SOO Stop.
+6. **Not yet implemented:** optional dual campaign, bag-dump accumulation/Transfer Hopper/End Operation, fixed-order wet CIP and drying (see `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`).
+
 ## Normal weighed campaign
 
-**Current commissioning basis:** No hose or BBU bag/door switches are installed. The HMI shows required hose connection(s) and requires operator confirmation bound to the full destination/hopper `CONVEY_CONFIG`. Changing the selected route revokes it. Both BBU01 and BBU02 use HMI BAG LOADED to arm an authorized physical bag and BAG EMPTY to finish it once; hopper high only stops refill/makes transfer-ready, and refill stall is a no-flow condition. One bag may fill and discharge a hopper several times.
+**Commissioning basis before 2026-10-29 (bag-count and hopper-high wording superseded by the section above):** No hose or BBU bag/door switches are installed. The HMI shows required hose connection(s) and requires operator confirmation bound to the full destination/hopper `CONVEY_CONFIG`. Changing the selected route revokes it. Both BBU01 and BBU02 use HMI BAG LOADED to arm an authorized physical bag and BAG EMPTY to finish it once; hopper high only stops refill/makes transfer-ready, and refill stall is a no-flow condition. One bag may fill and discharge a hopper several times.
 
 When both hoppers are ready initially, SCH01 takes first convey. After each transfer, the expected alternate has priority and the sequence waits if it still has work but is not ready; if it has no work, the remaining hopper continues. Refill of the opposite hopper may overlap convey; normal same-hopper refill may not.
 
@@ -173,32 +184,23 @@ At the architectural level, the campaign must not complete merely because one ho
 
 The exact bag/load completion semantics must be reconstructed from the restored/current code before they are modified.
 
+## Last Bag / final quantity
+
+Routine `MainProgram/LAST_BAG`, tag `LAST_BAG` (UDT `SPG_LAST_BAG`). State model and writer boundaries: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md` section 4.
+
+1. **Request (F1).** Write `Target_Entry` (lb) and, in a two-hopper campaign, `Hopper` (1 SCH01/BBU01, 2 SCH02/BBU02; a one-hopper campaign sets it). Press `Request_PB`. Accepted only during an active campaign that is not aborting, with valid settings, `0 < Target_Entry <= Max_Qty_SP` and a BBU-fed hopper of the campaign; otherwise `Request_Rejected` with `Reject_Reason` 1 (no campaign or aborting), 2 (settings or entry), 3 (hopper). Phase 1: BAG LOADED windows close; authorized bags finish.
+2. **Finish normal loads (F2).** Each remaining load needs its BAG EMPTY and convey; material left with no bag is conveyed. Phase 2 when nothing is left (`Normal_Loads_Clear`). `Cancel_PB` in phases 1 and 2 returns to normal loading (Proposed).
+3. **Confirm (F3).** Target adjustable until `Confirm_PB`; confirmation needs the final hopper empty. `Target` and `Remaining` = entry, `Transferred` = 0. Phase 3.
+4. **Fill (F4).** Stable start weight captured (campaign weight band/time), then a new BAG LOADED for the final hopper's BBU (only that BBU is accepted). Refill stops at `Start_Wt + Fill_Add`, `Fill_Add` = Remaining less `Cutoff_SP` but at least half of Remaining (Proposed). Settle `Settle_Time_SP`, then release to convey.
+5. **Stopped short.** High level: `High_Level_Hold`, refill stays off, target retained. No flow or the bag emptied: refill off. `Convey_Continue_Avail` offers Convey and Continue (Proposed) or Abort. A BAG EMPTY during the final fill counts the bag but does not release the convey; a new BAG LOADED continues the fill.
+6. **Convey and account (F5).** Normal turn, convey to Empty Hopper Weight, purge, settled post weight. Each completed final convey adds its measured decrease once to `Transferred`; `Remaining` = Target less Transferred, minimum 0.
+7. **Continue or complete (F6).** Hopper emptied: Remaining above `Tolerance_SP` refills the same hopper (phase 3, the final bag authorization retained); otherwise phase 5: the final bag is released (not counted as emptied), BBU source work completes and the campaign completes with a successful history record. Pause, Abort, Stop and power-up behave as for the campaign; Abort or Stop resets Last Bag with the campaign.
+
+Settings: `Max_Qty_SP` and `Settle_Time_SP` must be nonzero (zero blocks Last Bag), `Cutoff_SP >= 0`, `0 <= Tolerance_SP < Max_Qty_SP`. HMI wait codes: `LAST_BAG.Wait_Reason` (see `../tests/HMI_TEST_PROCEDURE.md` section 0).
+
 ## Direct dump / bypass
 
-**Implemented 2026-09-30 (`MainProgram/BYPASS_XFR`); not yet run on a controller. DORMANT: the customer has not approved this function (sequence of operations sent for approval 2026-10-05). Do not bind a Start control or present it to operators until the customer approves.**
-
-1. Operator selects bypass mode, source hopper (1 BBU01/SCH01, 2 BBU02/SCH02) and destination (1 BDR01, 2 BDR02). PLC grants the mode only when the campaign and both CIP modes are idle.
-2. Operator confirms the hose route (no hose switches installed) and presses Start. Start needs a valid route, nonzero coherent setpoints, weights valid, vessels closed, no convey fault and SPG idle.
-3. Phase 1: bypass calls the lane and enables SPG. SPG positions route valves, starts the blower and establishes airflow. No feed yet.
-4. Phase 2: when SPG is in convey state 4, BBU feed runs through the existing refill devices. High hopper level holds feed (convey continues); feed resumes below `High_Resume_Weight_SP`.
-5. End: feed stops, convey continues until the hopper is at or below `Line_Clear_Weight_SP` for the weight stability time, then the call drops, SPG purges, and bypass releases with `Complete` set. Timeout goes to recovery (`Fault_Reason` 3).
-6. Pause: feed, blower, fan and airlocks stop; ownership kept. Resume requalifies route, valves and airflow. Abort: feed off, fault-aware purge, release with `Complete` clear; ignored during purge.
-7. Faults, Stop or sequence reset and power-up leave `Recovery_Required` set (material may remain); bypass never resumes by itself.
-
-Bypass never changes campaign weight, bag counts, convey counts, campaign index or history. State model, scan rules and as-built notes: `BYPASS_DESIGN_2026-09-30.md`.
-
-### Earlier requirement statement (kept for traceability)
-
-The direct dump-to-blender path is a distinct operating function intended to move material onward without normal scale-hopper weighing/accounting.
-
-It must:
-
-- use a valid route to the selected blender
-- not conflict with an active normal convey
-- not accidentally increment normal weighed campaign totals
-- have explicit completion/stop/abort behavior
-
-Restoring swappable hoses does not remove this requirement.
+**Removed 2026-10-29** (engineer: no longer desired). The design and as-built record remain in `BYPASS_DESIGN_2026-09-30.md` and Git history for reference only.
 
 ## Stop / pause / abort
 
@@ -265,9 +267,9 @@ Rung references are to `Adjuvants_current.L5X`; checks are in `tests/test_adjuva
 ### Next-hopper scheduler (`BLENDER_XFR` r67 to r95)
 
 - At Start `NEXT_HOPPER` is set to SCH01 when SCH01 is selected, otherwise SCH02 (r22, r23). With both selected and no convey yet (`LAST_CONVEY_HOPPER` = 0) the first transfer goes to SCH01 if it is transfer-ready, otherwise to SCH02 (r93, r94). After each convey (TRANS.7, r130, r131) `LAST_CONVEY_HOPPER` records it and `NEXT_HOPPER` becomes the alternate hopper if the alternate still has expected work, otherwise stays on the same hopper. While waiting in state 1 with no owner, r89 and r90 move `NEXT_HOPPER` to the other hopper if the expected one has no work left.
-- A hopper is transfer-ready when its high-level switch timer is done, or when its source work is finished and usable material remains (r72 to r74).
+- A hopper is transfer-ready after BAG EMPTY (r36/r37), on a Last Bag release (r72/r73), on SCH02 high level with the bag dump (r73), or when Last Bag has stopped normal loading and material remains with no bag (r74/r75). Before 2026-10-29, hopper high and a refill stall also released a convey.
 - If the expected hopper is not ready the campaign waits (wait reasons 1 to 8, 15, 16); if the other hopper still has work it waits for it; when only one hopper has work left it continues alone.
-- Ownership: `ACTIVE_CONVEY_HOPPER` is set at the hand-over (r91 to r94), cleared at TRANS.7 or TRANS.9 after accounting and purge. Same-hopper refill never overlaps its own convey (`NE(ACTIVE_CONVEY_HOPPER,n)`, r70, r71). The alternate hopper refills during a convey once its bag is armed. A shared bag budget holds the last bag for the next hopper (`BBUnn` arming r26 to r29), so with exactly two bags requested the second BBU is armed only when it becomes next.
+- Ownership: `ACTIVE_CONVEY_HOPPER` is set at the hand-over (r91 to r94), cleared at TRANS.7 or TRANS.9 after accounting and purge. Same-hopper refill never overlaps its own convey (`NE(ACTIVE_CONVEY_HOPPER,n)`, r70, r71). The alternate hopper refills during a convey once its bag is armed. (The shared bag budget that held the last bag for the next hopper was removed 2026-10-29; arming is r26/r27 inside the `LAST_BAG` BAG LOADED windows.)
 - `ACTIVE_REFILL_SOURCE` (1 BBU01, 2 BBU02, 3 BGD01) is a single value, so only one source refills at a time.
 
 ### Campaign accounting (`BLENDER_XFR` r114 to r133)
@@ -281,7 +283,7 @@ Rung references are to `Adjuvants_current.L5X`; checks are in `tests/test_adjuva
 
 ### Stop, Pause and Abort as implemented
 
-- **Pause** (`SPG_BLP_XFR.Pause_PB`): `CAMPAIGN_PAUSED` set, SPG to idle, blower, fan, airlock and refill off. Configuration, bag budget, counts, hopper material and preconvey weight are kept. Ignored while an abort is pending. **Resume** requalifies route, valves, blower and airflow, then continues; the delivered weight is committed once.
+- **Pause** (`SPG_BLP_XFR.Pause_PB`, the SOO Stop/Continue): `CAMPAIGN_PAUSED` set, refill and airlocks off. If SPG is conveying (4) or purging (5) it finishes the purge first (since 2026-10-29), the partial delivery is accounted and the hopper keeps the turn; otherwise SPG goes idle at once. Blower and fan stop once SPG is idle. Configuration, bag budget, counts, hopper material and preconvey weight are kept. Ignored while an abort is pending. **Resume** requalifies route, valves, blower and airflow, then continues; the delivered weight is committed once.
 - **Abort** (`Abort_PB`, then `Accept_PB`): `ABORT_PENDING`, feed stops, the line is purged when physical conditions permit (otherwise `CONVEY_RECOVERY_REQUIRED`, material may remain), then the campaign ends and a history record is written with `COMPLETED_SUCCESSFULLY` = 0, `ABORT_REASON` = 1 and the delivered weight so far. Pause during a pending abort is ignored; BAG EMPTY after an abort counts nothing.
 - **Stop** (`SPG_BLP_XFR.Stop_PB`, also sequence reset): hard reset in one scan. The campaign ends with no purge and **no history record**; equipment stops; the active bag flag is cleared; totals stay displayed until the next Start. See decision D1 in `REVIEW_QUEUE_RESOLUTION_2026-10-06.md`.
 - **High-pressure alarm in convey**: convey stops, purges, returns to idle; after the alarm is cleared and reset the campaign restarts the convey. SPG state 6 is not reached (finding H1).
