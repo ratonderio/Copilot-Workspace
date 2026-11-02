@@ -143,6 +143,37 @@ class Patch:
         end = self.text.index("</Tag>", start) + len("</Tag>")
         return start, end
 
+    # ------------------------------------------------------------ removal
+    def _cut(self, start: int, end: int) -> None:
+        if self.text[end:end + 1] == "\n":
+            end += 1
+        self.text = self.text[:start] + self.text[end:]
+
+    def remove_routine(self, program: str, routine: str) -> None:
+        self._cut(*self._routine_span(program, routine))
+
+    def remove_datatype(self, name: str) -> None:
+        start = self.text.index(f'<DataType Name="{name}" ')
+        self._cut(start, self.text.index("</DataType>", start) + len("</DataType>"))
+
+    def remove_controller_tag(self, name: str) -> None:
+        self._cut(*self.tag_span(name))
+
+    def remove_last_rung(self, program: str, routine: str, number: int) -> None:
+        """Delete a trailing rung only (no renumbering of later rungs is ever needed)."""
+        if number != self.rung_count(program, routine) - 1:
+            raise ValueError(f"{program}/{routine} r{number} is not the last rung")
+        self._cut(*self._rung_span(program, routine, number))
+
+    def set_tag_description(self, name: str, desc: str) -> None:
+        s, e = self.tag_span(name)
+        block = self.text[s:e]
+        new = re.sub(r"<Description>\n<!\[CDATA\[.*?\]\]>\n</Description>", f"<Description>\n<![CDATA[{desc}]]>\n</Description>", block, count=1, flags=re.S)
+        if new == block:
+            head_end = block.index(">") + 1
+            new = block[:head_end] + f"\n<Description>\n<![CDATA[{desc}]]>\n</Description>" + block[head_end:]
+        self.text = self.text[:s] + new + self.text[e:]
+
     def replace_once(self, old: str, new: str) -> None:
         if self.text.count(old) != 1:
             raise ValueError(f"expected exactly one match, found {self.text.count(old)}: {old[:80]}")

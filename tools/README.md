@@ -23,11 +23,11 @@ For the 2026-09-29 Adjuvants engineering candidate, run `python tools/verify_adj
 
 | Tool | Purpose |
 |---|---|
-| `l5x_patch.py` | Text-level L5X editor (`Patch`): guarded rung edits, insert/append rung, add routine, tags and datatypes. Preserves BOM and line endings; edits fail unless the expected text matches. |
-| `adjuvants_changes/phase*.py` | The exact scripted edits applied to `Adjuvants_current.L5X`, in order (phase 1, 2, 2b, 3, 3b fixes B1 to B4, 4). Re-running one against an already-edited L5X is refused by the guards. |
+| `l5x_patch.py` | Text-level L5X editor (`Patch`): guarded rung edits, insert/append rung, add or remove routine, tags and datatypes, remove trailing rungs, set tag descriptions. Preserves BOM and line endings; edits fail unless the expected text matches. |
+| `adjuvants_changes/phase*.py` | The exact scripted edits applied to `Adjuvants_current.L5X`, in order (phase 1, 2, 2b, 3, 3b fixes B1 to B4, 4, 6 R6). On 2026-10-29 the engineer's Studio export became the base; phase 6 was re-applied and `phase7_soo_2026_10_26.py` removed the bypass and implemented the SOO of 26 Oct 2026 (Last Bag). Re-running one against an already-edited L5X is refused by the guards. |
 | `regen_adjuvants_exports.py` | Regenerates the logic, tags, datatypes and index exports from the L5X. Always run after an L5X edit. |
 | `adjuvants_rung_query.py` | Find rungs by routine and regex term (writers/readers, rung numbers). |
-| `verify_adjuvants_implementation.py` | Static consistency check (XML, dump sync, new tags, extracted project). |
+| `verify_adjuvants_implementation.py` | Static consistency check (XML, dump sync, expected and removed tags, every rung operand resolves to a defined tag and UDT/AOI member, extracted project). Run before handing an L5X to Studio. |
 | `plc_scan_emulator.py` | Offline scan emulator with Logix rung semantics. An engineering aid only; it is not a controller, Studio or bench test. AOIs are treated as no-ops. |
-| `adjuvants_scenarios.py` | Bench, routes, bypass, CIP and fuzz scenarios built on the emulator. |
+| `adjuvants_scenarios.py` | Bench, SOO-style operator (BAG LOADED/EMPTY, Last Bag), routes, CIP and campaign fuzz scenarios built on the emulator. |
 | `adjuvants_udt_usage.py` | Reports UDT members that no rung references (report only; HMI use is invisible to it, so never remove members from this alone). |

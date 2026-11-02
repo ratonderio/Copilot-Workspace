@@ -68,10 +68,65 @@ for program in tree.getroot().iter("Program"):
 print(f"Full dump synchronization: {all_count} program rungs parsed and matched")
 
 tags = [row[0] for row in csv.reader((current / "Adjuvants_current_tags.csv").open(encoding="utf-8", newline="")) if row]
-for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "BYPASS", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "SIM_HMI_BYPASS_BAG_PB"):
+for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "LAST_BAG", "SCH01_EMPTY", "SCH02_EMPTY", "CAMPAIGN_HOPPERS_EMPTY"):
     assert tags.count(tag) == 1, (tag, "CSV count")
     assert len(tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]')) == 1, (tag, "L5X count")
 
+for tag in ("BYPASS", "SIM_HMI_BYPASS_BAG_PB"):
+    assert tag not in tags and not tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]'), (tag, "removed tag still present")
+assert not tree.findall('.//DataType[@Name="SPG_BYPASS_CONTROL"]') and not tree.findall('.//Routine[@Name="BYPASS_XFR"]'), "bypass not removed"
+
+# Every operand must resolve to a defined tag and, through the UDT/AOI/predefined member tables, to a defined member.
+# An undefined reference is what makes Studio reject an L5X import, so this is checked before anyone opens it.
+root = tree.getroot().find("Controller")
+PREDEF = {"TIMER": dict.fromkeys(("PRE", "ACC", "EN", "TT", "DN"), "DINT"), "COUNTER": dict.fromkeys(("PRE", "ACC", "CU", "CD", "DN", "OV", "UN"), "DINT")}
+types = {dt.get("Name"): {m.get("Name"): m.get("DataType") for m in dt.iter("Member")} for dt in root.iter("DataType")}
+for aoi in root.iter("AddOnInstructionDefinition"):
+    types[aoi.get("Name")] = {p.get("Name"): p.get("DataType") for p in aoi.iter("Parameter")} | {t.get("Name"): t.get("DataType") for t in aoi.iter("LocalTag")}
+ctags = {t.get("Name"): t.get("DataType") for t in root.find("Tags")}
+OPERAND = re.compile(r"(?<![\w.\]])([A-Za-z_][\w]*)((?:\.[A-Za-z_]\w*|\[[^\]]*\])*)")
+names = {m.get("Name") for m in root.iter("Module")}
+SKIP_ARGS = re.compile(r"\b(?:GSV|SSV|JSR)\([^)]*\)")  # class/attribute and routine-name operands
+unresolved = set()
+for program in root.find("Programs"):
+    ptags = {t.get("Name"): t.get("DataType") for t in (program.find("Tags") if program.find("Tags") is not None else [])}
+    for rung in program.iter("Rung"):
+        text = SKIP_ARGS.sub("", rung.findtext("Text"))
+        for m in OPERAND.finditer(text):
+            base, rest = m.group(1), m.group(2)
+            after = text[m.end():m.end() + 1]
+            if after == "(" or base in names or base in ("S", "Local") or ":" in text[max(0, m.start() - 1):m.start()]:
+                continue
+            dtype = ptags.get(base) or ctags.get(base)
+            if dtype is None:
+                if not re.fullmatch(r"\d+|[A-Z]{1,4}", base):
+                    unresolved.add(base)
+                continue
+            for part in re.findall(r"\.(\w+)", re.sub(r"\[[^\]]*\]", "", rest)):
+                if part.isdigit():
+                    break  # bit index of an integer
+                table = PREDEF.get(dtype) or types.get(dtype)
+                if table is None:
+                    break  # atomic/module type: bit or predefined member not tabulated here
+                if part not in table:
+                    unresolved.add(f"{base}{rest}")
+                    break
+                dtype = table[part]
+assert not unresolved, sorted(unresolved)[:40]
+print("All rung operands resolve to defined tags and UDT/AOI members")
+
+# Studio's ladder editor has no one-leg branch; an L5X that contains one is rejected or rewritten on import.
+from plc_helper.model import Branch  # noqa: E402
+
+
+def one_leg(nodes):
+    return any(isinstance(n, Branch) and (len(n.legs) < 2 or any(one_leg(leg) for leg in n.legs)) for n in nodes)
+
+
+single = [(p.get("Name"), r.get("Name"), g.get("Number")) for p in root.find("Programs") for r in p.iter("Routine") for g in r.iter("Rung")
+          if one_leg(parse_rung(g.findtext("Text").strip()))]
+assert not single, ("one-leg branches", single)
+print("No one-leg branches")
 print(f"L5X XML, {count} changed neutral-text rungs, dump synchronization, and new HMI tags: OK")
 project = load(current.parent)
 print(f"Extracted project: {len(project.tasks)} task, {len(project.programs)} programs, {len(project.routines)} routines, {sum(len(r.rungs) for r in project.routines.values())} rungs; diagnostics: {[d.code for d in project.diagnostics]}")

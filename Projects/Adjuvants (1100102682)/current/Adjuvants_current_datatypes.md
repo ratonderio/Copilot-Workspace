@@ -303,53 +303,62 @@ V3.1 2020-09-14_
 |---|---|---|---|
 | ARRAY | BOOL | 1024 |  |
 
-### SPG_BYPASS_CONTROL
-_Direct Discharge Bypass control/status. HMI writes the input members; BYPASS_XFR owns the rest. Never used by counted-campaign accounting._
+### SPG_LAST_BAG
+_Last Bag / final quantity control (SOO 26 Oct 2026 section 2). HMI writes the _PB members, Hopper, Target_Entry and the _SP settings; LAST_BAG routine owns the rest._
 
 | Member | Type | Dim | Description |
 |---|---|---|---|
-| Mode_Selected | BIT | 0 | HMI: request bypass mode. Takes effect (Mode_Granted) only while all operations are idle. Selection alone never commands equipment. |
-| Hose_Confirm_PB | BIT | 0 | HMI momentary: operator confirms the displayed hose route (no-switch installation) |
-| Start_PB | BIT | 0 | HMI momentary: start bypass |
-| End_PB | BIT | 0 | HMI momentary: end bypass (stop feed, clear hopper and line, purge, release) |
-| Pause_PB | BIT | 0 | HMI momentary: pause bypass (feed, blower, fan and airlocks stop; ownership retained) |
-| Resume_PB | BIT | 0 | HMI momentary: resume after pause or recovered fault (route, valves and airflow requalified) |
-| Abort_PB | BIT | 0 | HMI momentary: abort bypass (feed off, fault-aware purge) |
-| Source_Hopper | SINT | 0 | HMI: 1 BBU01/SCH01, 2 BBU02/SCH02. BGD is not a bypass source. |
-| Destination | SINT | 0 | HMI: 1 BDR01, 2 BDR02 |
-| Line_Clear_Weight_SP | REAL | 0 | Hopper weight at or below which End considers the hopper clear (zero = unset, blocks Start) |
-| High_Resume_Weight_SP | REAL | 0 | Feed resumes only when hopper weight is below this after a high-level hold (must exceed Line_Clear_Weight_SP) |
-| Line_Clear_Timeout_SP | REAL | 0 | Seconds End waits for the hopper to clear before recovery-required (zero = unset, blocks Start) |
-| Mode_Granted | BIT | 0 | PLC grants bypass mode only when the campaign and both CIP modes are idle; excludes every other mode while set |
-| Hose_Confirmed | BIT | 0 | Operator hose confirmation matches Route_Config |
-| Route_Valid | BIT | 0 | Physical route proof or matching operator confirmation |
-| Ready | BIT | 0 | All Start permissives true |
-| Setpoints_Valid | BIT | 0 | Line clear, high resume and timeout setpoints are coherent and nonzero |
-| Active | BIT | 0 | Bypass owns the system from Start until release |
-| Complete | BIT | 0 | Bypass ended cleanly: feed stopped, hopper cleared, purge finished |
-| Paused | BIT | 0 | Bypass paused |
-| End_Pending | BIT | 0 | End requested |
-| Abort_Pending | BIT | 0 | Abort requested and not yet finished |
-| Recovery_Required | BIT | 0 | Fault or incomplete purge: material may remain in the hopper or line |
-| Downstream_Air_Established | BIT | 0 | SPG_BLP_XFR is in convey state with route, valves and airflow proven |
-| Feed_Permission | BIT | 0 | All BBU feed interlocks true |
-| High_Level_Feed_Hold | BIT | 0 | Hopper high: BBU feed held while downstream convey continues |
-| Feed_Cmd | BIT | 0 | BBU feed command to the selected hopper refill devices |
-| Line_Clear | BIT | 0 | Hopper at or below Line_Clear_Weight_SP for the weight stability time |
-| Purge_Active | BIT | 0 | SPG_BLP_XFR purge in progress for bypass |
-| Purge_Seen | BIT | 0 | SPG purge state has been observed since the call dropped |
-| Purge_Complete | BIT | 0 | SPG purge finished for bypass End or Abort |
-| Convey_Call | BIT | 0 | Call for the selected lane to SPG_BLP_XFR |
-| Convey_Enable | BIT | 0 | Bypass requests SPG_BLP_XFR Enabled |
-| Phase | DINT | 0 | 0 idle, 1 establish downstream, 2 run, 3 end/clear, 4 purge, 6 paused, 7 recovery required, 8 abort |
-| Phase_Scan | DINT | 0 | Phase snapshot taken at scan start; all transition conditions test this so only one transition can act per scan |
-| Wait_Reason | DINT | 0 | Plain wait code for the HMI |
-| Fault_Reason | DINT | 0 | Fault code for the HMI |
-| Hold_Count | DINT | 0 | Number of high-level feed holds this run (bypass diagnostic only) |
-| Route_Config | SINT | 0 | Route code in force: 1 SCH01-BDR01, 2 SCH02-BDR01, 4 SCH01-BDR02, 5 SCH02-BDR02, 0 invalid |
-| Confirmed_Route_Config | SINT | 0 | Route code accepted by the operator |
-| Line_Clear_TMR | TIMER | 0 | Hopper-clear stability timer |
-| Line_Clear_Timeout_TMR | TIMER | 0 | End clear timeout timer |
+| Request_PB | BIT | 0 | HMI momentary: request Last Bag (enter Target_Entry and, with both hoppers, Hopper first) |
+| Confirm_PB | BIT | 0 | HMI momentary: confirm the final target once normal loads have cleared |
+| Convey_Continue_PB | BIT | 0 | HMI momentary: Convey and Continue a partial final charge (offered when Convey_Continue_Avail) |
+| Cancel_PB | BIT | 0 | HMI momentary: cancel Last Bag before the target is confirmed (Proposed) |
+| Request_Cmd | BIT | 0 | One-scan Request (PLC) |
+| Confirm_Cmd | BIT | 0 | One-scan Confirm (PLC) |
+| Convey_Continue_Cmd | BIT | 0 | One-scan Convey and Continue (PLC) |
+| Cancel_Cmd | BIT | 0 | One-scan Cancel (PLC) |
+| Requested | BIT | 0 | Last Bag requested: normal bags stopped (phase 1 to 5) |
+| Settings_Valid | BIT | 0 | Maximum, cutoff allowance, settling time and tolerance are coherent |
+| Entry_Valid | BIT | 0 | Target_Entry is positive and at or below Max_Qty_SP |
+| Request_Rejected | BIT | 0 | Last request was rejected; see Reject_Reason |
+| SCH01_Final | BIT | 0 | SCH01 is in its final fill or final convey (phase 3 or 4) |
+| SCH02_Final | BIT | 0 | SCH02 is in its final fill or final convey (phase 3 or 4) |
+| BBU01_Arm_Window | BIT | 0 | BAG LOADED for BBU01 may authorize a bag |
+| BBU02_Arm_Window | BIT | 0 | BAG LOADED for BBU02 may authorize a bag |
+| Normal_Loads_Clear | BIT | 0 | All normal loads of the campaign are finished |
+| Hopper_Empty | BIT | 0 | Final hopper at or below its Empty Hopper Weight |
+| Start_Captured | BIT | 0 | Stable starting weight captured for the current final refill |
+| Fill_Permitted | BIT | 0 | Final refill may run (read by BLENDER_XFR refill-required) |
+| Fill_Target_Reached | BIT | 0 | Quantity cutoff reached for the current final refill |
+| High_Level_Hold | BIT | 0 | Final refill stopped by high level before the target |
+| Convey_Continue_Avail | BIT | 0 | Convey and Continue may be pressed |
+| Convey_Continue_Accepted | BIT | 0 | Convey and Continue accepted for the current partial charge |
+| Release | BIT | 0 | Release the final charge to convey (read by BLENDER_XFR r72/r73) |
+| Complete | BIT | 0 | Final quantity delivered within tolerance |
+| Hopper | DINT | 0 | HMI: final-charge hopper 1 SCH01/BBU01, 2 SCH02/BBU02 (set by the PLC in a one-hopper campaign) |
+| Final_Hopper | DINT | 0 | Final-charge hopper accepted at the request (PLC) |
+| Phase | DINT | 0 | 0 normal, 1 finishing normal loads, 2 confirm target, 3 final fill, 4 final convey, 5 complete |
+| Phase_Scan | DINT | 0 | Phase snapshot at the top of the routine |
+| Wait_Reason | DINT | 0 | HMI wait code; see LAST_BAG routine |
+| Reject_Reason | DINT | 0 | 1 no campaign or aborting, 2 entry or settings invalid, 3 hopper invalid |
+| Target_Entry | REAL | 0 | HMI: required final addition, lb (adjustable until confirmed) |
+| Max_Qty_SP | REAL | 0 | Maximum Final Quantity, lb (below a nominal full bag and within hopper capacity; zero blocks Last Bag) |
+| Cutoff_SP | REAL | 0 | Feed cutoff allowance, lb (material still arriving after refill stops) |
+| Settle_Time_SP | REAL | 0 | Settling time after the final refill stops, s (zero blocks Last Bag) |
+| Tolerance_SP | REAL | 0 | Completion tolerance on Remaining Final Quantity, lb |
+| Target | REAL | 0 | Original Final Target, lb (confirmed) |
+| Transferred | REAL | 0 | Final Quantity Transferred, lb |
+| Remaining | REAL | 0 | Remaining Final Quantity, lb (minimum zero) |
+| Hopper_Wt | REAL | 0 | Final hopper weight, lb |
+| Start_Wt | REAL | 0 | Stable starting weight of the current final refill, lb |
+| Start_Sample | REAL | 0 | Starting-weight stability sample |
+| Start_Wt_Low | REAL | 0 | Starting-weight stability band low |
+| Start_Wt_High | REAL | 0 | Starting-weight stability band high |
+| Fill_Add | REAL | 0 | Weight to add in the current final refill, lb |
+| Fill_Min_Add | REAL | 0 | Half of Remaining (lower limit for Fill_Add) |
+| Fill_Target_Wt | REAL | 0 | Hopper weight at which the final refill stops, lb |
+| Fill_Progress | REAL | 0 | Weight added in the current final refill, lb |
+| Start_Stable_TMR | TIMER | 0 | Starting-weight stability timer |
+| Settle_TMR | TIMER | 0 | Settling timer after the final refill stops |
 
 ### SPG_CIP
 

@@ -1,8 +1,12 @@
 # Architecture
 
-## Bypass (2026-09-30)
+## Last Bag and bypass removal (2026-10-29)
 
-`BYPASS_XFR` is a fourth requester of the shared convey resource alongside the campaign and the two CIP modes. It produces intent bits (`Convey_Call`, `Convey_Enable`, `Feed_Cmd`, `Abort_Pending`) and never drives hardware. Consumers read lane tags (`CONVEY_LANE1_CALL`, `CONVEY_LANE2_CALL`, built in `BLENDER_XFR` r162 to r163) and `OP_PAUSED` instead of reading campaign states directly, so campaign and bypass look identical to devices. Every physical output, `X01BLP01_M`, `X01FAN01_M`, `SPG_BLP_XFR.STATES` and `SPG_BLP_XFR.Enabled` keeps a single writer. Scan order: `aa_SIM_TEST_PRE`, `BYPASS_XFR`, `UTILITY`, `BLENDER_XFR`, `SPG_BLP_XFR`, `SPG_CIP`. `OPERATION_MODE` is display only; interlocks use the source bits.
+`LAST_BAG` is a final-charge intent routine in the scan slot the bypass routine used (`aa_SIM_TEST_PRE`, `LAST_BAG`, `UTILITY`, `BLENDER_XFR`, `SPG_BLP_XFR`, `SPG_CIP`). It writes only `LAST_BAG.*` (plus releasing the final bag at completion) and never drives hardware. `BLENDER_XFR` keeps every refill, transfer-ready, accounting and history writer and reads `LAST_BAG` status (`Requested`, `SCHnn_Final`, BAG LOADED windows, `Fill_Permitted`, `Release`, `Complete`). Final quantity is credited from the campaign's own settled pre/post weights at TRANS 7. The Direct Discharge Bypass was removed; `CONVEY_LANE1/2_CALL` and `OP_PAUSED` remain as campaign-only status read by devices. Physical outputs, `X01BLP01_M`, `X01FAN01_M`, `SPG_BLP_XFR.STATES` and `.Enabled` keep a single writer. `SCH01_EMPTY`, `SCH02_EMPTY` and `CAMPAIGN_HOPPERS_EMPTY` (UTILITY) are the Empty Hopper Weight indications.
+
+## Bypass (2026-09-30, REMOVED 2026-10-29)
+
+Historical: `BYPASS_XFR` was a fourth requester of the shared convey resource. See `BYPASS_DESIGN_2026-09-30.md`.
 
 ## Current implementation boundary (2026-09-29)
 
@@ -127,9 +131,7 @@ The current design intentionally avoids unnecessary target-pressure regulation c
 
 ### Direct dump / bypass path
 
-The direct dump-to-blender function is a special operating path intended to move material onward without normal scale-hopper weighing/accounting.
-
-It remains structurally distinct from normal weighed campaign delivery so that accounting semantics stay clear. The restored hose-routing architecture does not remove this function.
+Removed 2026-10-29 (engineer instruction). Historical only.
 
 ## Sequence UDT / state model
 

@@ -16,13 +16,31 @@
 | A012 | Stop | Stop during convey | Convey active | Press Stop | Convey/purge/campaign behavior matches documented semantics | Not Run | |
 | A013 | Accounting | Bag/load count normal cycle | Dry-run accounting test configured | Simulate required material events | Counts change exactly once per defined event | Not Run | Definition must be finalized |
 | A014 | Accounting | No duplicate count on state re-entry | Relevant bag/load active | Stop/resume or re-enter state | No duplicate completion count | Not Run | |
-| A015 | Bypass | Dump-to-blender | Bypass operation enabled | Run bypass | Material path operates without normal weighed campaign accounting | Not Run | Offline emulation: pass (see section below). Controller/field: Not Run |
+| A015 | Bypass | Dump-to-blender | n/a | n/a | n/a | Removed | Bypass removed 2026-10-29 (engineer) |
+| A016 | Start | Assigned hoppers must be empty | Material above Empty Hopper Weight in an assigned hopper | Press Start | Start blocked; unassigned hopper material does not block | Not Run | HMI procedure B4 |
+| A017 | Convey release | BAG EMPTY is the normal release | Bag loaded, hopper high or bag stalled | Wait, then press BAG EMPTY | No convey until BAG EMPTY; convey to Empty Hopper Weight, purge | Not Run | B1d, B5 |
+| A018 | Last Bag | Final quantity within tolerance | Campaign running | Request, confirm, final bag | Final Quantity Transferred within tolerance of the target; campaign completes and writes history | Not Run | B1f to B1i, L-rows |
+| A019 | Last Bag | High level before target | Final fill, bag larger than remaining hopper room | Convey and Continue | Partial charge credited once, refill toward remaining, completes | Not Run | L7 |
+| A020 | Pause | Stop/Continue during convey | Convey running | Pause, then Resume | Discharge airlock stops, line purges, hopper keeps turn; total accounted once | Not Run | B7 |
 
 ## How to read Status
 
 `Not Run` means not run on a controller, in Studio or in the field. Nothing in this table has been run there. The second table records the **offline scan emulation** and static checks (`tools/plc_scan_emulator.py`, `tests/`), which interpret the ladder text; they are an engineering aid and do not satisfy the Not Run rows above.
 
-## Offline results for the 2026-09-30 baseline release candidate
+## Offline results for the 2026-10-29 revision
+
+Full repository suite, `python3 -m pytest tests` on 2026-10-29: **110 tests pass** (40 subtests), about 18 minutes. Not a controller, Studio, HMI or field result.
+
+| Suite | Tests | Covers |
+|---|---|---|
+| `tools/verify_adjuvants_implementation.py` | script | XML, full L5X/dump sync, removed and new tags, every operand resolves to a defined tag and UDT/AOI member (negative-tested), no one-leg branches |
+| `test_adjuvants_soo_2026_10_26_static.py` | 13 | Bypass gone from every artifact; scan order; single writers for lane/pause/empty status; LAST_BAG write boundary and phase ownership; Start needs empty hoppers; convey stops at Empty Hopper Weight; BBU convey release only by BAG EMPTY or Last Bag; budget no longer read; Pause purge rule; incomplete convey keeps the turn |
+| `test_adjuvants_scan_emulation.py` | 35 | Six routes with Last Bag; pause in refill and convey; abort paths; SOO s1 rules; Last Bag rejections, loads finish, confirm/empty, cancel, high-level Convey and Continue, waiting at high level, final bag running out, pause in final fill, Stop; history wrap; CIP regression; SIM isolation; campaign fuzz (4 seeds, 12 more seeds run during development, all clean) |
+| `test_adjuvants_hmi_procedure.py` | 25 | Every row group of `HMI_TEST_PROCEDURE.md` (2026-10-29) replayed |
+| `test_adjuvants_review_queue.py` | 19 | Earlier review-queue resolutions adapted to the new SOO |
+| Others (`baseline_guards`, `integration`, `cli`, `extracted`, `references`) | 18 | Phase 1 guards, project counts (93 routines, 2018 rungs), tooling |
+
+## Offline results for the 2026-09-30 baseline release candidate (previous candidate; bypass rows retired)
 
 Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 133 tests, OK as of 2026-10-06 (78 original, 35 HMI procedure replay, 20 review-queue and R6 checks). L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
 

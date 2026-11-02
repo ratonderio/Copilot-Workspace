@@ -8,6 +8,8 @@ Use this authority model.
 
 The 2026-09-29 direct implementation instruction establishes the present no-switch hose and BBU basis; full-route operator confirmation; HMI BAG LOADED/EMPTY semantics; blower-off Pause; conditional-purge Abort with unsuccessful history; fixed `HA_SP` airlock speed; 100-record history target; HMI-driven plant simulation; and bypass End ordering. These decisions supersede older open questions in this repository. The merged customer SOO supplied with that instruction is the current sequence reference, but its unapproved questions do not override the engineer's explicit answers.
 
+**2026-10-29:** the engineer withdrew the Direct Discharge Bypass and directed implementation of the customer SOO review draft of 26 Oct 2026 (`../reference/derived/SOO_2026-10-26_customer_review_draft.md`) for HMI-emulation testing. That draft is the current sequence reference, with two engineer corrections: `X01SCH04`/`X01SCH08` are Solimar pads, and the hopper CIP water valves are untagged. Its Proposed items are implemented as proposed and its Open items stay open; it is not yet customer-approved. The 2026-10-29 Studio export (`Adjuvants_2026_10_29.L5X`) is the promoted PLC base. See `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`.
+
 A current instruction from the engineer overrides repository assumptions for the task at hand.
 
 As of 2026-09-29, the explicit engineering direction is to restore the original flexible hopper-to-blender routing:

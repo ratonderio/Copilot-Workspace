@@ -4,6 +4,13 @@ Use this file for field-observed facts that may differ from design drawings, int
 
 ## Current consolidated observations
 
+### 2026-10-29 — Solimar pads and hopper CIP water valves
+
+**Engineer confirmation:** `X01SCH04` and `X01SCH08` are the SCH01 and SCH02 Solimar pads (P&ID and PLC agree; the PLC pulses `X01SCH04_FYO`/`X01SCH08_FYO` during the hopper's own convey). The hopper CIP water inlet valves have **no P&ID tags** and no PLC I/O; they are manual. The customer SOO draft of 26 Oct 2026 wrongly uses `X01SCH04`/`X01SCH08` for the CIP water inlets.
+
+**Status:** Confirmed.
+
+
 ### 2026-09-29 — Routing architecture restored
 
 **Observed / engineering direction:**
