@@ -1,7 +1,7 @@
 """Phase 7 (2026-10-29): align Adjuvants_current.L5X with the customer SOO draft of 26 Oct 2026.
 
 Run against the promoted 2026-10-29 Studio export after phase6 (R6) has been re-applied, then
-tools/regen_adjuvants_exports.py. Plan and rationale: docs/SOO_2026-10-26_IMPLEMENTATION_PLAN.md.
+tools/regen_adjuvants_exports.py. Plan and rationale: records/SOO_2026-10-26_IMPLEMENTATION_PLAN.md.
 
 A. Remove the Direct Discharge Bypass (no longer desired): routine BYPASS_XFR, UDT SPG_BYPASS_CONTROL, tags BYPASS
    and SIM_HMI_BYPASS_BAG_PB, and every bypass leg in other rungs. CONVEY_LANE1_CALL / CONVEY_LANE2_CALL / OP_PAUSED

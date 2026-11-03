@@ -290,6 +290,33 @@ LAST_BAG,controller,Base,SPG_LAST_BAG,,,"Last Bag / final quantity. HMI writes R
 SCH01_EMPTY,controller,Base,BOOL,,,SCH01 load cell valid and at or below its Empty Hopper Weight (X01SCH01_LDC01.EMPTYALM.SP). Single writer: UTILITY.
 SCH02_EMPTY,controller,Base,BOOL,,,SCH02 load cell valid and at or below its Empty Hopper Weight (X01SCH02_LDC01.EMPTYALM.SP). Single writer: UTILITY.
 CAMPAIGN_HOPPERS_EMPTY,controller,Base,BOOL,,,Every hopper assigned to the campaign is empty: Start permissive and HMI ready indication. Single writer: UTILITY.
+BGD_TRANSFER_PB,controller,Base,BOOL,,,HMI momentary: stop source discharge and transfer the accumulated SCH02 charge.
+BGD_END_PB,controller,Base,BOOL,,,HMI momentary: authorize the final prepared BGD load and end after empty and purge.
+BGD_TRANSFER_PENDING,controller,Base,BOOL,,,PLC: retained request to stop source before transferring SCH02.
+BGD_END_REQUESTED,controller,Base,BOOL,,,PLC: no more prepared loads after this final load; retained through partial transfers.
+DUAL_CONTROL,controller,Base,SPG_DUAL_CONTROL,2,,
+DUAL_CAMPAIGN,controller,Base,SPG_BLENDER_XFR,2,,Paired campaigns: index 0 SCH01 to Blender 7; index 1 SCH02 to Blender 8. Separate BLENDER_XFR context.
+DUAL_LAST_BAG,controller,Base,SPG_LAST_BAG,2,,Paired campaigns: index 0 SCH01 to Blender 7; index 1 SCH02 to Blender 8. Separate LAST_BAG context.
+DUAL_COMMAND,controller,Base,SPG_SEQUENCE_LARGE,2,,Paired campaigns: index 0 SCH01 to Blender 7; index 1 SCH02 to Blender 8. Separate SPG_BLP_XFR context.
+DUAL_HISTORY_WORK,controller,Base,SPG_DATA_HIST,2,,Paired campaigns: index 0 SCH01 to Blender 7; index 1 SCH02 to Blender 8. Separate BLENDER_XFR_HISTORY_WORK context.
+DUAL_ACTIVE,controller,Base,BOOL,,,PLC: paired operation owns production; Exit only after both lanes end.
+DUAL_SETUP_PB,controller,Base,BOOL,,,HMI momentary: confirm both fixed routes and freeze paired setup.
+DUAL_EXIT_PB,controller,Base,BOOL,,,HMI momentary: return to single-campaign mode after both lanes end or before either starts.
+DUAL_SETUP_REJECTED,controller,Base,BOOL,,,PLC: setup/exit rejected because ownership or idle conditions were not met.
+DUAL_BGD_SELECTED,controller,Base,BOOL,,,PLC: lane 2 source selection frozen at paired setup.
+DUAL_INDEX,controller,Base,DINT,,,"PLC routine index: 0 SCH01, 1 SCH02; assigned immediately before each lane call."
+DUAL_OWNER,controller,Base,DINT,,,"PLC shared convey owner: 0 none, 1 SCH01, 2 SCH02; retained through interrupted transfer."
+DUAL_NEXT,controller,Base,DINT,,,PLC next convey turn; an unready or paused active lane retains its turn.
+CIP_WET_STOP_REQUESTED,controller,Base,BOOL,,,PLC: retain wet Stop through manual Water Off and draining.
+CIP_DRY_STOP_REQUESTED,controller,Base,BOOL,,,PLC: retain dry Stop until blower feedback is off; hold the outlet meanwhile.
+CIP_LINE_DRY_RELEASED,controller,Base,BOOL,,,Engineering release after confirming the line-drying hopper backflow path. Default off; not a position-proof substitute.
+CIP_ALK03_SPEED_SP,controller,Base,REAL,,,Commissioned SCH01 rotary-valve cleaning speed in Hz; positive value required for hopper CIP/DRY.
+CIP_ALK04_SPEED_SP,controller,Base,REAL,,,Commissioned SCH02 rotary-valve cleaning speed in Hz; positive value required for hopper CIP/DRY.
+CIP_WET_HOSE_CONFIRM_PB,controller,Base,BOOL,,,Operator confirms the selected dry-CIP hose lineup; self-clears
+CIP_WET_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confirmed
+CIP_WET_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
+CIP_WET_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Wet-CIP circuit bitmask accepted by operator
+DUAL_HISTORY_INDEX,controller,Base,DINT,,,DUAL_LANE r135 scratch: copy of DUAL_CAMPAIGN[DUAL_INDEX].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript (Logix rejects nested array subscripts). Written and read only in that rung.
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).

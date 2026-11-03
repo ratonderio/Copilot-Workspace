@@ -4,7 +4,7 @@ This folder is the AI/Git working context for the Adjuvants controls project.
 
 ## Current source
 
-`current/` contains the single repository PLC working representation. It is the **2026-10-29 revision**: the engineer's 2026-10-29 Studio export plus R6, with the Direct Discharge Bypass removed and the customer SOO review draft of 26 Oct 2026 implemented for the normal campaign and Last Bag / final quantity. It is not yet Studio-verified or downloaded (structural download required). Start with `docs/SOO_2026-10-26_IMPLEMENTATION_PLAN.md`, then test from `tests/HMI_TEST_PROCEDURE.md`.
+`current/` contains the single repository PLC working representation: the engineer's 2026-10-29 Studio export plus scripted phases 8 to 15 (SOO of 30 Oct 2026: Last Bag repairs, bag dump, optional paired campaigns, CIP/DRY schedule; phase 15 fixes the first Studio verify errors). It is not yet Studio-verified or downloaded (structural download required). See `current/SOURCE.md`.
 
 Current files:
 
@@ -19,9 +19,9 @@ Do not use a dated snapshot under `history/` as current unless the engineer expl
 
 ## Project documentation
 
-The original reconciliation/execution plan is `docs/IMPLEMENTATION_REVIEW_2026-09-29.md`. The edited engineering candidate and its remaining validation are recorded in `docs/IMPLEMENTATION_PROGRESS_2026-09-29.md`. `docs/HMI_PLC_CONTRACT_2026-09-29.md` defines the Weintek tag behavior; `docs/OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` holds the pending 100-record history and bypass structural changes.
+`docs/` holds the living documents only: the six template docs plus `docs/HMI_PLC_CONTRACT.md` (Weintek tag contract). Start with `docs/SEQUENCE_OF_OPERATIONS.md`, which tracks the 30 Oct customer SOO, the as-built behavior and every deviation/open item.
 
-Current testing entry points: `docs/SOO_2026-10-26_IMPLEMENTATION_PLAN.md` (requirement review, what changed, what is deferred, SOO questions for the customer) and `tests/HMI_TEST_PROCEDURE.md` (HMI/SIM test routine, 2026-10-29 revision). The customer SOO text extract is `reference/derived/SOO_2026-10-26_customer_review_draft.md`. Older entry points (`BASELINE_RELEASE_CANDIDATE_2026-09-30.md`, `PRE_TEST_REVIEW_2026-10-05.md`) describe the previous candidate.
+`records/` holds dated implementation plans, reviews, baselines and reference audits; `records/README.md` indexes them and marks which are current. The current implementation record is `records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md`; offline validation is `tests/SOO_2026-10-30_VALIDATION.md`; HMI/SIM testing is `tests/HMI_TEST_PROCEDURE.md`. Customer SOO text extracts are under `reference/derived/`.
 
 Read these before making significant PLC recommendations:
 
@@ -39,6 +39,10 @@ The PLC source tells you what the controller presently does. Project documentati
 `reference/raw/` contains local drawings/screenshots and is intentionally excluded from Git.
 
 `reference/derived/` contains compact human-readable facts extracted from those references. Derived notes are useful context, but they must retain the identity/revision of the source from which they were derived.
+
+## Records vs. history
+
+`records/` is tracked in Git (engineering write-ups). `history/` is ignored by Git (local dated source snapshots). Never move documents into `history/`.
 
 ## Historical snapshots
 

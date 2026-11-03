@@ -43,12 +43,12 @@ class Soo20261026StaticProofs(unittest.TestCase):
     def test_main_routine_scan_order(self):
         main = next(r for r in self.project.routines.values() if r.container == "Program:MainProgram" and r.name == "MainRoutine")
         jsr = [n.text.replace(" ", "") for n in main.rungs]
-        self.assertEqual(jsr[:5], ["JSR(aa_SIM_TEST_PRE,0);", "JSR(LAST_BAG,0);", "JSR(UTILITY,0);", "JSR(BLENDER_XFR,0);", "JSR(SPG_BLP_XFR,0);"])
+        self.assertEqual(jsr[:5], ["JSR(aa_SIM_TEST_PRE,0)JSR(DUAL_MODE_CONTROL,0);", "[XIO(DUAL_ACTIVE)JSR(LAST_BAG,0),XIC(DUAL_ACTIVE)JSR(DUAL_PRE,0)];", "JSR(UTILITY,0);", "[XIO(DUAL_ACTIVE)JSR(BLENDER_XFR,0),XIC(DUAL_ACTIVE)JSR(DUAL_DISPATCH,0)];", "JSR(SPG_BLP_XFR,0);"])
 
-    def test_campaign_status_bits_have_one_writer(self):
+    def test_campaign_status_bits_have_one_writer_per_exclusive_mode(self):
         expected = {"CONVEY_LANE1_CALL": ("BLENDER_XFR", 162), "CONVEY_LANE2_CALL": ("BLENDER_XFR", 163), "OP_PAUSED": ("BLENDER_XFR", 164)}
-        for tag, (routine, rung) in expected.items():
-            self.assertEqual(self.sites(tag), [(routine, rung, "OTE")], tag)
+        for dual_rung, (tag, (routine, rung)) in enumerate(expected.items(),27):
+            self.assertEqual(self.sites(tag), [(routine, rung, "OTE"), ("DUAL_DISPATCH", dual_rung, "OTE")], tag)
             self.assertEqual(self.text[(routine, rung)].count("["), 0, f"{tag} should be a plain campaign rung")
         for tag in ("SCH01_EMPTY", "SCH02_EMPTY", "CAMPAIGN_HOPPERS_EMPTY"):
             sites = self.sites(tag)
@@ -103,7 +103,7 @@ class Soo20261026StaticProofs(unittest.TestCase):
                     or "TRANS.7" in text or "LAST_BAG.Requested" in text
                 self.assertTrue(why, (hopper, rung, text))
                 if "LS_LSH.High_TMR.DN" in text:
-                    self.assertIn("XIC(BLENDER_XFR.BAG_DUMP_SELECTED)XIC(X01SCH02_LS_LSH.High_TMR.DN)", text, (hopper, rung))
+                    self.assertIn("XIC(BLENDER_XFR.BAG_DUMP_SELECTED)[XIC(X01SCH02_LS_LSH.High_TMR.DN),XIC(BGD_TRANSFER_PENDING)]XIO(BLENDER_XFR.SCH02_BGD_REFILL)", text, (hopper, rung))
         for rung in (45, 49):
             self.assertNotIn("TRANSFER_READY", self.text[("BLENDER_XFR", rung)])
 

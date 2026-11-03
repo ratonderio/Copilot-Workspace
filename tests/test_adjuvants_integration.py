@@ -16,8 +16,8 @@ PROJECT = Path(__file__).resolve().parents[1] / "Projects" / "Adjuvants (1100102
 class AdjuvantsIntegrationTests(unittest.TestCase):
     def test_promoted_source_coverage(self):
         project = load(PROJECT)
-        self.assertEqual((len(project.tasks), len(project.programs), len(project.routines)), (1, 3, 93))
-        self.assertEqual(sum(len(r.rungs) for r in project.routines.values()), 2018)
+        self.assertEqual((len(project.tasks), len(project.programs), len(project.routines)), (1, 3, 100))
+        self.assertEqual(sum(len(r.rungs) for r in project.routines.values()), 2279)
         self.assertEqual(Counter(d.code for d in project.diagnostics), Counter())
         build_references(project)
         self.assertEqual(Counter(d.code for d in project.diagnostics), Counter({"UNDECLARED_TAG_ROOTS": 1}))

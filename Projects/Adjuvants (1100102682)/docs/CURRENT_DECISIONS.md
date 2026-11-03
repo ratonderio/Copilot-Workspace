@@ -1,5 +1,9 @@
 # Current Decisions
 
+## 2026-11-03 update
+
+The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
+
 This file contains the project decisions that an agent should treat as current until the engineer changes them.
 
 Last consolidated: 2026-09-29. **Read the 2026-10-29 section at the end first: it supersedes the bypass, bag-budget, hopper-high release and Pause wording above.**
@@ -200,7 +204,7 @@ Resolved by the engineer; they supersede older wording above (including "bypass 
 
 ## 2026-10-29 decisions (SOO customer review draft of 26 Oct 2026)
 
-Engineer instruction 2026-10-29 plus the SOO draft sent for approval after the customer meeting. Implementation record: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`. They supersede older wording above where they conflict.
+Engineer instruction 2026-10-29 plus the SOO draft sent for approval after the customer meeting. Implementation record: `../records/SOO_2026-10-26_IMPLEMENTATION_PLAN.md`. They supersede older wording above where they conflict.
 
 - **Bypass is removed.** It is no longer desired. `BYPASS_XFR`, `SPG_BYPASS_CONTROL`, `BYPASS` and `SIM_HMI_BYPASS_BAG_PB` are gone; the "dump to blender" requirement is withdrawn. Do not reintroduce it without a new instruction.
 - **Empty Hopper Weight** is `X01SCHnn_LDC01.EMPTYALM.SP` (customer-configurable, a status setting, never a tare). Every hopper assigned to a campaign must be at or below it to Start; an unassigned hopper does not block. Convey discharge ends at or below it, then the timed purge runs.

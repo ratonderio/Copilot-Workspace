@@ -1,6 +1,6 @@
 # Adjuvants reconciliation and implementation review — 2026-09-29
 
-**Implementation update:** This document is the original execution plan and static baseline, not a live description of the edited L5X. The engineer's later 2026-09-29 instruction resolved no-switch hose and BBU operation, Pause/Abort, fixed airlock Hz, HMI SIM and history depth. `IMPLEMENTATION_PROGRESS_2026-09-29.md` records the actual current edits and verification. `HMI_PLC_CONTRACT_2026-09-29.md` and `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` hold the HMI and pending combined offline contract. Findings D01–D12 below should be read against that progress register before proposing another edit.
+**Implementation update:** This document is the original execution plan and static baseline, not a live description of the edited L5X. The engineer's later 2026-09-29 instruction resolved no-switch hose and BBU operation, Pause/Abort, fixed airlock Hz, HMI SIM and history depth. `IMPLEMENTATION_PROGRESS_2026-09-29.md` records the actual current edits and verification. `../docs/HMI_PLC_CONTRACT.md` and `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` hold the HMI and pending combined offline contract. Findings D01–D12 below should be read against that progress register before proposing another edit.
 
 ## 1. Executive summary
 
@@ -21,7 +21,7 @@
 | Repository `HMI_ViewME/` XML | Generic FactoryTalk View ME material, not a current Weintek cMT3092X Adjuvants project. No current Weintek export, HMI tag database, or latest customer-issued SOO was found in this repository. Therefore HMI/external dependencies and customer wording cannot be certified here. |
 | `PLC_Logix5000/` and `templates/` | Generic patterns, not project source. |
 
-The explicit task and `CURRENT_DECISIONS.md` define intended behavior. The L5X defines implemented behavior. Unavailable as-built proof and HMI facts remain open; no historical version was substituted for them.
+The explicit task and `../docs/CURRENT_DECISIONS.md` define intended behavior. The L5X defines implemented behavior. Unavailable as-built proof and HMI facts remain open; no historical version was substituted for them.
 
 ## 2. Verified current architecture
 

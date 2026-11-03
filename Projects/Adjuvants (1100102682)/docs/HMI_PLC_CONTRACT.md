@@ -1,5 +1,55 @@
 # Adjuvants PLC/HMI tag contract — 2026-09-29
 
+## November 3, 2026 contract update — current candidate
+
+These bindings supersede conflicting historical sections below, including W1. No editable Adjuvants HMI project is available here; these are integration requirements, not a claim that screens were deployed. All tags other than the listed commands/settings are display-only on operating screens.
+
+### Paired campaigns
+
+Index 0 is SCH01 → Blender 7; index 1 is SCH02 → Blender 8. Prepare both material names in `DUAL_CAMPAIGN[i].CAMPAIGN_MATERIAL` and lane-2 `BAG_DUMP_SELECTED` before pressing `DUAL_SETUP_PB`. Setup confirms both physical hose routes, freezes material/source/destination and copies the commissioned single-campaign setpoints. Show both fixed routes and require that acknowledgment on the setup screen. New setup is rejected until both previous lanes end. `DUAL_EXIT_PB` returns to single mode only after both end or before either starts.
+
+| HMI action/display | Binding |
+|---|---|
+| Per-lane Start; controlled Stop/Continue; Abort then confirmation | `DUAL_COMMAND[i].Start_PB`, `.Pause_PB`, `.Resume_PB`, `.Abort_PB`, `.Accept_PB` (momentary) |
+| BBU Bag Loaded / Empty | `DUAL_CAMPAIGN[0].BBU01_BAG_LOADED_PB` / `DUAL_CONTROL[0].BBU1_Bag_Empty`; lane 2 uses `[1]`, `BBU02_BAG_LOADED_PB` / `BBU2_Bag_Empty` |
+| Last Bag quantity and commands | `DUAL_LAST_BAG[i].Target_Entry`, `.Request_PB`, `.Confirm_PB`, `.Convey_Continue_PB`, `.Cancel_PB` |
+| Final quantity display | `DUAL_LAST_BAG[i].Target`, `.Transferred`, `.Remaining`, `.Fill_Progress`, `.Phase`, `.Wait_Reason`, `.Reject_Reason` |
+| Lane-2 BGD prepared Load Ready / Transfer Hopper / End | `DUAL_CAMPAIGN[1].BGD_LOAD_READY_PB`; `DUAL_CONTROL[1].BGD_Transfer_PB`, `.BGD_End_PB` |
+| Campaign display/history | `DUAL_CAMPAIGN[i].HMI_STATE`, `.WAIT_REASON`, `.CAMPAIGN_PAUSED`, `.ABORT_REASON`, `.CAMPAIGN_WEIGHT`, `.CAMPAIGN_HISTORY[0..99]`, `.CAMPAIGN_INDEX`; `DUAL_CONTROL[i].Started`, `.Ended` |
+| Shared assignment / next turn | `DUAL_ACTIVE`, `DUAL_OWNER` (0 none, 1/2 lane), `DUAL_NEXT`, `DUAL_SETUP_REJECTED` |
+
+Do not bind operating controls to `DUAL_INDEX`, `DUAL_OWNER`, `DUAL_NEXT`, `DUAL_BGD_SELECTED`, states, transitions, grants or history workspace. Disable setup editors while the pair is locked. Use indexed campaign history; in paired mode `BLENDER_XFR` is the physical equipment interface, not a combined campaign record. Unstarted lanes may be cancelled through Abort/Accept. After power return, paired progress/owner remain and each enabled lane requires Continue after equipment recovery. Legacy `SPG_BLP_XFR` production commands are ignored in paired mode except the shared alarm reset. Do not expose private `Stop_PB`/`SEQ_RST_PB` as operator Stop: those are hard service resets, not controlled pauses.
+
+### Cleaning
+
+| HMI action/display | Binding and behavior |
+|---|---|
+| Wet route confirmation | `CIP_WET_HOSE_CONFIRM_PB`; display `CIP_WET_HOSE_CONFIRMED`. Bound to current wet includes/All selection; selection change/reset/power return invalidates it. |
+| Dry route confirmation | Existing `CIP_DRY_HOSE_CONFIRM_PB` / `CIP_DRY_HOSE_CONFIRMED`; independent of wet confirmation. |
+| Cleaning speeds | Engineering settings `CIP_ALK03_SPEED_SP` / `CIP_ALK04_SPEED_SP`, Hz. Positive commissioned speed needed for selected hopper cleaning/drying. Defaults zero. |
+| Line-dry engineering release | `CIP_LINE_DRY_RELEASED`, default false. Restrict to engineering access; enable only after documented hopper backflow-path confirmation. Show why line/all drying is unavailable. |
+| Water On / Water Off | Existing `CIP_MODE.Water_On_Ack_PB` / `.Water_Off_Ack_PB`. Prompt identifies manual water valve and requires water/supply off before drain. PLC has no automatic water-valve actuation or pump-off proof. |
+| Controlled cleaning Stop | Existing `CIP_MODE.Stop_PB` / `CIP_DRY.Stop_PB`. Show `CIP_WET_STOP_REQUESTED` / `CIP_DRY_STOP_REQUESTED`; wet waits for Water Off and drain, dry state 4 holds path until blower/dilute fan feedback is off. |
+| Sequence order | IDs 1,3,2,4: SCH01, Blender 7 line, SCH02, Blender 8 line. All Circuits runs all four sequentially; selected subsets retain this order. |
+| Valve status | Label pinch status as commanded open/closed, not proven position. No pinch switches are installed. Preserve actual ZSO/ZSC status for equipped valves. |
+| Completion | Existing state 6 and Complete remain until acknowledgment. An interrupted cycle must not be displayed as completed. |
+
+Require the water-removal, manual-water-isolation, exhaust and vessel-availability SOP confirmation before Dry Start. Lock include/All selectors while a cleaning sequence is enabled. Automatic line drying owns vessel inlet and dust valves; separate manual vessel controls cannot close them. Drying does not command X02FAN01. Existing separate manual vessel-cleaning commands remain pending confirmation of their precise valve set.
+
+
+## 2026-11-02 bag-dump commands
+
+This update supersedes older bag-dump count-budget controls below. One `BLENDER_XFR.BGD_LOAD_READY_PB` authorizes one prepared load, which may contain several manually added bags. SCH02 accumulates loads; the load count is diagnostic/history only.
+
+| Tag | HMI action/status |
+|---|---|
+| `BGD_TRANSFER_PB` | Momentary Transfer Hopper: stop source discharge, then convey accumulated SCH02 material. A retained prepared load resumes afterward. |
+| `BGD_END_PB` | Momentary End Operation: loading is finished; authorize the final prepared load and end after BGD empty, SCH02 empty, and purge. |
+| `BGD_TRANSFER_PENDING` | Read-only pending source-stop/transfer status. |
+| `BGD_END_REQUESTED` | Read-only retained ending status; inhibit further loading prompts. |
+
+Enable commands only in an active bag-dump campaign. Use `BLENDER_XFR.BGD_EMPTY_WT_SP` as the configurable bag-dump empty setting; commissioning establishes its value. Do not bind these commands to BBU Bag Empty or Last Bag. Four new controller BOOLs require offline import/verify and HMI binding; the repository contains no editable HMI project.
+
 This contract uses Logix tags in the edited current export. The Weintek project is not available here; the HMI builder must bind these exact tags and use momentary commands. The screenshots supplied by the engineer show the intended equipment, sources, destination choice, bag indications and campaign controls, but do not establish actual tag bindings. PLC permissives remain authoritative even if an HMI button is shown enabled.
 
 ## 2026-10-29 changes (SOO draft of 26 Oct 2026; read this first)

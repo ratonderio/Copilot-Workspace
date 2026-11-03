@@ -1,4 +1,4 @@
-"""Phase 1 (2026-09-30) repairs R1-R5 from docs/BASELINE_CHECKPOINT_2026-09-30.md.
+"""Phase 1 (2026-09-30) repairs R1-R5 from records/BASELINE_CHECKPOINT_2026-09-30.md.
 
 Applied 2026-09-30. Applies the listed edits to Adjuvants_current.L5X with per-rung guards; run only
 (engineer approved in-place L5X edits). Afterwards run tools/regen_adjuvants_exports.py.

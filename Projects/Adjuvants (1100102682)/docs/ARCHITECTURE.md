@@ -1,12 +1,16 @@
 # Architecture
 
+## 2026-11-03 update
+
+The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
+
 ## Last Bag and bypass removal (2026-10-29)
 
 `LAST_BAG` is a final-charge intent routine in the scan slot the bypass routine used (`aa_SIM_TEST_PRE`, `LAST_BAG`, `UTILITY`, `BLENDER_XFR`, `SPG_BLP_XFR`, `SPG_CIP`). It writes only `LAST_BAG.*` (plus releasing the final bag at completion) and never drives hardware. `BLENDER_XFR` keeps every refill, transfer-ready, accounting and history writer and reads `LAST_BAG` status (`Requested`, `SCHnn_Final`, BAG LOADED windows, `Fill_Permitted`, `Release`, `Complete`). Final quantity is credited from the campaign's own settled pre/post weights at TRANS 7. The Direct Discharge Bypass was removed; `CONVEY_LANE1/2_CALL` and `OP_PAUSED` remain as campaign-only status read by devices. Physical outputs, `X01BLP01_M`, `X01FAN01_M`, `SPG_BLP_XFR.STATES` and `.Enabled` keep a single writer. `SCH01_EMPTY`, `SCH02_EMPTY` and `CAMPAIGN_HOPPERS_EMPTY` (UTILITY) are the Empty Hopper Weight indications.
 
 ## Bypass (2026-09-30, REMOVED 2026-10-29)
 
-Historical: `BYPASS_XFR` was a fourth requester of the shared convey resource. See `BYPASS_DESIGN_2026-09-30.md`.
+Historical: `BYPASS_XFR` was a fourth requester of the shared convey resource. See `../records/BYPASS_DESIGN_2026-09-30.md`.
 
 ## Current implementation boundary (2026-09-29)
 

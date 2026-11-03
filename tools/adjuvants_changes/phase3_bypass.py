@@ -1,4 +1,4 @@
-"""Phase 3 (2026-09-30): Direct Discharge Bypass logic. See docs/BYPASS_DESIGN_2026-09-30.md.
+"""Phase 3 (2026-09-30): Direct Discharge Bypass logic. See records/BYPASS_DESIGN_2026-09-30.md.
 
 New routine MainProgram/BYPASS_XFR (owns bypass intent, drives no hardware) plus guarded OR-substitutions in
 the existing consumers. SPG_BLP_XFR remains the only blower/convey owner. Run once after Phase 2.

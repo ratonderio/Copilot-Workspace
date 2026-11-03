@@ -33,6 +33,8 @@ project/
 │   ├── SEQUENCE_OF_OPERATIONS.md
 │   ├── COMMISSIONING_NOTES.md
 │   └── KNOWN_ISSUES.md
+├── records/        # dated plans, reviews, audits (tracked)
+│   └── README.md
 ├── reference/
 │   ├── README.md
 │   ├── raw/        # ignored
@@ -42,6 +44,8 @@ project/
 └── tests/
     └── TEST_MATRIX.md
 ```
+
+Keep `docs/` for living documents (the six above plus any long-lived interface spec). Put dated implementation plans, reviews, baselines and audits in `records/`, indexed in `records/README.md`. Do not put them in `history/`; it is ignored by Git.
 
 Promote exactly one working source representation into `current/`.
 

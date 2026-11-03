@@ -54,6 +54,10 @@ class Bench(Emu):
         self.set("BLENDER_XFR.BBU_STALL_TIME_SP", 5.0)
         self.set("X01ALK03_VFD.CMD_SPD.HA_SP", airlock_hz)
         self.set("X01ALK04_VFD.CMD_SPD.HA_SP", airlock_hz)
+        # Offline engineering fixture only; production defaults remain zero/off.
+        self.set("CIP_ALK03_SPEED_SP", 20.0)
+        self.set("CIP_ALK04_SPEED_SP", 20.0)
+        self.set("CIP_LINE_DRY_RELEASED", 1)
         self.press("SIM_HMI_PREP_PB")
         for tag in ("SIM_ACTIVE_CASE.BBU01_Bag_Mass", "SIM_ACTIVE_CASE.BBU02_Bag_Mass"):
             self.set(tag, bag_mass)
@@ -214,8 +218,8 @@ def cip_run(b: Bench, kind: str, include: tuple[str, ...], all_circuits: bool = 
         b.set(f"{cip}.{c}", 1 if c in include else 0)
     b.set(f"{cip}.All_Circuits_Select", 1 if all_circuits else 0)
     b.scan(3)
-    if kind == "dry" and confirm_dry_hose and (all_circuits or any(c.startswith("BDR") for c in include)):
-        b.press("CIP_DRY_HOSE_CONFIRM_PB")
+    if confirm_dry_hose and (all_circuits or any(c.startswith("BDR") for c in include)):
+        b.press("CIP_DRY_HOSE_CONFIRM_PB" if kind == "dry" else "CIP_WET_HOSE_CONFIRM_PB")
         b.scan(2)
     available = int(b.g(f"{cip}.Available"))
     b.press(f"{cip}.Start_PB")

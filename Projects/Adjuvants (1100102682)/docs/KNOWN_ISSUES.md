@@ -1,8 +1,21 @@
 # Known Issues / Review Queue
 
+## 2026-11-03 update
+
+The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
+
+### First Studio verify (engineer, 3 November)
+
+| ID | Item | Status |
+|---|---|---|
+| V1 | `DUAL_LANE` r135: "Invalid array subscript specifier" on the ADD and CPS history operands. Logix rejects an array reference inside another subscript; the offline emulator and operand validator had been extended to accept it, which hid the error. | Fixed by `tools/adjuvants_changes/phase15_dual_history_index.py` (scalar `DUAL_HISTORY_INDEX`, same shape as `BLENDER_XFR` r135). `verify_adjuvants_implementation.py` now rejects nested subscripts. Re-verify in Studio; this is also the first operand in the project with two variable subscripts (`Tag[i].Member[j]`). |
+| V2 | Single-campaign power loss: first scan resets `BLENDER_XFR` to idle with no history record and discards Last Bag progress; paired campaigns pause and retain (`DUAL_MODE_CONTROL` r6). SOO section 4 expects an interrupted convey to keep its assignment and restart on operator command. | Engineering decision needed; not changed. See `SEQUENCE_OF_OPERATIONS.md` 10.3. |
+| V3 | SOO 30 Oct is internally inconsistent on the hopper dust valve during wet wash (section 8 table Closed; W1/W2 text and engineer instruction require a wet vent). PLC opens it. | Customer to correct; see SOO 10.1. |
+| V4 | `CIP_WET_HOSE_CONFIRM_PB`, `CIP_WET_HOSE_CONFIRMED` and `CIP_WET_HOSE_SELECTION` descriptions say "dry-CIP" (copied from the dry tags). Cosmetic, but HMIs can display descriptions. | Open; description-only edit. |
+
 ## 2026-10-29 revision status (SOO draft of 26 Oct 2026, bypass removed)
 
-Open items after this revision (none closed until Studio import/verify and bench/field tests). Detail and SOO questions: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`.
+Open items after this revision (none closed until Studio import/verify and bench/field tests). Detail and SOO questions: `../records/SOO_2026-10-26_IMPLEMENTATION_PLAN.md`.
 
 | ID | Item | Type |
 |---|---|---|
@@ -20,7 +33,7 @@ Open items after this revision (none closed until Studio import/verify and bench
 
 ## 2026-09-30 baseline release candidate status
 
-Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architecture; the 2026-09-30 candidate has static and offline-emulation evidence for them (see `BASELINE_RELEASE_CANDIDATE_2026-09-30.md` and `tests/TEST_MATRIX.md`) but **none is closed until Studio import/verify and bench/field tests are done**. Bypass (item 12) is now implemented. Open items after this revision:
+Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architecture; the 2026-09-30 candidate has static and offline-emulation evidence for them (see `../records/BASELINE_RELEASE_CANDIDATE_2026-09-30.md` and `tests/TEST_MATRIX.md`) but **none is closed until Studio import/verify and bench/field tests are done**. Bypass (item 12) is now implemented. Open items after this revision:
 
 | ID | Item | Type |
 |---|---|---|
@@ -37,11 +50,11 @@ Items 1 to 6, 12, 13 and 15 below were review prompts for the restored architect
 | Q1 | `ONS` storage on the HMI history inc/dec tags | preserved quirk |
 | Q2 | `Mode_Selected` left on blocks campaigns and CIP while idle | operator note |
 
-No software defect is known in the candidate. Purge-only mode remains deferred. The review prompts below (items 1 to 16) were worked through on 2026-10-06; results and evidence are in `REVIEW_QUEUE_RESOLUTION_2026-10-06.md` and `tests/test_adjuvants_review_queue.py`; they are kept as the original questions.
+No software defect is known in the candidate. Purge-only mode remains deferred. The review prompts below (items 1 to 16) were worked through on 2026-10-06; results and evidence are in `../records/REVIEW_QUEUE_RESOLUTION_2026-10-06.md` and `tests/test_adjuvants_review_queue.py`; they are kept as the original questions.
 
 ## 2026-09-29 implementation status
 
-The engineer has resolved the former open questions about installed hose and BBU bag/door switches (none), complete-route HMI confirmation, BAG LOADED/EMPTY behavior, blower-off Pause, conditional-purge Abort, fixed `HA_SP` airlock frequency, 100-record history target, and HMI-driven SIM. The edited current L5X implements the ladder/tag changes recorded in `IMPLEMENTATION_PROGRESS_2026-09-29.md`; do not read the older question wording below as still undecided. The 100-record history and bypass UDT remain a combined **pending offline package**. Studio import/verify, six-route and dual-hopper dynamic tests, field proof of `X01SCH06_ZSC.MI`, and Weintek binding remain open validation items. A separate purge-only mode is deferred; existing `CIP_DRY` already provides selected timed airflow but follows a CIP route/proof/acknowledgment sequence.
+The engineer has resolved the former open questions about installed hose and BBU bag/door switches (none), complete-route HMI confirmation, BAG LOADED/EMPTY behavior, blower-off Pause, conditional-purge Abort, fixed `HA_SP` airlock frequency, 100-record history target, and HMI-driven SIM. The edited current L5X implements the ladder/tag changes recorded in `../records/IMPLEMENTATION_PROGRESS_2026-09-29.md`; do not read the older question wording below as still undecided. The 100-record history and bypass UDT remain a combined **pending offline package**. Studio import/verify, six-route and dual-hopper dynamic tests, field proof of `X01SCH06_ZSC.MI`, and Weintek binding remain open validation items. A separate purge-only mode is deferred; existing `CIP_DRY` already provides selected timed airflow but follows a CIP route/proof/acknowledgment sequence.
 
 This is a working queue, not a defect verdict. Close items only after verification against the promoted current source and, where applicable, field behavior.
 
