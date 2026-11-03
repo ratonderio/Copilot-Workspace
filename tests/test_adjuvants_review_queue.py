@@ -62,7 +62,10 @@ class StaticQueue(unittest.TestCase):
 
     def test_item5_item6_single_refill_source_value_makes_sch02_feeds_exclusive(self):
         text = {(h, n): t for h, n, t in rungs()}
-        self.assertEqual(writers("BLENDER_XFR.SCH02_BGD_REFILL"), [("MainProgram / BLENDER_XFR", 84)])
+        self.assertEqual(writers("BLENDER_XFR.SCH02_BGD_REFILL"), [("MainProgram / BLENDER_XFR", 84), ("MainProgram / DUAL_MODE_CONTROL", 3), ("MainProgram / DUAL_DISPATCH", 14)])
+        self.assertIn('[XIO(DUAL_ACTIVE)JSR(BLENDER_XFR,0),XIC(DUAL_ACTIVE)JSR(DUAL_DISPATCH,0)]',text[("MainProgram / MainRoutine",3)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[DUAL_INDEX].ACTIVE_REFILL_SOURCE,3)',text[("MainProgram / DUAL_LANE",84)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[DUAL_INDEX].ACTIVE_REFILL_SOURCE,2)',text[("MainProgram / DUAL_LANE",83)])
         self.assertIn("EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,3)", text[("MainProgram / BLENDER_XFR", 84)])
         self.assertIn("EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,2)", text[("MainProgram / BLENDER_XFR", 83)])
         # SCH01 can only be fed from BBU01: its refill rung tests source 1 only (the bypass leg is an additional, mutually exclusive owner)
@@ -71,8 +74,13 @@ class StaticQueue(unittest.TestCase):
         self.assertNotIn("BGD", text[("MainProgram / BLENDER_XFR", 82)])
 
     def test_item5_shared_blower_has_one_writer_per_output(self):
-        for tag in ("X01BLP01_M.MO", "X01BLP01_M.AR", "X01FAN01_M.MO", "SPG_BLP_XFR.Enabled"):
+        for tag in ("X01BLP01_M.MO", "X01BLP01_M.AR", "X01FAN01_M.MO"):
             self.assertEqual(len(writers(tag)), 1, (tag, writers(tag)))
+        self.assertEqual(writers('SPG_BLP_XFR.Enabled'), [('MainProgram / BLENDER_XFR',145),('MainProgram / DUAL_MODE_CONTROL',3),('MainProgram / DUAL_DISPATCH',17),('MainProgram / DUAL_DISPATCH',25),('MainProgram / DUAL_DISPATCH',26)])
+        text = {(h,n):t for h,n,t in rungs()}
+        self.assertIn('[XIO(DUAL_ACTIVE)JSR(BLENDER_XFR,0),XIC(DUAL_ACTIVE)JSR(DUAL_DISPATCH,0)]',text[('MainProgram / MainRoutine',3)])
+        self.assertTrue(text[('MainProgram / DUAL_DISPATCH',25)].startswith('EQ(DUAL_OWNER,1)'))
+        self.assertTrue(text[('MainProgram / DUAL_DISPATCH',26)].startswith('EQ(DUAL_OWNER,2)'))
 
     def test_item7_bbu_door_and_bag_empty_inputs_are_gated_by_the_installed_switch_selector(self):
         probe = re.compile(r"X01BBU0[12]_(ZS_ZSC|AA_YC)\.(MI|High_TMR|Low_TMR)")
@@ -87,8 +95,8 @@ class StaticQueue(unittest.TestCase):
         r3 = text[("MainProgram / BLENDER_XFR", 3)]
         self.assertIn("[XIO(BLENDER_XFR.SCH01_SELECTED) ,GT(X01ALK03_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
         self.assertIn("[XIO(BLENDER_XFR.SCH02_SELECTED) ,GT(X01ALK04_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
-        readers = [(h, n) for h, n, t in rungs() if "SEQUENCE_SETPOINTS_VALID" in t and "OTE(BLENDER_XFR.SEQUENCE_SETPOINTS_VALID)" not in t]
-        self.assertEqual(readers, [("MainProgram / BLENDER_XFR", 4)], "only the Start permissive reads it")
+        readers = [(h, n) for h, n, t in rungs() if re.search(r'X(?:IC|IO)\((?:BLENDER_XFR|DUAL_CAMPAIGN\[DUAL_INDEX\])\.SEQUENCE_SETPOINTS_VALID\)',t)]
+        self.assertEqual(readers, [("MainProgram / BLENDER_XFR", 4), ("MainProgram / DUAL_LANE",4)], "only each campaign Start permissive reads it")
 
     def test_item8_item9_timer_index_assignment(self):
         text = {(h, n): t for h, n, t in rungs()}
@@ -269,19 +277,12 @@ class DynamicQueue(unittest.TestCase):
         from adjuvants_scenarios import CIRCUITS
         b = sim_session()
         cip = "CIP_MODE" if kind == "wet" else "CIP_DRY"
-        if kind == "wet" and (all_c or any(c.startswith("BDR") for c in include)):  # known W1 coupling: the dry confirmation enables wet line circuits
-            for c in CIRCUITS:
-                b.set("CIP_DRY." + c, 0)
-            b.set("CIP_DRY.All_Circuits_Select", 1)
-            b.scan(3)
-            b.press("CIP_DRY_HOSE_CONFIRM_PB")
-            b.scan(3)
         for c in CIRCUITS:
             b.set(f"{cip}.{c}", 1 if c in include else 0)
         b.set(f"{cip}.All_Circuits_Select", 1 if all_c else 0)
         b.scan(3)
-        if kind == "dry" and (all_c or any(c.startswith("BDR") for c in include)):
-            b.press("CIP_DRY_HOSE_CONFIRM_PB")
+        if all_c or any(c.startswith("BDR") for c in include):
+            b.press("CIP_DRY_HOSE_CONFIRM_PB" if kind=='dry' else "CIP_WET_HOSE_CONFIRM_PB")
             b.scan(2)
         b.press(f"{cip}.Start_PB")
         rows = []
@@ -294,11 +295,13 @@ class DynamicQueue(unittest.TestCase):
             if s == (6,):
                 b.set(f"{cip}.Complete_Ack_PB")
             b.scan()
-            rows.append({"state": s, "bfv01": int(b.g("X01BFV01_FYO.MO")), "bfv01_open": int(b.g("X01BFV01_ZSO.MI")), "bfv03": int(b.g("X01BFV03_FYO.MO")),
+            # State and outputs must come from the same completed scan.
+            rows.append({"state": bits(b.g(f"{cip}.STATES")), "circuit":int(b.g(f"{cip}.ACTIVE_CIRCUIT")), "bfv01": int(b.g("X01BFV01_FYO.MO")), "bfv01_open": int(b.g("X01BFV01_ZSO.MI")), "bfv03": int(b.g("X01BFV03_FYO.MO")),
                          "bfv03_open": int(b.g("X01BFV03_ZSO.MI")), "water_off_ok": int(b.g("CIP_MODE.WATER_OFF_OK")), "vlv11": int(b.g("X01VLV11_FYO.MO")),
                          "vlv12": int(b.g("X01VLV12_FYO.MO")), "valves_ok": int(b.g(f"{cip}.CIRCUIT_VALVES_OK"))})
             if s == (0,) and len(rows) > 50:
                 break
+        self.assertTrue(any(r['state']==(6,) for r in rows),'cycle must complete, not merely return idle')
         return rows
 
     def test_item15_wet_cip_drain_rules(self):
@@ -310,8 +313,11 @@ class DynamicQueue(unittest.TestCase):
                 self.assertFalse(any(r[wrong] for r in rows), "only the selected circuit's drain opens")
                 for r in rows:
                     if r[drain]:
-                        self.assertEqual(r["state"], (5,), "drain only after water-on/fill/wash/dwell")
-                        self.assertTrue(r["water_off_ok"], "drain only after water-off")
+                        if include[0].startswith('BDR'):
+                            self.assertEqual(r["state"], (5,), "line drain only after fill/flush")
+                            self.assertTrue(r["water_off_ok"], "line drain only after water-off")
+                        else:
+                            self.assertIn(r['state'],((2,),(3,),(4,),(5,)),'hopper drain stays open through positioning/wash/drain')
                 self.assertTrue(any(r["state"] == (2,) and r["valves_ok"] for r in rows), "route valves proven before water-on acknowledgment")
                 first_ack_state = next(i for i, r in enumerate(rows) if r["state"] == (3,))
                 self.assertTrue(rows[first_ack_state]["valves_ok"])
@@ -319,17 +325,19 @@ class DynamicQueue(unittest.TestCase):
                     if r["state"] in ((6,), (0,)):
                         self.assertEqual((r["bfv01"], r["bfv03"], r["bfv01_open"], r["bfv03_open"]), (0, 0, 0, 0), "drains closed before completion")
 
-    def test_item15_all_circuits_wet_is_the_literal_union(self):
+    def test_item15_all_circuits_wet_is_sequential_pair_order(self):
         rows = self.cip_timeline("wet", (), all_c=True)
         self.assertTrue(any(r["bfv01"] for r in rows) and any(r["bfv03"] for r in rows))
-        self.assertTrue(any(r["bfv01"] and r["bfv03"] for r in rows), "both drains open together in the union circuit")
+        self.assertFalse(any(r["bfv01"] and r["bfv03"] for r in rows), "only the active circuit drain opens")
+        self.assertEqual(list(dict.fromkeys(r['circuit'] for r in rows if r['circuit'])),[1,3,2,4])
 
-    def test_item15_dry_cip_never_opens_drains_or_vessel_paths(self):
+    def test_item15_dry_cip_closes_drains_and_opens_only_selected_line_vessel(self):
         for include, all_c in ((("SCH01_Include",), False), (("BDR01_Line_Include",), False), ((), True)):
             with self.subTest(include or "ALL"):
                 rows = self.cip_timeline("dry", include, all_c)
                 for r in rows:
-                    self.assertEqual((r["bfv01"], r["bfv03"], r["vlv11"], r["vlv12"]), (0, 0, 0, 0))
+                    active=r['state'] in ((2,),(3,),(4,))
+                    self.assertEqual((r["bfv01"], r["bfv03"], r["vlv11"], r["vlv12"]), (0,0,int(active and r['circuit']==3),int(active and r['circuit']==4)))
 
 
 if __name__ == "__main__":

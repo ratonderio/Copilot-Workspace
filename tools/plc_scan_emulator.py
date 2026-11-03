@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from plc_helper.model import Branch  # noqa: E402
-from plc_helper.neutral_text import parse_rung  # noqa: E402
+from plc_helper.neutral_text import parse_rung, operand_tags  # noqa: E402
 from plc_helper.backends.extracted import load  # noqa: E402
 
 PROJECT = ROOT / "Projects/Adjuvants (1100102682)"
@@ -115,9 +115,22 @@ class Emu:
             return cached
         text = operand.strip()
         if "[" in text:
-            def repl(match):
-                return f"[{int(self.expr(match.group(1)))}]"
-            resolved = re.sub(r"\[([^\]]*)\]", repl, text)
+            resolved = ''
+            pos = 0
+            while pos < len(text):
+                if text[pos] != '[':
+                    resolved += text[pos]
+                    pos += 1
+                    continue
+                start = pos + 1
+                depth = 1
+                pos += 1
+                while pos < len(text) and depth:
+                    depth += (text[pos] == '[') - (text[pos] == ']')
+                    pos += 1
+                if depth:
+                    raise ValueError(f'Unclosed array index: {operand}')
+                resolved += f'[{int(self.expr(text[start:pos-1]))}]'
             return resolved.replace(" ", "").lower()
         result = text.replace(" ", "").lower()
         self._pcache[operand] = result
@@ -152,7 +165,11 @@ class Emu:
         number = _num(text)
         if number is not None:
             return number
-        code = TAG_TOKEN.sub(lambda m: f"_g({m.group(0)!r})", text)
+        if re.fullmatch(r'[A-Za-z_][\w:]*', text):
+            return self.get(text)
+        code = text
+        for token in reversed([t for t in operand_tags(text) if not t.index_expression]):
+            code = code[:token.offset] + f'_g({token.path!r})' + code[token.offset+len(token.path):]
         return eval(code, {"_g": self.get})  # noqa: S307 - arithmetic over repository-controlled ladder text
 
     # --------------------------------------------------------------- execution

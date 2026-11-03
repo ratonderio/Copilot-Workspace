@@ -65,3 +65,45 @@ Full repository suite on the candidate: `python3 -m unittest discover -s tests -
 | F003 | Field | Bypass thresholds entered and proven against process | none | n/a | Not Run |
 | F004 | Studio | Import, Verify, structural download, Weintek bindings | none | n/a | Import and build reported successful by the engineer 2026-10-05 (warnings not recorded); download and bindings Not Run |
 | H001 | HMI SIM | Full HMI procedure `HMI_TEST_PROCEDURE.md` (sections 1 to 8) | `tests/test_adjuvants_hmi_procedure.py` replays every row on the emulator | Pass (emulator) | Not Run |
+
+## 2026-11-02 SOO October 30 repair cases
+
+Source scripts: phases 8–14 in tools/adjuvants_changes/. These are offline ladder-emulator checks; Studio import/verify, HMI operation, field scaling and route checks are outstanding.
+
+| Cases | Coverage | Automated test |
+|---|---|---|
+| LB1 | Both hoppers: 3.5 lb final delivery below normal 5 lb minimum is credited once; normal threshold unchanged; zero/negative final delta clamped | test_small_positive_final_delivery_and_nonpositive_deltas |
+| LB2 | Final convey remains owned through interrupted purge until valid empty; Abort retains exit | test_final_convey_retains_owner_until_empty_or_abort |
+| LB3 | Empty=1/residual=2 with 1.5 lb retained cannot clear transfer-ready or yield the turn | test_residual_deadband_does_not_release_transfer_or_complete |
+| LB4 | Invalid weight never declares discharge complete | test_invalid_weight_never_establishes_discharge_complete |
+| LB5 | Abort cannot credit or complete Last Bag | test_abort_cannot_credit_or_complete_last_bag |
+| LB6 | Both hoppers: target 7, cutoff 5, tolerance 2, minimum delivery 5 completes | test_small_target_completes_on_both_hoppers |
+| LB7 | Pause at 1.5 lb, retain owner/pre-convey reference, zero premature credit, Resume and finish | test_pause_in_residual_band_retains_original_reference_and_credits_once |
+| LB8 | Pressure interruption retains original reference and final accounting until recovery | test_pressure_interruption_preserves_final_reference_until_recovery |
+| BG1 | Two loads accumulate without conveying or ending at old count budget | test_several_loads_accumulate_then_end_conveys_once |
+| BG2 | Transfer Hopper during discharge stops source and retains/restarts prepared load | test_transfer_hopper_preserves_retained_source_load |
+| BG3 | End authorizes final prepared load without separate Load Ready | test_end_authorizes_prepared_load_without_load_ready |
+| BG4 | High level causes partial transfer, retained End/load finish afterward | test_high_level_retains_source_then_end_finishes_remaining_load |
+
+Expanded cases below are implemented and pass offline. All controller/HMI/field results remain Not Run. Final test groups and limitations: SOO_2026-10-30_VALIDATION.md.
+
+| Cases | Coverage | Automated tests / result |
+|---|---|---|
+| PA1 | Independent final totals and histories; setup/exit lock | PairedCampaignTests; pass |
+| PA2 | Paused next lane retains turn while other lane refills | PairedCampaignTests; pass |
+| PA3 | Pause at final residual retains owner/reference | PairedCampaignTests; pass |
+| PA4 | Abort one lane while other completes | PairedCampaignTests; pass |
+| PA5 | Cancel unstarted lane using Abort/Accept | PairedCampaignTests; pass |
+| PA6 | Power return pauses enabled contexts and retains final reference | PairedCampaignTests; pass |
+| PA7 | Two normal bags each alternate, then independent final charges | PairedCampaignTests; pass |
+| PA8 | Paired BGD End independent of lane-1 Last Bag | PairedCampaignTests; pass |
+| PA9 | Material/source locks; new pair accepts changed setup and retains history | PairedCampaignTests; pass |
+| CL1 | All four wet/dry valve matrices and separate cleaning speeds | CleaningSchedule; pass |
+| CL2 | Wet Stop retains route until manual Water Off and drain | CleaningSchedule; pass |
+| CL3 | Dry Stop retains outlet through delayed motor-off feedback | CleaningSchedule; pass |
+| CL4 | Positive speed and line-dry engineering-release gates | CleaningSchedule; pass |
+| CL5 | Independent wet/dry confirmation and selection invalidation | CleaningSchedule; pass |
+| CL6 | Lost path permission stops dry motor, no false completion | CleaningSchedule; pass |
+| CL7 | All order 1,3,2,4; drain/vessel commands through every transition | CipRegression and DynamicQueue; pass |
+
+Pinch valves have no position switches. These tests validate their command logic, not mechanical motion. Validate installed butterfly/other feedback polarity and actual movement, drain/exhaust/backflow paths, cleaning speeds, scale thresholds, water isolation, HMI timing, controller prescan, and recovery under the commissioning procedure.

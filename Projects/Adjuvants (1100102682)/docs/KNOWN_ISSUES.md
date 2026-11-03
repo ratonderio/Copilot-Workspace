@@ -1,5 +1,9 @@
 # Known Issues / Review Queue
 
+## 2026-11-03 update
+
+The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
+
 ## 2026-10-29 revision status (SOO draft of 26 Oct 2026, bypass removed)
 
 Open items after this revision (none closed until Studio import/verify and bench/field tests). Detail and SOO questions: `SOO_2026-10-26_IMPLEMENTATION_PLAN.md`.

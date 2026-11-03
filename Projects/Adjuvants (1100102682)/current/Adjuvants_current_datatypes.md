@@ -1015,6 +1015,24 @@ _A short string of up to 50 characters_
 | LEN | DINT | 0 |  |
 | DATA | SINT | 50 |  |
 
+### SPG_DUAL_CONTROL
+_Named per-lane command and ownership lifecycle for paired campaigns._
+
+| Member | Type | Dim | Description |
+|---|---|---|---|
+| Started | BIT | 0 |  |
+| Ended | BIT | 0 |  |
+| Empty | BIT | 0 |  |
+| Grant | BIT | 0 |  |
+| Abort_Purge_Complete | BIT | 0 |  |
+| History_Commit_Done | BIT | 0 |  |
+| BBU1_Bag_Empty | BIT | 0 |  |
+| BBU2_Bag_Empty | BIT | 0 |  |
+| BGD_End_PB | BIT | 0 |  |
+| BGD_Transfer_PB | BIT | 0 |  |
+| BGD_End_Requested | BIT | 0 |  |
+| BGD_Transfer_Pending | BIT | 0 |  |
+
 
 ## Add-On Instruction parameters
 

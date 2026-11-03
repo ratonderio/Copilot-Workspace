@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from plc_helper.neutral_text import parse_rung  # noqa: E402
+from plc_helper.neutral_text import parse_rung, operand_tags, instructions  # noqa: E402
 from plc_helper.backends.extracted import load  # noqa: E402
 from plc_helper.analysis import build_references  # noqa: E402
 
@@ -91,18 +91,31 @@ unresolved = set()
 for program in root.find("Programs"):
     ptags = {t.get("Name"): t.get("DataType") for t in (program.find("Tags") if program.find("Tags") is not None else [])}
     for rung in program.iter("Rung"):
-        text = SKIP_ARGS.sub("", rung.findtext("Text"))
-        for m in OPERAND.finditer(text):
-            base, rest = m.group(1), m.group(2)
-            after = text[m.end():m.end() + 1]
-            if after == "(" or base in names or base in ("S", "Local") or ":" in text[max(0, m.start() - 1):m.start()]:
+        tokens = [token for call in instructions(parse_rung(rung.findtext('Text')))
+                  if call.name not in ('GSV', 'SSV', 'JSR')
+                  for arg in call.arguments for token in operand_tags(arg)]
+        for token in tokens:
+            base = re.split(r'[.\[]', token.path)[0]
+            rest = token.path[len(base):]
+            if base in names or ':' in base:
                 continue
             dtype = ptags.get(base) or ctags.get(base)
             if dtype is None:
                 if not re.fullmatch(r"\d+|[A-Z]{1,4}", base):
                     unresolved.add(base)
                 continue
-            for part in re.findall(r"\.(\w+)", re.sub(r"\[[^\]]*\]", "", rest)):
+            # Strip whole balanced indices; the parser separately validates
+            # their tag reads, including nested campaign/history indexing.
+            member_path = ''
+            depth = 0
+            for char in rest:
+                if char == '[':
+                    depth += 1
+                elif char == ']':
+                    depth -= 1
+                elif not depth:
+                    member_path += char
+            for part in re.findall(r"\.(\w+)", member_path):
                 if part.isdigit():
                     break  # bit index of an integer
                 table = PREDEF.get(dtype) or types.get(dtype)
@@ -127,7 +140,7 @@ single = [(p.get("Name"), r.get("Name"), g.get("Number")) for p in root.find("Pr
           if one_leg(parse_rung(g.findtext("Text").strip()))]
 assert not single, ("one-leg branches", single)
 print("No one-leg branches")
-print(f"L5X XML, {count} changed neutral-text rungs, dump synchronization, and new HMI tags: OK")
+print(f"L5X XML, {count} tracked neutral-text rung assertions, dump synchronization, and HMI tags: OK")
 project = load(current.parent)
 print(f"Extracted project: {len(project.tasks)} task, {len(project.programs)} programs, {len(project.routines)} routines, {sum(len(r.rungs) for r in project.routines.values())} rungs; diagnostics: {[d.code for d in project.diagnostics]}")
 build_references(project)

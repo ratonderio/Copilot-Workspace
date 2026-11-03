@@ -24,8 +24,8 @@ How this was prepared: every row below was replayed on the offline scan emulator
 |---|---|---|---|
 | P1 | Confirm the controller is isolated (field power off, or output modules disconnected) | Required before SIM is enabled | [ ] |
 | P2 | Read `HOSE_SWITCHES_INSTALLED`, `BBU_SWITCHES_INSTALLED` | Both 0 | [ ] |
-| P3 | Import the 2026-10-29 L5X, verify, **download** (structural: new `LAST_BAG`, removed `BYPASS`), Run. Note any verify warnings | Zero errors. Send me any warnings | [ ] |
-| P4 | Remember: every Program to Run change and every download clears `SIM_ENABLED` and resets the campaign | After one, redo section 2 | [ ] |
+| P3 | Import the November 3 working L5X, verify, and plan the structural **download** (paired arrays and SPG_DUAL_CONTROL added), Run. Note any verify warnings | Zero errors. Send me any warnings | [ ] |
+| P4 | Remember: every Program to Run change and every download clears `SIM_ENABLED`; single campaigns reset, paired enabled contexts pause with retained owner/progress | After one, redo section 2 | [ ] |
 
 ## 2. SIM session (A)
 
@@ -34,6 +34,7 @@ How this was prepared: every row below was replayed on the offline scan emulator
 | A1 | Write `SIM_ENABLED` = 1, `SIM_TEST.Engineer_Permit` = 1 | `SIM_BASELINE_LOAD_OK` = 1 | [ ] |
 | A2 | Press `SIM_LOAD_BASELINE_PB` | `BBU_STALL_BAND_SP` 1.0, `BBU_STALL_TIME_SP` 5.0, `WEIGHT_STABILITY_TIME_SP` 2.0, empty weights `X01SCH01_LDC01.EMPTYALM.SP` = `X01SCH02_LDC01.EMPTYALM.SP` = 1.0. Last Bag: `Max_Qty_SP` 400, `Cutoff_SP` 5, `Settle_Time_SP` 2, `Tolerance_SP` 2 (SIM values, not process values) | [ ] |
 | A3 | Write `X01ALK03_VFD.CMD_SPD.HA_SP` = 30 and `X01ALK04_VFD.CMD_SPD.HA_SP` = 30 | Not set by the baseline; 0 blocks Start (B12) | [ ] |
+| A3b | Offline fixture only: cleaning speeds `CIP_ALK03_SPEED_SP` and `CIP_ALK04_SPEED_SP` = 20 Hz; `CIP_LINE_DRY_RELEASED` = 1 for simulated dry-line cases | Field settings require commissioning; field line permit stays off until backflow path confirmed | [ ] |
 | A4 | All devices to Auto (`all_to_auto` = 1 for a moment, then 0). Press `SPG_BLP_XFR.Alarm_Reset_PB` | No active alarms; `SIM_HMI_PREP_OK` = 1 | [ ] |
 | A5 | Press `SIM_HMI_PREP_PB` | `SIM_HMI_ACTIVE` = 1, `SIM_PLANT.Active` = 1, bag masses 200. Both sequences idle, `OPERATION_MODE` = 0, `LAST_BAG.Phase` = 0, `SCH01_EMPTY` = `SCH02_EMPTY` = 1. All 48 outputs (`Local:6/7/8:O` points 0 to 15) are 0, and stay 0 for the whole procedure | [ ] |
 | A6 | (Optional) Program then Run | `SIM_ENABLED` = 0. Redo section 2 | [ ] |
@@ -99,11 +100,11 @@ Wet CIP needs the two acknowledgements as prompted by the screen (`Water_On_Ack_
 
 | ID | Do | Expect | Pass |
 |---|---|---|---|
-| F1 | Dry CIP: `CIP_DRY.SCH01_Include` = 1, all other includes 0, `CIP_DRY.Start_PB` | `Available` = 1. States 2, 3, 1, 6, 0 (about 6 s). No fault | [ ] |
-| F2 | Wet CIP: `CIP_MODE.SCH02_Include` = 1 only, `CIP_MODE.Start_PB` | States 2, 3, 4, 5, 1, 6, 0 (about 14 s). Drains (`X01BFV01`, `X01BFV03` open) never open during states 3 and 4. No fault | [ ] |
+| F1 | Dry CIP: `CIP_DRY.SCH01_Include` = 1, all other includes 0, `CIP_DRY.Start_PB` | `Available` = 1. States 2, 3, 4 (stop airflow), 1, 6, 0. No fault | [ ] |
+| F2 | Wet CIP: `CIP_MODE.SCH02_Include` = 1 only, `CIP_MODE.Start_PB` | States 2, 3, 4, 5, 1, 6, 0. Selected hopper drain BFV03 stays open during wash and drain; BFV01 stays closed. Close/prove BFV03 before completion. No fault | [ ] |
 | F3 | Dry CIP, BDR01 line only: before confirming, `CIP_DRY.Available` = 0. Press `CIP_DRY_HOSE_CONFIRM_PB`, then Start | Becomes available after the confirmation, and completes | [ ] |
-| F4 | Wet CIP, BDR01 line only, without any hose confirmation | `CIP_MODE.Available` = 0. **Known coupling (finding W1):** to enable a wet line circuit you must first set `CIP_DRY` to All Circuits and press `CIP_DRY_HOSE_CONFIRM_PB` (or have a current campaign confirmation for that route). Then the wet circuit runs to completion | [ ] |
-| F5 | Optional: All Circuits wet and dry | Five circuits in order, complete, drains safe | [ ] |
+| F4 | Wet CIP, BDR01 line only, without any hose confirmation | `CIP_MODE.Available` = 0. Press `CIP_WET_HOSE_CONFIRM_PB` for the current wet selection. Wet becomes available and completes independently of dry confirmation | [ ] |
+| F5 | Optional: All Circuits wet and dry | Four sequential circuits 1,3,2,4; completion held for acknowledgment. Hopper drain stays open during wash; line drain stays closed until Water Off | [ ] |
 
 ## 7. Closing checks (G)
 
@@ -124,3 +125,8 @@ Wet CIP needs the two acknowledgements as prompted by the screen (`Water_On_Ack_
 - `SIM_PLANT.Forced_Faults`, `SIM_PLANT.Faults`, `SIM_PLANT.Active`, `SIM_HMI_ACTIVE`, `SIM_PLANT.BBU0n_Mass_Remaining`.
 - Route valves, `X01BLP01_M.MO`, `X01FAN01_M.MO`, `X01ALK03_VFD.M.MO`, `X01ALK04_VFD.M.MO`.
 - Studio alarm or fault list entries and the time of day.
+
+
+## November 3 expanded acceptance cases
+
+Execute LB1–LB8, BG1–BG4, PA1–PA9 and CL1–CL6 in TEST_MATRIX.md. Observe real HMI bindings and actual outputs/feedback in addition to emulator expectations. Verify material labels and independent histories, paused turn retention, per-lane Abort, power return, paired BGD End, wet/dry independent confirmations, all eight active valve matrices, delayed motor-off outlet retention, lost-proof motor stop, and manual Water Off/drain behavior. No physical acceptance result has been recorded.

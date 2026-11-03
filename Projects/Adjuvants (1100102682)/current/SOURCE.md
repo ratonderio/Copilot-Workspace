@@ -1,12 +1,16 @@
 # Current PLC Source
 
+## 2026-11-03 update
+
+The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../docs/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
+
 ## Authority
 
 The files in this directory are the authoritative repository **working PLC representation**. They include a 2026-09-29 engineering edit candidate that has not been imported/verified in Studio 5000 or downloaded to the controller. Do not describe these edits as live controller behavior until that validation and deployment occur.
 
 They are not automatically authoritative for intended behavior. Intended behavior is defined by the current project decision and sequence documentation.
 
-## 2026-10-29 revision (current)
+## 2026-10-29 revision (baseline for November changes)
 
 Base: Studio 5000 37.00 export `Adjuvants_2026_10_29.L5X` (ExportDate Thu Oct 29 11:37:36 2026, project created Oct 05 2026) supplied by the engineer. Semantic scrub against the previous `current/`: identical ladder except `BLENDER_XFR` r3 (R6 missing, re-applied); tag differences are runtime values only. Then `tools/adjuvants_changes/phase6_ha_sp_start_permissive.py` and `phase7_soo_2026_10_26.py` (bypass removed; SOO 26 Oct 2026 normal campaign and Last Bag), and `tools/regen_adjuvants_exports.py`. Not imported or verified in Studio; a structural download is required. Record: `../docs/SOO_2026-10-26_IMPLEMENTATION_PLAN.md`. The previous file content below describes earlier revisions.
 
@@ -40,3 +44,9 @@ When a new controller export becomes the working authority:
 7. Commit the promoted source as one coherent revision.
 
 Do not copy several competing dated exports into `current/`.
+
+## November 3 working-source fingerprint
+
+Exact-byte SHA-256: `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. UTF-8 with LF-normalized newlines: `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`.
+
+Phases 8–14 in tools/adjuvants_changes implement Last Bag repairs, bag-dump operation, paired campaigns, CIP/DRY matrices, independent wet confirmation and validation corrections. Replaying these scripts from baseline `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6` reproduces the complete current L5X after newline normalization. Companions regenerated with tools/scrub_l5x.py. The task, module and AOI definitions remain unchanged. See ../docs/SOO_2026-10-30_CHANGE_AUDIT.md and ../tests/SOO_2026-10-30_VALIDATION.md. This source has not been imported/verified/downloaded in Studio or commissioned.

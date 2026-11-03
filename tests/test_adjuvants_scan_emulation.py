@@ -490,29 +490,30 @@ class CipRegression(unittest.TestCase):
 
     def test_wet_cip_circuits_and_all_circuits(self):
         cases = [(("SCH01_Include",), False, [1]), (("SCH02_Include",), False, [2]), (("BDR01_Line_Include",), False, [3]),
-                 (("BDR02_Line_Include",), False, [4]), ((), True, [5])]
+                 (("BDR02_Line_Include",), False, [4]), ((), True, [1,3,2,4])]
         for include, all_c, circuits in cases:
             with self.subTest(wet=include or "ALL"):
                 b = Bench(dt_ms=200)
                 b.start_sim_session()
-                self.confirm_dry_all(b)  # wet line circuits reuse the hose confirmation (known coupling, see checkpoint doc W1)
                 r = cip_run(b, "wet", include, all_c)
                 self.assertEqual((r["available"], r["finished"], r["circuits"], r["fault"]), (1, True, circuits, 0))
-                self.assertEqual([s[0] for s in r["states"] if s][:6], [2, 3, 4, 5, 1, 6])
-                self.assertEqual(r["drains_open_during_wash"], 0)
+                self.assertEqual([s[0] for s in r["states"] if s][:5], [2, 3, 4, 5, 1])
+                self.assertIn((6,),r["states"],"must reach completion, not a fault reset")
+                self.assertEqual(r["drains_open_during_wash"]>0, any(c in (1,2) for c in circuits))
                 self.assertEqual(r["enable"], 0)
                 invariants(self, b)
 
     def test_dry_cip_circuits_and_all_circuits(self):
         cases = [(("SCH01_Include",), False, [1]), (("SCH02_Include",), False, [2]), (("BDR01_Line_Include",), False, [3]),
-                 (("BDR02_Line_Include",), False, [4]), ((), True, [5])]
+                 (("BDR02_Line_Include",), False, [4]), ((), True, [1,3,2,4])]
         for include, all_c, circuits in cases:
             with self.subTest(dry=include or "ALL"):
                 b = Bench(dt_ms=200)
                 b.start_sim_session()
                 r = cip_run(b, "dry", include, all_c)
                 self.assertEqual((r["available"], r["finished"], r["circuits"], r["fault"]), (1, True, circuits, 0))
-                self.assertEqual([s[0] for s in r["states"] if s][:4], [2, 3, 1, 6])
+                self.assertEqual([s[0] for s in r["states"] if s][:4], [2, 3, 4, 1])
+                self.assertIn((6,),r["states"],"must reach completion, not a fault reset")
                 invariants(self, b)
 
     def test_line_circuits_need_hose_confirmation_in_no_switch_mode(self):
@@ -600,6 +601,7 @@ class NormalLifecycle(unittest.TestCase):
         self.assertTrue(until(b, lambda e: e.g("BLENDER_XFR.BGD_WT_STABLE_TMR.DN") and e.g("BLENDER_XFR.BGD01_WEIGHT") >= e.g("BLENDER_XFR.BGD_MIN_LOAD_WT_SP"), 30))
         b.press("BLENDER_XFR.BGD_LOAD_READY_PB")
         self.assertTrue(b.g("BLENDER_XFR.BGD_LOAD_ACTIVE"))
+        b.press("BGD_END_PB")  # SOO October 30: explicit end, no count-based completion
         self.assertTrue(until(b, lambda e: not e.g("BLENDER_XFR.ENABLED") and e.scans > 100, 400))
         self.assertEqual((b.g("BLENDER_XFR.BGD_LOADS_COMPLETED"), b.g("BLENDER_XFR.BBU_BAGS_COMPLETED"), b.g("BLENDER_XFR.SCH02_CONVEY_COUNT")), (1, 0, 1))
         self.assertAlmostEqual(b.g("BLENDER_XFR.CAMPAIGN_WEIGHT"), 199.5, places=1)

@@ -63,6 +63,9 @@ def sim_session(bag=200.0):
     b.press("SIM_LOAD_BASELINE_PB")
     b.set("X01ALK03_VFD.CMD_SPD.HA_SP", 30.0)
     b.set("X01ALK04_VFD.CMD_SPD.HA_SP", 30.0)
+    b.set("CIP_ALK03_SPEED_SP", 20.0)
+    b.set("CIP_ALK04_SPEED_SP", 20.0)
+    b.set("CIP_LINE_DRY_RELEASED", 1)  # offline fixture; field permit stays off pending engineering release
     b.set("all_to_auto")
     b.scan(3)
     b.set("all_to_auto", 0)
@@ -570,7 +573,7 @@ class PartF_Cip(unittest.TestCase):
         b, r = self.run_cip("wet", ("SCH02_Include",))
         self.assertEqual((r["available"], r["finished"], r["fault"], r["circuits"]), (1, True, 0, [2]))
         self.assertEqual([s[0] for s in r["states"] if s][:6], [2, 3, 4, 5, 1, 6])
-        self.assertEqual(r["drains_open_during_wash"], 0)
+        self.assertGreater(r["drains_open_during_wash"], 0)
 
     def test_F3_dry_blender_line_needs_its_own_confirmation(self):
         from adjuvants_scenarios import cip_run
@@ -583,7 +586,7 @@ class PartF_Cip(unittest.TestCase):
         r = cip_run(b, "dry", ("BDR01_Line_Include",), confirm_dry_hose=True)
         self.assertEqual((r["available"], r["finished"], r["fault"]), (1, True, 0))
 
-    def test_F4_wet_blender_line_needs_the_dry_confirmation_first_known_coupling_W1(self):
+    def test_F4_wet_blender_line_needs_its_own_confirmation(self):
         from adjuvants_scenarios import cip_run
         b = sim_session()
         b.set("CIP_MODE.BDR01_Line_Include", 1)
@@ -591,7 +594,7 @@ class PartF_Cip(unittest.TestCase):
             b.set("CIP_MODE." + c, 0)
         b.scan(3)
         self.assertEqual(b.g("CIP_MODE.Available"), 0, "without a hose confirmation the wet line circuit is not available")
-        b2, r = self.run_cip("wet", ("BDR01_Line_Include",), dry_confirm=True)
+        b2, r = self.run_cip("wet", ("BDR01_Line_Include",))
         self.assertEqual((r["available"], r["finished"], r["fault"]), (1, True, 0))
 
 
