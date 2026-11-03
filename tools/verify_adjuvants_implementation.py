@@ -128,6 +128,23 @@ for program in root.find("Programs"):
 assert not unresolved, sorted(unresolved)[:40]
 print("All rung operands resolve to defined tags and UDT/AOI members")
 
+# Studio rejects an array reference inside another subscript ("Invalid array
+# subscript specifier"), e.g. A[i].H[A[i].N]. The emulator tolerates it, so check here.
+nested = []
+for program in root.find("Programs"):
+    for routine in program.iter("Routine"):
+        for rung in routine.iter("Rung"):
+            for call in instructions(parse_rung(rung.findtext('Text'))):
+                for arg in call.arguments:
+                    depth = 0
+                    for char in arg:
+                        depth += {'[': 1, ']': -1}.get(char, 0)
+                        if depth > 1:
+                            nested.append(f"{routine.get('Name')} r{rung.get('Number')} {call.name}: {arg}")
+                            break
+assert not nested, nested[:20]
+print("No nested array subscripts")
+
 # Studio's ladder editor has no one-leg branch; an L5X that contains one is rejected or rewritten on import.
 from plc_helper.model import Branch  # noqa: E402
 

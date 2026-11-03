@@ -125,6 +125,6 @@ Programs execute in the order listed within each task. Scan order is where a sur
 ## Size
 
 
-- Raw L5X: 3,476,832 bytes (~869,208-1,086,510 tokens)
-- Scrubbed: 542,600 bytes (~135,650-169,562 tokens)
-- Reduction: 6.4x
+- Raw L5X: 3,477,335 bytes (~869,333-1,086,667 tokens)
+- Scrubbed: 538,282 bytes (~134,570-168,213 tokens)
+- Reduction: 6.5x

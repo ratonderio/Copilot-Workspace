@@ -316,6 +316,7 @@ CIP_WET_HOSE_CONFIRM_PB,controller,Base,BOOL,,,Operator confirms the selected dr
 CIP_WET_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confirmed
 CIP_WET_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
 CIP_WET_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Wet-CIP circuit bitmask accepted by operator
+DUAL_HISTORY_INDEX,controller,Base,DINT,,,DUAL_LANE r135 scratch: copy of DUAL_CAMPAIGN[DUAL_INDEX].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript (Logix rejects nested array subscripts). Written and read only in that rung.
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).
