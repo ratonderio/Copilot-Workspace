@@ -39,7 +39,7 @@ Status: **Done** = implemented in this revision; **Met** = already true; **Defer
 
 ### Section 2, Last Bag and final quantity
 
-All of F1 to F6, quantity limits, insufficient material, high level, Convey and Continue: **Done** in new routine `MainProgram/LAST_BAG` (tag `LAST_BAG`, UDT `SPG_LAST_BAG`). Behavior summary in `SEQUENCE_OF_OPERATIONS.md`; state model in section 4 below.
+All of F1 to F6, quantity limits, insufficient material, high level, Convey and Continue: **Done** in new routine `MainProgram/LAST_BAG` (tag `LAST_BAG`, UDT `SPG_LAST_BAG`). Behavior summary in `../docs/SEQUENCE_OF_OPERATIONS.md`; state model in section 4 below.
 
 ### Section 3, optional two-blender operation and bag dump
 
@@ -57,7 +57,7 @@ All of F1 to F6, quantity limits, insufficient material, high level, Convey and 
 | Valve feedback, HAND/AUTO/OFF | Implemented | Met |
 | Recovery: an interrupted convey retains its assignment; final transfer credits its measured discharge once | Met, and Last Bag credits each completed final convey at TRANS 7 |
 | Restart after power loss needs an operator command | First scan resets the sequences | Met |
-| Campaign display (arrangement, next turn, waiting reason, empty indication, Last Bag figures) | **Done** on the PLC side (tags listed in `HMI_PLC_CONTRACT_2026-09-29.md`, 2026-10-29 section); HMI screens still to build |
+| Campaign display (arrangement, next turn, waiting reason, empty indication, Last Bag figures) | **Done** on the PLC side (tags listed in `../docs/HMI_PLC_CONTRACT.md`, 2026-10-29 section); HMI screens still to build |
 
 ### Sections 5 to 8, wet CIP and drying
 

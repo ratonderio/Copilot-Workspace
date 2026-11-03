@@ -20,6 +20,10 @@ Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c20
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
 
+## Phase 15 rerun (first Studio verify feedback)
+
+Working L5X SHA-256 after phase 15: `7aa664563a4e7cef242ad344c994f8531be993672e5bb09f01438eb799774bb6`. Studio reported two "Invalid array subscript specifier" errors in `DUAL_LANE` r135; phase 15 replaced the nested subscript with scalar `DUAL_HISTORY_INDEX`. The verifier now rejects nested subscripts (confirmed to flag exactly the two old operands). Full suite rerun with one process per module: 138/138 pass, including all 10 paired-campaign cases. Studio re-verify is still required.
+
 ## Execution evidence
 
 - Scan regression: 35/35; HMI procedure: 25/25; review queue: 19/19; paired/parser: 10/10. Other modules: 49/49 passing cases in the grouped run. The earlier grouped run contained obsolete review-queue CIP expectations; the complete corrected review-queue module then passed separately. Counts above are unique cases, excluding reruns and subtest multiplicity.

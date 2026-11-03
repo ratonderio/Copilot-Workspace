@@ -1,4 +1,4 @@
-"""Executable resolutions for the old KNOWN_ISSUES review queue (items 1 to 16, see docs/REVIEW_QUEUE_RESOLUTION_2026-10-06.md).
+"""Executable resolutions for the old KNOWN_ISSUES review queue (items 1 to 16, see records/REVIEW_QUEUE_RESOLUTION_2026-10-06.md).
 
 Static checks read the ladder text; dynamic checks run the offline scan emulator (an engineering aid, NOT a controller test).
 Set ADJUVANTS_SKIP_EMULATION=1 to skip the dynamic checks.

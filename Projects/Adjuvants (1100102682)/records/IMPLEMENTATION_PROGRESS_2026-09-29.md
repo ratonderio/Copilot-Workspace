@@ -34,7 +34,7 @@ Static source trace confirms four single-hopper and two dual-hopper route codes,
 ## Offline and HMI work prepared
 
 - `OFFLINE_STRUCTURAL_CHANGE_PACKAGE_2026-09-29.md` defines the exact 30→100 history references and bypass data/mode contract for a combined offline change. The live UDT still has 30 elements; history rungs remain at 29/30 until that package is applied together.
-- `HMI_PLC_CONTRACT_2026-09-29.md` defines operator controls/status, no-switch route prompt, bag actions, SIM engineering controls, and bypass fields. The Weintek screens are outside this repository.
+- `../docs/HMI_PLC_CONTRACT.md` defines operator controls/status, no-switch route prompt, bag actions, SIM engineering controls, and bypass fields. The Weintek screens are outside this repository.
 - `CIP_DRY` already supplies selectable timed airflow through selected circuits, with route/valve proof and Complete acknowledgment. It is not a free-form purge-only mode; none has been added.
 
 ## Open implementation risks

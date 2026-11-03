@@ -1,6 +1,6 @@
 # Adjuvants Baseline Release Candidate (2026-09-30)
 
-**Update 2026-10-06: Direct Discharge Bypass is implemented but DORMANT pending customer approval (see `CURRENT_DECISIONS.md`). Test the rest of this candidate first; the bypass sections of the test procedure are deferred.**
+**Update 2026-10-06: Direct Discharge Bypass is implemented but DORMANT pending customer approval (see `../docs/CURRENT_DECISIONS.md`). Test the rest of this candidate first; the bypass sections of the test procedure are deferred.**
 
 **Status: release candidate for Studio 5000 import and bench/field testing. It has NOT been imported into Studio, verified by the Logix compiler, downloaded to a controller, or tested on hardware.** Everything in the "Static and offline results" section was produced by repository tools that read the L5X text. The scan emulator interprets ladder text with Logix rung semantics and a fixed virtual scan time; it is an engineering aid, not a controller.
 
@@ -46,7 +46,7 @@ To confirm a checkout: `sha256sum` the L5X and compare; the commit that adds thi
 - Pause stops feed, blower, fan and airlocks and keeps ownership. Resume requalifies route, valves and airflow. Abort is refused during purge (purge always finishes) and is fault-aware.
 - Faults (SPG fault, line-clear timeout, Stop or sequence reset, power-up) go to phase 7 or idle with `Recovery_Required` set. Nothing resumes by itself after a power cycle.
 - Bypass never writes campaign weight, bag counts, convey counts, campaign index, `BLENDER_XFR.STATES`, `ACTIVE_CONVEY_HOPPER` or `CAMPAIGN_HISTORY` (proved statically, section 4).
-- `Fault_Reason`: 1 SPG fault, 2 Stop/reset, 3 line-clear timeout, 4 abort without a valid route. `Wait_Reason` codes are assigned in `BYPASS_XFR` r46 to r61 and listed in `HMI_PLC_CONTRACT_2026-09-29.md`.
+- `Fault_Reason`: 1 SPG fault, 2 Stop/reset, 3 line-clear timeout, 4 abort without a valid route. `Wait_Reason` codes are assigned in `BYPASS_XFR` r46 to r61 and listed in `../docs/HMI_PLC_CONTRACT.md`.
 
 ### 2.3 SIM support
 
@@ -110,7 +110,7 @@ Not covered by anything above: Logix compile, AOI behavior (the emulator treats 
 1. Import the L5X (offline) and run Verify on every routine. The repository tools are not the Logix compiler. **Update 2026-10-05: the engineer reported that the project opened and built from the current L5X. Warnings, if any, were not captured here.**
 2. Structural download plan: `CAMPAIGN_HISTORY` array resize and the new UDT `SPG_BYPASS_CONTROL` are data-type/tag structure changes. Do them offline, expect the existing 30 history records **not** to be migrated (the new records 31 to 100 start empty), and plan for that in the HMI and reports.
 3. Confirm online edits are not attempted on the changed datatypes.
-4. Weintek bindings: bypass screen per the contract in `HMI_PLC_CONTRACT_2026-09-29.md`; history screen for 100 records and the view index range 0 to 99; `OPERATION_MODE` display; `SIM_HMI_BYPASS_BAG_PB`.
+4. Weintek bindings: bypass screen per the contract in `../docs/HMI_PLC_CONTRACT.md`; history screen for 100 records and the view index range 0 to 99; `OPERATION_MODE` display; `SIM_HMI_BYPASS_BAG_PB`.
 5. Lock HMI route selections while any mode is active (the PLC requires Abort to recover a mid-campaign configuration change).
 6. Confirm the HMI does not write any PLC-owned `BYPASS` member (everything except the nine input members and three setpoints).
 

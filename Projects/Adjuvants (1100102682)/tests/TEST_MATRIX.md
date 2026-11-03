@@ -42,7 +42,7 @@ Full repository suite, `python3 -m pytest tests` on 2026-10-29: **110 tests pass
 
 ## Offline results for the 2026-09-30 baseline release candidate (previous candidate; bypass rows retired)
 
-Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 133 tests, OK as of 2026-10-06 (78 original, 35 HMI procedure replay, 20 review-queue and R6 checks). L5X SHA-256 and change summary: `docs/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
+Full repository suite on the candidate: `python3 -m unittest discover -s tests -p 'test_*.py'` ran 133 tests, OK as of 2026-10-06 (78 original, 35 HMI procedure replay, 20 review-queue and R6 checks). L5X SHA-256 and change summary: `../records/BASELINE_RELEASE_CANDIDATE_2026-09-30.md`.
 
 | ID | Area | Scenario | Offline evidence | Offline result | Controller / field |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Full repository suite on the candidate: `python3 -m unittest discover -s tests -
 | B011 | SIM | Outputs follow commands only with SIM off; first scan clears SIM; no test bit forces blower feedback | `SimIsolation` | Pass | Not Run |
 | B012 | Stress | Random presses and faults, per-scan invariants, recovery procedure reaches idle | `BypassFuzz` (3 seeds; 20 run in development) | Pass | Not Run |
 | B013 | Static | Single writers, no accounting writers in bypass, sync of dump and L5X | `test_adjuvants_bypass_static.py`, `verify_adjuvants_implementation.py` | Pass | n/a |
-| R001 | Review queue | Items 1 to 16 of the pre-baseline review prompts | `tests/test_adjuvants_review_queue.py` (static and emulation) and `docs/REVIEW_QUEUE_RESOLUTION_2026-10-06.md` | Pass offline; H1 and D1 are characterized, not fixed | Not Run |
+| R001 | Review queue | Items 1 to 16 of the pre-baseline review prompts | `tests/test_adjuvants_review_queue.py` (static and emulation) and `../records/REVIEW_QUEUE_RESOLUTION_2026-10-06.md` | Pass offline; H1 and D1 are characterized, not fixed | Not Run |
 | F001 | Field | Hopper inlet valve open during same-hopper convey | none | n/a | Not Run (blocker for bypass with material) |
 | F002 | Field | `X01SCH06_ZSC.MI` proof and polarity | none | n/a | Not Run |
 | F003 | Field | Bypass thresholds entered and proven against process | none | n/a | Not Run |

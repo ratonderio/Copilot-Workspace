@@ -1,6 +1,6 @@
 # Review queue resolution (2026-10-06)
 
-This closes out, as far as can be done without the engineer or the field, the 16 review prompts in `KNOWN_ISSUES.md` that were written before the baseline work. Evidence is the ladder text (queries and `tests/test_adjuvants_review_queue.py`) and the offline scan emulator. The emulator interprets ladder text; it is not a controller, Studio or field test, so "verified" below means "verified offline". One PLC change was made after the review (R6, below); everything else is reporting.
+This closes out, as far as can be done without the engineer or the field, the 16 review prompts in `../docs/KNOWN_ISSUES.md` that were written before the baseline work. Evidence is the ladder text (queries and `tests/test_adjuvants_review_queue.py`) and the offline scan emulator. The emulator interprets ladder text; it is not a controller, Studio or field test, so "verified" below means "verified offline". One PLC change was made after the review (R6, below); everything else is reporting.
 
 Status words: **Resolved** (offline evidence settles it), **Resolved, field open** (code is fine, a physical fact is still needed), **Finding** (behavior worth a decision), **Out of scope here** (needs the Weintek project or the customer).
 
@@ -9,16 +9,16 @@ Status words: **Resolved** (offline evidence settles it), **Resolved, field open
 | 1 | Flexible-route `BLENDER_XFR` | Resolved | SCH01 only, SCH02 only and both hoppers each run to BDR01 and BDR02 with one history record and correct totals (six-route regression, golden trace from the pre-bypass ladder). No remnants of the one-lane-per-campaign simplification or of the Grouped/Ping-Pong selector: no tag or rung names them. |
 | 2 | `SPG_BLP_XFR` | Resolved, with Finding H1 | Four hopper-to-blender valve combinations, one blower owner, valve proof, blower start, airflow, convey, purge and hand-back all verified. **H1** below. |
 | 3 | Hose switching and route validation | Resolved, field open | `Valves` r2 matches the hose-station table (VLV09 SCH01-BDR01, VLV08 SCH01-BDR02, VLV07 SCH02-BDR01, VLV10 SCH02-BDR02), each with the other three held de-energized. Hose-proof inputs are read only behind `HOSE_SWITCHES_INSTALLED` in the sequence logic. Classification table in section 2. |
-| 4 | Dual-hopper next-hopper behavior | Resolved | Scheduler documented in `SEQUENCE_OF_OPERATIONS.md` (new section). SCH01 first; alternate hopper next; waits for an expected alternate; continues alone when the other has no work; opposite-hopper refill overlaps a convey when its bag is armed; same-hopper refill never overlaps. |
+| 4 | Dual-hopper next-hopper behavior | Resolved | Scheduler documented in `../docs/SEQUENCE_OF_OPERATIONS.md` (new section). SCH01 first; alternate hopper next; waits for an expected alternate; continues alone when the other has no work; opposite-hopper refill overlaps a convey when its bag is armed; same-hopper refill never overlaps. |
 | 5 | Shared blower ownership | Resolved | One writer each for `X01BLP01_M.MO`/`.AR`, `X01FAN01_M.MO` and `SPG_BLP_XFR.Enabled`; `ACTIVE_CONVEY_HOPPER` is released only after purge hand-back (trace: owner stays set until `BLENDER_XFR` state 5 begins after SPG purge completes); never both lane calls together in any scenario run. |
 | 6 | Source-to-hopper mapping | Resolved | `ACTIVE_REFILL_SOURCE` is a single value (1 BBU01, 2 BBU02, 3 BGD01), so BBU02 and BGD01 can never feed SCH02 together. `SCH01_REFILL` tests source 1 only; nothing else feeds SCH01. |
 | 7 | Unavailable or removed signals | Resolved, field open | Section 2. All BBU door and bag-empty inputs are gated by `BBU_SWITCHES_INSTALLED` (= 0), so no sequence depends on them. Airlock proof inputs are still used; **F5** below. |
 | 8 | `TIMERS_PRE[9]` | Resolved | `TIMERS_PRE[9]` is read only as the valve open/close alarm seconds by the device rungs. The no-weight timer is `TIMERS[9]` with its preset taken from `TIMERS_PRE[11]` (default 10 s). Same index number, different arrays; no collision. |
 | 9 | No-weight timing | Resolved | `SPG_BLP_XFR` r29, 37, 39 (`TIMERS[9]`, `SP[11..13]`, `TIMERS_PRE[11]`). |
 | 10 | Solimar pulses | Resolved | `X01SCH04` (SCH01) and `X01SCH08` (SCH02) pulse 2 s on / 8 s off (their `On_Time_SP`, `Off_Time_SP`) only during their own lane's convey in SPG state 4; the other pad stays off. |
-| 11 | Campaign accounting | Resolved | Documented in `SEQUENCE_OF_OPERATIONS.md` (new section). |
-| 12 | Direct dump / bypass | Resolved, dormant | Implemented and offline-verified, but not approved for use (see `CURRENT_DECISIONS.md`). |
-| 13 | Stop, Pause, Abort | Resolved, with decision D1 | Exact implemented behavior documented in `SEQUENCE_OF_OPERATIONS.md`. **D1** below. |
+| 11 | Campaign accounting | Resolved | Documented in `../docs/SEQUENCE_OF_OPERATIONS.md` (new section). |
+| 12 | Direct dump / bypass | Resolved, dormant | Implemented and offline-verified, but not approved for use (see `../docs/CURRENT_DECISIONS.md`). |
+| 13 | Stop, Pause, Abort | Resolved, with decision D1 | Exact implemented behavior documented in `../docs/SEQUENCE_OF_OPERATIONS.md`. **D1** below. |
 | 14 | HMI route prompts | Out of scope here | Needs the Weintek project. PLC side exposes `CONVEY_CONFIG`, `CONFIG_VALID`, `HOSE_LINEUP_CONFIRMED(_CONFIG)` per `HMI_PLC_CONTRACT`. |
 | 15 | CIP regression | Resolved, W1 still open | Section 3. |
 | 16 | Dead or obsolete UDT members | Resolved (report only) | `UDT_MEMBER_USAGE_2026-10-06.md`. Nothing removed; HMI search is a prerequisite. |
