@@ -68,7 +68,7 @@ for program in tree.getroot().iter("Program"):
 print(f"Full dump synchronization: {all_count} program rungs parsed and matched")
 
 tags = [row[0] for row in csv.reader((current / "Adjuvants_current_tags.csv").open(encoding="utf-8", newline="")) if row]
-for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "LAST_BAG", "SCH01_EMPTY", "SCH02_EMPTY", "CAMPAIGN_HOPPERS_EMPTY"):
+for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY_HOSE_CONFIRM_PB", "CIP_DRY_HOSE_CONFIRMED", "CIP_DRY_HOSE_SELECTION", "CIP_DRY_HOSE_CONFIRMED_CONFIG", "OPERATION_MODE", "CONVEY_LANE1_CALL", "CONVEY_LANE2_CALL", "OP_PAUSED", "LAST_BAG", "SCH01_EMPTY", "SCH02_EMPTY", "CAMPAIGN_HOPPERS_EMPTY", "X01SCH01_X01BDR01_VISIBILITY", "X01SCH02_X01BDR01_VISIBILITY", "X01SCH01_X01BDR02_VISIBILITY", "X01SCH02_X01BDR02_VISIBILITY"):
     assert tags.count(tag) == 1, (tag, "CSV count")
     assert len(tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]')) == 1, (tag, "L5X count")
 

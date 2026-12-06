@@ -2,7 +2,7 @@
 
 Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. Baseline: `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6`.
 
-**Result:** 139 unique unittest cases pass after Phase 16 (`phase16_unroll_dual_lanes.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
+**Result:** 140 unique unittest cases pass after Phase 17 (`phase17_line_visibility.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
 
 | Module | Cases | Latest result |
 |---|---:|---|
@@ -13,12 +13,17 @@ Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c20
 | test_adjuvants_hmi_procedure.py | 25 | Pass |
 | test_adjuvants_integration.py | 1 | Pass |
 | test_adjuvants_last_bag_repairs.py | 8 | Pass |
+| test_adjuvants_line_visibility.py | 1 | Pass |
 | test_adjuvants_review_queue.py | 19 | Pass |
 | test_adjuvants_scan_emulation.py | 35 | Pass |
 | test_adjuvants_soo_2026_10_26_static.py | 13 | Pass |
 | test_cli.py | 2 | Pass |
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
+
+## Phase 17 rerun (HMI route-line visibility tags)
+
+Working L5X SHA-256 after phase 17: `d6fdb999c272aa74e2d8c2da5c6f74ab4418de6d8cfc641d9f3588cf4dcdffbf`. `tools/adjuvants_changes/phase17_line_visibility.py` added `X01SCH01_X01BDR01_VISIBILITY`, `X01SCH02_X01BDR01_VISIBILITY`, `X01SCH01_X01BDR02_VISIBILITY`, and `X01SCH02_X01BDR02_VISIBILITY` (`BOOL`) and `MainProgram/UTILITY` rungs 52–55. Inventory: 1 task, 3 programs, 102 routines, 2,474 rungs including AOIs (`2,447` program rungs). `verify_adjuvants_implementation.py`, `test_adjuvants_line_visibility.py`, `test_adjuvants_integration.py`, `test_adjuvants_soo_2026_10_26_static.py`, `test_adjuvants_baseline_guards.py`, and `StaticQueue` all passed after phase 17 (the four new tags have zero ladder readers, leaving phase 16 dynamic scan-emulation invariants unchanged). Studio re-verify and HMI compile are still required.
 
 ## Phase 16 rerun (unrolled dual lanes + Overview PB bridge)
 

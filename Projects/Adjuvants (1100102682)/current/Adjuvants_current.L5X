@@ -49045,6 +49045,50 @@ Mtr Str Aux]]>
 <Description>
 <![CDATA[Paired history scratch: copy of DUAL_CAMPAIGN[0/1].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript in DUAL_LANE_1/DUAL_LANE_2 r135.]]>
 </Description><Description><![CDATA[DUAL_LANE r135 scratch: copy of DUAL_CAMPAIGN[DUAL_INDEX].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript (Logix rejects nested array subscripts). Written and read only in that rung.]]></Description><Data Format="L5K"><![CDATA[0]]></Data><Data Format="Decorated"><DataValue DataType="DINT" Radix="Decimal" Value="0"/></Data></Tag>
+<Tag Name="X01SCH01_X01BDR01_VISIBILITY" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI pipe visibility: SCH01 to BDR01 (Blender 7 / X01VLV09 route).]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="X01SCH02_X01BDR01_VISIBILITY" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI pipe visibility: SCH02 to BDR01 (Blender 7 / X01VLV07 route).]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="X01SCH01_X01BDR02_VISIBILITY" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI pipe visibility: SCH01 to BDR02 (Blender 8 / X01VLV08 route).]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="X01SCH02_X01BDR02_VISIBILITY" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI pipe visibility: SCH02 to BDR02 (Blender 8 / X01VLV10 route).]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
 </Tags>
 <Programs>
 <Program Name="Devices" TestEdits="false" MainRoutineName="Mainroutine" Disabled="false" UseAsFolder="false">
@@ -65695,6 +65739,38 @@ When CIP DRY Start PB is pushed, move to state 1]]>
 </Comment>
 <Text>
 <![CDATA[XIC(CIP_WET_HOSE_CONFIRM_PB)OTU(CIP_WET_HOSE_CONFIRM_PB);]]>
+</Text>
+</Rung>
+<Rung Number="52" Type="N">
+<Comment>
+<![CDATA[HMI hose-line visibility: SCH01 -> BDR01 (Blender 7, X01VLV09).]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED)XIC(X01VLV09_ZS_ZSC.MI),XIO(HOSE_SWITCHES_INSTALLED)[XIC(DUAL_ACTIVE),XIC(CIP_MODE.Enable)[XIC(CIP_MODE.BDR01_Line_Include),XIC(CIP_MODE.All_Circuits_Run)],XIC(CIP_DRY.Enable)[XIC(CIP_DRY.BDR01_Line_Include),XIC(CIP_DRY.All_Circuits_Run)],XIO(DUAL_ACTIVE)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[EQ(BLENDER_XFR.CONVEY_CONFIG,1),EQ(BLENDER_XFR.CONVEY_CONFIG,3)]]]OTE(X01SCH01_X01BDR01_VISIBILITY);]]>
+</Text>
+</Rung>
+<Rung Number="53" Type="N">
+<Comment>
+<![CDATA[HMI hose-line visibility: SCH02 -> BDR01 (Blender 7, X01VLV07).]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED)XIC(X01VLV07_ZS_ZSC.MI),XIO(HOSE_SWITCHES_INSTALLED)XIO(DUAL_ACTIVE)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[EQ(BLENDER_XFR.CONVEY_CONFIG,2),EQ(BLENDER_XFR.CONVEY_CONFIG,3)]]OTE(X01SCH02_X01BDR01_VISIBILITY);]]>
+</Text>
+</Rung>
+<Rung Number="54" Type="N">
+<Comment>
+<![CDATA[HMI hose-line visibility: SCH01 -> BDR02 (Blender 8, X01VLV08).]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED)XIC(X01VLV08_ZS_ZSC.MI),XIO(HOSE_SWITCHES_INSTALLED)XIO(DUAL_ACTIVE)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[EQ(BLENDER_XFR.CONVEY_CONFIG,4),EQ(BLENDER_XFR.CONVEY_CONFIG,6)]]OTE(X01SCH01_X01BDR02_VISIBILITY);]]>
+</Text>
+</Rung>
+<Rung Number="55" Type="N">
+<Comment>
+<![CDATA[HMI hose-line visibility: SCH02 -> BDR02 (Blender 8, X01VLV10).]]>
+</Comment>
+<Text>
+<![CDATA[[XIC(HOSE_SWITCHES_INSTALLED)XIC(X01VLV10_ZS_ZSC.MI),XIO(HOSE_SWITCHES_INSTALLED)[XIC(DUAL_ACTIVE),XIC(CIP_MODE.Enable)[XIC(CIP_MODE.BDR02_Line_Include),XIC(CIP_MODE.All_Circuits_Run)],XIC(CIP_DRY.Enable)[XIC(CIP_DRY.BDR02_Line_Include),XIC(CIP_DRY.All_Circuits_Run)],XIO(DUAL_ACTIVE)XIO(CIP_MODE.Enable)XIO(CIP_DRY.Enable)[EQ(BLENDER_XFR.CONVEY_CONFIG,5),EQ(BLENDER_XFR.CONVEY_CONFIG,6)]]]OTE(X01SCH02_X01BDR02_VISIBILITY);]]>
 </Text>
 </Rung>
 </RLLContent>

@@ -2,7 +2,7 @@
 
 Purpose: let an engineer stand at the HMI, press a button, and know which PLC tag was written, which routine and rung acts on it, what the PLC is now waiting for, which indicators should change, and what the operator does next.
 
-Living document. Last traced against `current/Adjuvants_current.L5X` SHA-256 `183d7c32...08eb1c3` (phases 8 to 16; phase 16 unrolled `DUAL_LANE`/`DUAL_LAST_BAG`/`DUAL_BGD_OPERATION` into concrete `_1`/`_2` routines, removed `DUAL_INDEX`, and added the `DUAL_PRE` r14–r15 Overview source-PB bridge). Rung numbers refer to `current/Adjuvants_current_logic.md`. When the L5X changes, re-check the rungs cited here. Known open items from the first Studio verify (V1 to V4) are in `KNOWN_ISSUES.md`.
+Living document. Last traced against `current/Adjuvants_current.L5X` SHA-256 `d6fdb999...4dcdffbf` (phases 8 to 17; phase 16 unrolled `DUAL_*` into `_1`/`_2` routines and added the `DUAL_PRE` PB bridge; phase 17 added `X01SCH0n_X01BDR0n_VISIBILITY` in `UTILITY` r52–r55). Rung numbers refer to `current/Adjuvants_current_logic.md`. When the L5X changes, re-check the rungs cited here. Known open items from the first Studio verify (V1 to V4) are in `KNOWN_ISSUES.md`.
 
 Status boundaries (read these first):
 
@@ -82,7 +82,7 @@ Consequence of order: `LAST_BAG` runs **before** `BLENDER_XFR`, so it sees `BLEN
 
 | Routine | Responsible for | Does not do |
 |---|---|---|
-| `UTILITY` (52) | `CONVEY_CONFIG`, `BDR0n_SELECTED`, hose OK bits (`HOSE_SCHxx_AT_BDRxx_OK`), `SCHnn_CONNECTED`, `aa_CALL_signal` (convey call for SPG timer 0), `aa_conditions_stopping_xfr` (hopper reached empty weight), `SCH01_EMPTY` / `SCH02_EMPTY` / `CAMPAIGN_HOPPERS_EMPTY`, `OPERATION_MODE` display, wet/dry CIP hose confirmations, all-to-auto/manual, history view browsing, SIM heartbeat | Never commands hardware directly |
+| `UTILITY` (56) | `CONVEY_CONFIG`, `BDR0n_SELECTED`, hose OK bits (`HOSE_SCHxx_AT_BDRxx_OK`), `X01SCH0n_X01BDR0n_VISIBILITY` (r52–r55), `SCHnn_CONNECTED`, `aa_CALL_signal` (convey call for SPG timer 0), `aa_conditions_stopping_xfr` (hopper reached empty weight), `SCH01_EMPTY` / `SCH02_EMPTY` / `CAMPAIGN_HOPPERS_EMPTY`, `OPERATION_MODE` display, wet/dry CIP hose confirmations, all-to-auto/manual, history view browsing, SIM heartbeat | Never commands hardware directly |
 | `BLENDER_XFR` (165) | Single campaign: config validation, hose lineup confirm, Start, Pause/Resume, Abort/Accept, bag handshakes (BAG LOADED / BAG EMPTY), refill source arbitration, BGD load lifecycle, transfer-ready, next-hopper alternation, pre/post convey settle and accounting, history commit, `SPG_BLP_XFR.Enabled`, `CONVEY_LANE1/2_CALL`, `OP_PAUSED`, `WAIT_REASON` | Does not run the blower sequence |
 | `LAST_BAG` (43) | Final-quantity intent: phases 0–5, target/remaining/transferred, BAG LOADED windows, `Fill_Permitted`, `Release`, `Complete` | Never drives hardware; BLENDER_XFR keeps all refill/accounting writers |
 | `BGD_OPERATION` (5, called from BLENDER_XFR r50) | Bag-dump Transfer Hopper and End Operation commands and retained intent | Load lifecycle stays in BLENDER_XFR |
@@ -603,7 +603,7 @@ Stop and faults: `CIP_DRY.Stop_PB` latches `CIP_DRY_STOP_REQUESTED` (r39); `r65`
 
 | Area | Tags |
 |---|---|
-| Readiness | `BLENDER_XFR.CONFIG_VALID`, `.SEQUENCE_SETPOINTS_VALID`, `.WEIGHTS_VALID`, `.CONVEY_CONFIG`, `.HOSE_LINEUP_CONFIRMED`, `.HOSE_LINEUP_CONFIRMED_CONFIG`, `.SCH01_CONNECTED`, `.SCH02_CONNECTED`, `SCH01_EMPTY`, `SCH02_EMPTY`, `CAMPAIGN_HOPPERS_EMPTY`, `OPERATION_MODE` |
+| Readiness | `BLENDER_XFR.CONFIG_VALID`, `.SEQUENCE_SETPOINTS_VALID`, `.WEIGHTS_VALID`, `.CONVEY_CONFIG`, `.HOSE_LINEUP_CONFIRMED`, `.HOSE_LINEUP_CONFIRMED_CONFIG`, `.SCH01_CONNECTED`, `.SCH02_CONNECTED`, `SCH01_EMPTY`, `SCH02_EMPTY`, `CAMPAIGN_HOPPERS_EMPTY`, `OPERATION_MODE`, `X01SCH01_X01BDR01_VISIBILITY`, `X01SCH02_X01BDR01_VISIBILITY`, `X01SCH01_X01BDR02_VISIBILITY`, `X01SCH02_X01BDR02_VISIBILITY` |
 | Campaign | `BLENDER_XFR.HMI_STATE`, `.WAIT_REASON`, `.CAMPAIGN_ACTIVE`, `.ENABLED`, `.ACTIVE_CONVEY_HOPPER`, `.NEXT_HOPPER`, `.ACTIVE_REFILL_SOURCE`, `.CAMPAIGN_PAUSED`, `.ABORT_PENDING`, `.ABORT_REASON`, `ABORT_PURGE_COMPLETE`, `.CONVEY_RECOVERY_REQUIRED`, `SPG_BLP_XFR.STATE_WORD` |
 | Bags | `.BBU01_BAG_ACTIVE`, `.BBU02_BAG_ACTIVE`, `.BBU0n_MATERIAL_SEEN`, `.BBU0n_NO_FLOW`, `.BBU0n_BAG_CHANGE_REQUIRED`, `.BBU_BAGS_COMPLETED`, `X01SCH0n_LS_LSH` high level |
 | Weights | `.SCH01_WEIGHT`, `.SCH02_WEIGHT`, `.BGD01_WEIGHT`, `.SCHnn_PRECONVEY_WT`, `.SCHnn_POSTCONVEY_WT`, `.SCHnn_DELIVERED_DELTA_WT`, `.SCHnn_CAMPAIGN_WT`, `.CAMPAIGN_WEIGHT`, `.SCHnn_CONVEY_COUNT` |

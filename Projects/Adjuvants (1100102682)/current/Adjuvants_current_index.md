@@ -94,7 +94,7 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:MainProgram | SIM_TEST_SETUP | RLL | 17 |
 | Program:MainProgram | SPG_BLP_XFR | RLL | 47 |
 | Program:MainProgram | SPG_CIP | RLL | 67 |
-| Program:MainProgram | UTILITY | RLL | 52 |
+| Program:MainProgram | UTILITY | RLL | 56 |
 | Program:MainProgram | LAST_BAG | RLL | 43 |
 | Program:MainProgram | BGD_OPERATION | RLL | 5 |
 | Program:MainProgram | DUAL_MODE_CONTROL | RLL | 11 |
@@ -127,6 +127,6 @@ Programs execute in the order listed within each task. Scan order is where a sur
 ## Size
 
 
-- Raw L5X: 3,547,929 bytes (~886,982-1,108,727 tokens)
-- Scrubbed: 597,037 bytes (~149,259-186,574 tokens)
+- Raw L5X: 3,551,409 bytes (~887,852-1,109,815 tokens)
+- Scrubbed: 599,205 bytes (~149,801-187,251 tokens)
 - Reduction: 5.9x

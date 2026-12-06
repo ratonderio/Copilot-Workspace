@@ -316,6 +316,10 @@ CIP_WET_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confi
 CIP_WET_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
 CIP_WET_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Wet-CIP circuit bitmask accepted by operator
 DUAL_HISTORY_INDEX,controller,Base,DINT,,,Paired history scratch: copy of DUAL_CAMPAIGN[0/1].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript in DUAL_LANE_1/DUAL_LANE_2 r135.
+X01SCH01_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 to BDR01 (Blender 7 / X01VLV09 route).
+X01SCH02_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR01 (Blender 7 / X01VLV07 route).
+X01SCH01_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 to BDR02 (Blender 8 / X01VLV08 route).
+X01SCH02_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR02 (Blender 8 / X01VLV10 route).
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).

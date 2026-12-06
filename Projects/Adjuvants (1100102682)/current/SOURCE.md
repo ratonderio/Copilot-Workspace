@@ -45,7 +45,13 @@ When a new controller export becomes the working authority:
 
 Do not copy several competing dated exports into `current/`.
 
-## Current working-source fingerprint (phase 16, unrolled dual lanes)
+## Current working-source fingerprint (phase 17, HMI line visibility)
+
+Exact-byte SHA-256: `d6fdb999c272aa74e2d8c2da5c6f74ab4418de6d8cfc641d9f3588cf4dcdffbf` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase17_line_visibility.py` restored the four HMI route-line visibility controller `BOOL` tags (`X01SCH01_X01BDR01_VISIBILITY`, `X01SCH02_X01BDR01_VISIBILITY`, `X01SCH01_X01BDR02_VISIBILITY`, `X01SCH02_X01BDR02_VISIBILITY`) and added `MainProgram/UTILITY` r52–r55 driving them across Single Mode (`CONVEY_CONFIG` 1–6), Paired Mode (`DUAL_ACTIVE`), Wet/Dry CIP line circuits, and `HOSE_SWITCHES_INSTALLED`. Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded.
+
+## Working-source fingerprint (phase 16, unrolled dual lanes, superseded by phase 17)
 
 Exact-byte SHA-256: `183d7c324200535fc98718eb011b2f5058fdaba3b1fbe1bcc3f40daa008eb1c3` (LF-only file, so the normalized hash is identical).
 
