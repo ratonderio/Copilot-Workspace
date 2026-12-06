@@ -45,7 +45,13 @@ When a new controller export becomes the working authority:
 
 Do not copy several competing dated exports into `current/`.
 
-## November 3 working-source fingerprint (phase 15, current)
+## Current working-source fingerprint (phase 16, unrolled dual lanes)
+
+Exact-byte SHA-256: `183d7c324200535fc98718eb011b2f5058fdaba3b1fbe1bcc3f40daa008eb1c3` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase16_unroll_dual_lanes.py` unrolled the indexed `DUAL_LANE`, `DUAL_LAST_BAG`, and `DUAL_BGD_OPERATION` routines into concrete per-lane routines (`DUAL_LANE_1`, `DUAL_LAST_BAG_1`, `DUAL_LANE_2`, `DUAL_LAST_BAG_2`, `DUAL_BGD_2`), removed `DUAL_INDEX`, eliminated two-variable array subscripts from `r135`, cleared stale single-mode source PBs on `DUAL_SETUP_PB`, and added a 2-rung PB bridge (`DUAL_PRE` r14–r15) so existing Overview/BBU source buttons also feed Lane 1/Lane 2 in Paired Mode. Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded. See `../docs/KNOWN_ISSUES.md` V1.
+
+## November 3 working-source fingerprint (phase 15, superseded by phase 16)
 
 Exact-byte SHA-256: `7aa664563a4e7cef242ad344c994f8531be993672e5bb09f01438eb799774bb6` (LF-only file, so the normalized hash is identical).
 

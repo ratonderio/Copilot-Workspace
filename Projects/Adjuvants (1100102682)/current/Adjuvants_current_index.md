@@ -97,12 +97,14 @@ Programs execute in the order listed within each task. Scan order is where a sur
 | Program:MainProgram | UTILITY | RLL | 52 |
 | Program:MainProgram | LAST_BAG | RLL | 43 |
 | Program:MainProgram | BGD_OPERATION | RLL | 5 |
-| Program:MainProgram | DUAL_LANE | RLL | 146 |
-| Program:MainProgram | DUAL_LAST_BAG | RLL | 43 |
-| Program:MainProgram | DUAL_BGD_OPERATION | RLL | 5 |
 | Program:MainProgram | DUAL_MODE_CONTROL | RLL | 11 |
-| Program:MainProgram | DUAL_PRE | RLL | 14 |
+| Program:MainProgram | DUAL_PRE | RLL | 16 |
 | Program:MainProgram | DUAL_DISPATCH | RLL | 31 |
+| Program:MainProgram | DUAL_LANE_1 | RLL | 146 |
+| Program:MainProgram | DUAL_LAST_BAG_1 | RLL | 43 |
+| Program:MainProgram | DUAL_LANE_2 | RLL | 146 |
+| Program:MainProgram | DUAL_LAST_BAG_2 | RLL | 43 |
+| Program:MainProgram | DUAL_BGD_2 | RLL | 5 |
 | Program:Mapping | MainRoutine | RLL | 5 |
 | Program:Mapping | Panel_1_AI | RLL | 3 |
 | Program:Mapping | Panel_1_AO | RLL | 1 |
@@ -125,6 +127,6 @@ Programs execute in the order listed within each task. Scan order is where a sur
 ## Size
 
 
-- Raw L5X: 3,477,335 bytes (~869,333-1,086,667 tokens)
-- Scrubbed: 538,282 bytes (~134,570-168,213 tokens)
-- Reduction: 6.5x
+- Raw L5X: 3,547,929 bytes (~886,982-1,108,727 tokens)
+- Scrubbed: 597,037 bytes (~149,259-186,574 tokens)
+- Reduction: 5.9x

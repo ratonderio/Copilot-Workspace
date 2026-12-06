@@ -72,7 +72,7 @@ for tag in ("BBU1_Bag_Empty", "BBU2_Bag_Empty", "ABORT_PURGE_COMPLETE", "CIP_DRY
     assert tags.count(tag) == 1, (tag, "CSV count")
     assert len(tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]')) == 1, (tag, "L5X count")
 
-for tag in ("BYPASS", "SIM_HMI_BYPASS_BAG_PB"):
+for tag in ("BYPASS", "SIM_HMI_BYPASS_BAG_PB", "DUAL_INDEX"):
     assert tag not in tags and not tree.findall(f'.//Controller/Tags/Tag[@Name="{tag}"]'), (tag, "removed tag still present")
 assert not tree.findall('.//DataType[@Name="SPG_BYPASS_CONTROL"]') and not tree.findall('.//Routine[@Name="BYPASS_XFR"]'), "bypass not removed"
 
@@ -144,6 +144,22 @@ for program in root.find("Programs"):
                             break
 assert not nested, nested[:20]
 print("No nested array subscripts")
+
+# Studio also flags operands with more than one variable array subscript (e.g. A[i].H[j]).
+multi_var = []
+for program in root.find("Programs"):
+    for routine in program.iter("Routine"):
+        for rung in routine.iter("Rung"):
+            for call in instructions(parse_rung(rung.findtext('Text'))):
+                if call.name in ('GSV', 'SSV', 'JSR'):
+                    continue
+                for arg in call.arguments:
+                    for token in operand_tags(arg):
+                        subs = re.findall(r"\[([^\]]+)\]", token.path)
+                        if sum(1 for s in subs if re.search(r"[A-Za-z_]", s)) > 1:
+                            multi_var.append(f"{routine.get('Name')} r{rung.get('Number')} {call.name}: {token.path}")
+assert not multi_var, multi_var[:20]
+print("No multi-variable array subscripts")
 
 # Studio's ladder editor has no one-leg branch; an L5X that contains one is rejected or rewritten on import.
 from plc_helper.model import Branch  # noqa: E402

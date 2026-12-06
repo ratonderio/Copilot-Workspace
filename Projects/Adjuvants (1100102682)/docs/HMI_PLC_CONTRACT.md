@@ -11,14 +11,14 @@ Index 0 is SCH01 → Blender 7; index 1 is SCH02 → Blender 8. Prepare both mat
 | HMI action/display | Binding |
 |---|---|
 | Per-lane Start; controlled Stop/Continue; Abort then confirmation | `DUAL_COMMAND[i].Start_PB`, `.Pause_PB`, `.Resume_PB`, `.Abort_PB`, `.Accept_PB` (momentary) |
-| BBU Bag Loaded / Empty | `DUAL_CAMPAIGN[0].BBU01_BAG_LOADED_PB` / `DUAL_CONTROL[0].BBU1_Bag_Empty`; lane 2 uses `[1]`, `BBU02_BAG_LOADED_PB` / `BBU2_Bag_Empty` |
+| BBU Bag Loaded / Empty | `DUAL_CAMPAIGN[0].BBU01_BAG_LOADED_PB` / `DUAL_CONTROL[0].BBU1_Bag_Empty`; lane 2 uses `[1]`, `BBU02_BAG_LOADED_PB` / `BBU2_Bag_Empty`. Existing Overview/BBU buttons (`BLENDER_XFR.BBU0n_BAG_LOADED_PB`, `BBU1/2_Bag_Empty`) also bridge into `[0]`/`[1]` in `DUAL_PRE` while `DUAL_ACTIVE` is true |
 | Last Bag quantity and commands | `DUAL_LAST_BAG[i].Target_Entry`, `.Request_PB`, `.Confirm_PB`, `.Convey_Continue_PB`, `.Cancel_PB` |
 | Final quantity display | `DUAL_LAST_BAG[i].Target`, `.Transferred`, `.Remaining`, `.Fill_Progress`, `.Phase`, `.Wait_Reason`, `.Reject_Reason` |
-| Lane-2 BGD prepared Load Ready / Transfer Hopper / End | `DUAL_CAMPAIGN[1].BGD_LOAD_READY_PB`; `DUAL_CONTROL[1].BGD_Transfer_PB`, `.BGD_End_PB` |
+| Lane-2 BGD prepared Load Ready / Transfer Hopper / End | `DUAL_CAMPAIGN[1].BGD_LOAD_READY_PB`; `DUAL_CONTROL[1].BGD_Transfer_PB`, `.BGD_End_PB`. Existing Overview/BBU tags (`BLENDER_XFR.BGD_LOAD_READY_PB`, `BGD_TRANSFER_PB`, `BGD_END_PB`) also bridge into `[1]` while `DUAL_ACTIVE` is true |
 | Campaign display/history | `DUAL_CAMPAIGN[i].HMI_STATE`, `.WAIT_REASON`, `.CAMPAIGN_PAUSED`, `.ABORT_REASON`, `.CAMPAIGN_WEIGHT`, `.CAMPAIGN_HISTORY[0..99]`, `.CAMPAIGN_INDEX`; `DUAL_CONTROL[i].Started`, `.Ended` |
 | Shared assignment / next turn | `DUAL_ACTIVE`, `DUAL_OWNER` (0 none, 1/2 lane), `DUAL_NEXT`, `DUAL_SETUP_REJECTED` |
 
-Do not bind operating controls to `DUAL_INDEX`, `DUAL_OWNER`, `DUAL_NEXT`, `DUAL_BGD_SELECTED`, states, transitions, grants or history workspace. Disable setup editors while the pair is locked. Use indexed campaign history; in paired mode `BLENDER_XFR` is the physical equipment interface, not a combined campaign record. Unstarted lanes may be cancelled through Abort/Accept. After power return, paired progress/owner remain and each enabled lane requires Continue after equipment recovery. Legacy `SPG_BLP_XFR` production commands are ignored in paired mode except the shared alarm reset. Do not expose private `Stop_PB`/`SEQ_RST_PB` as operator Stop: those are hard service resets, not controlled pauses.
+Do not bind operating controls to `DUAL_OWNER`, `DUAL_NEXT`, `DUAL_BGD_SELECTED`, states, transitions, grants or history workspace (`DUAL_INDEX` has been removed; paired lanes execute in concrete `DUAL_LANE_1`/`DUAL_LANE_2`, `DUAL_LAST_BAG_1`/`DUAL_LAST_BAG_2`, and `DUAL_BGD_2` routines). Disable setup editors while the pair is locked. Use indexed campaign history; in paired mode `BLENDER_XFR` is the physical equipment interface, not a combined campaign record. Unstarted lanes may be cancelled through Abort/Accept. After power return, paired progress/owner remain and each enabled lane requires Continue after equipment recovery. Legacy `SPG_BLP_XFR` production commands are ignored in paired mode except the shared alarm reset. Do not expose private `Stop_PB`/`SEQ_RST_PB` as operator Stop: those are hard service resets, not controlled pauses.
 
 ### Cleaning
 

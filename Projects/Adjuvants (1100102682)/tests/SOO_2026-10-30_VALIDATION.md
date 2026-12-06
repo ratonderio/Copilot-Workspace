@@ -2,14 +2,14 @@
 
 Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. Baseline: `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6`.
 
-**Result:** 138 unique unittest cases pass after the corrective runs. The final material/source re-entry and paired BGD cases were rerun after the last semantic edit (2/2 pass). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
+**Result:** 139 unique unittest cases pass after Phase 16 (`phase16_unroll_dual_lanes.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
 
 | Module | Cases | Latest result |
 |---|---:|---|
 | test_adjuvants_bag_dump_operation.py | 4 | Pass |
 | test_adjuvants_baseline_guards.py | 7 | Pass |
 | test_adjuvants_cleaning_schedule.py | 6 | Pass |
-| test_adjuvants_dual_campaign.py | 10 | Pass |
+| test_adjuvants_dual_campaign.py | 11 | Pass |
 | test_adjuvants_hmi_procedure.py | 25 | Pass |
 | test_adjuvants_integration.py | 1 | Pass |
 | test_adjuvants_last_bag_repairs.py | 8 | Pass |
@@ -19,6 +19,10 @@ Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c20
 | test_cli.py | 2 | Pass |
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
+
+## Phase 16 rerun (unrolled dual lanes + Overview PB bridge)
+
+Working L5X SHA-256 after phase 16: `183d7c324200535fc98718eb011b2f5058fdaba3b1fbe1bcc3f40daa008eb1c3`. `tools/adjuvants_changes/phase16_unroll_dual_lanes.py` replaced indexed `DUAL_LANE`, `DUAL_LAST_BAG`, and `DUAL_BGD_OPERATION` with concrete per-lane routines (`DUAL_LANE_1`, `DUAL_LAST_BAG_1`, `DUAL_LANE_2`, `DUAL_LAST_BAG_2`, `DUAL_BGD_2`), removed `DUAL_INDEX`, eliminated two-variable array subscripts from `r135`, cleared stale single-mode source PBs on `DUAL_SETUP_PB` (`DUAL_MODE_CONTROL` r1), and bridged Overview/BBU physical source buttons into Lane 1 / Lane 2 (`DUAL_PRE` r14–r15). Inventory: 1 task, 3 programs, 102 routines, 2,470 rungs including AOIs (`2,443` program rungs). `verify_adjuvants_implementation.py` passed all checks including zero nested or multi-variable array subscripts (`Tag[i].Member[j]`). All 139/139 `unittest` cases passed (11 in `test_adjuvants_dual_campaign.py`, including the Overview PB bridge test). Studio re-verify is still required.
 
 ## Phase 15 rerun (first Studio verify feedback)
 
