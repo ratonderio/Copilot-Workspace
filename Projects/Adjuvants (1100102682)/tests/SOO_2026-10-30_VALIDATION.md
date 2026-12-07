@@ -2,14 +2,14 @@
 
 Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. Baseline: `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6`.
 
-**Result:** 140 unique unittest cases pass after Phase 17 (`phase17_line_visibility.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
+**Result:** 142 unique unittest cases (and 58 subtests) pass after Phase 18 (`phase18_turn_skip_history_source.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
 
 | Module | Cases | Latest result |
 |---|---:|---|
 | test_adjuvants_bag_dump_operation.py | 4 | Pass |
 | test_adjuvants_baseline_guards.py | 7 | Pass |
 | test_adjuvants_cleaning_schedule.py | 6 | Pass |
-| test_adjuvants_dual_campaign.py | 11 | Pass |
+| test_adjuvants_dual_campaign.py | 13 | Pass |
 | test_adjuvants_hmi_procedure.py | 25 | Pass |
 | test_adjuvants_integration.py | 1 | Pass |
 | test_adjuvants_last_bag_repairs.py | 8 | Pass |
@@ -20,6 +20,10 @@ Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c20
 | test_cli.py | 2 | Pass |
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
+
+## Phase 18 rerun (paired turn skip, lane history viewer), 2026-12-07
+
+Working L5X SHA-256 after phase 18: `42e83f366da4e13561aef2319e68b2fd5c9fb9911305fb0e1485ebd86fd34414`. `DUAL_DISPATCH` r0/r2 skip a lane that is not `ENABLED`; `CAMPAIGN_HIST_VIEW_SOURCE` plus branched `UTILITY` r34; duplicate `DUAL_HISTORY_INDEX` description removed. `verify_adjuvants_implementation.py` passed (89 tracked rung assertions, now including the duplicate-description check). Full suite: 142 passed, 58 subtests passed, including new PA10/PA11. Before the change, the emulator showed a lane started alone never conveying (lane 2) or stopping after one convey (lane 1). Studio re-verify, download and bench rows D3/D4 are still required.
 
 ## Phase 17 rerun (HMI route-line visibility tags)
 
