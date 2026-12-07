@@ -9011,10 +9011,10 @@ PB to indicate Bag is Empty
 		,0,0,0,2,0,0,0,0,0,0,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,[-1610060278,0,1],[0,0,0],0,3,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
-		,[0,0,0],[0,0,0],0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
-		,0.00000000e+000,0.00000000e+000,0,0,0.00000000e+000,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000
-		,0.00000000e+000,1,0,0,0,0,8.00000000e+000,2.00000000e+000,8.00000000e+000,2.00000000e+000,[0
-		,0,0],[0,0,0],0,0.00000000e+000,0.00000000e+000]]]>
+		,[0,0,0],[0,0,0],1.00000000e+000,3.00000000e+000,5.00000000e+000,5.00000000e+000,2.50000000e+001
+		,5.00000000e+000,5.00000000e+000,0,0,1.00000000e+000,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000
+		,2.00000000e+000,1,0,0,0,0,8.00000000e+000,2.00000000e+000,8.00000000e+000,2.00000000e+000,[0
+		,0,0],[0,0,0],0,2.00000000e+000,2.00000000e+001]]]>
 </Data>
 <Data Format="Decorated">
 <Structure DataType="SPG_BLENDER_XFR">
@@ -12062,22 +12062,22 @@ PB to indicate Bag is Empty
 <DataValueMember Name="TT" DataType="BOOL" Value="0"/>
 <DataValueMember Name="DN" DataType="BOOL" Value="0"/>
 </StructureMember>
-<DataValueMember Name="WEIGHT_STABILITY_BAND_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="WEIGHT_STABILITY_TIME_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="RESIDUAL_WT_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="MIN_VALID_DELIVERED_WT_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="BGD_MIN_LOAD_WT_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="BGD_EMPTY_WT_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="BGD_EMPTY_TIME_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="WEIGHT_STABILITY_BAND_SP" DataType="REAL" Radix="Float" Value="1.0"/>
+<DataValueMember Name="WEIGHT_STABILITY_TIME_SP" DataType="REAL" Radix="Float" Value="3.0"/>
+<DataValueMember Name="RESIDUAL_WT_SP" DataType="REAL" Radix="Float" Value="5.0"/>
+<DataValueMember Name="MIN_VALID_DELIVERED_WT_SP" DataType="REAL" Radix="Float" Value="5.0"/>
+<DataValueMember Name="BGD_MIN_LOAD_WT_SP" DataType="REAL" Radix="Float" Value="25.0"/>
+<DataValueMember Name="BGD_EMPTY_WT_SP" DataType="REAL" Radix="Float" Value="5.0"/>
+<DataValueMember Name="BGD_EMPTY_TIME_SP" DataType="REAL" Radix="Float" Value="5.0"/>
 <DataValueMember Name="SCH01_CONVEY_COUNT" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="SCH02_CONVEY_COUNT" DataType="DINT" Radix="Decimal" Value="0"/>
-<DataValueMember Name="BGD_MIN_DELIVERY_WT_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BGD_MIN_DELIVERY_WT_SP" DataType="REAL" Radix="Float" Value="1.0"/>
 <DataValueMember Name="ABORT_PENDING" DataType="BOOL" Value="0"/>
 <DataValueMember Name="ABORT_REASON" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="BGD_STALL_WT_SAMPLE" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="BGD_STALL_WT_LOW" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="BGD_STALL_WT_HIGH" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="BGD_STALL_BAND_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BGD_STALL_BAND_SP" DataType="REAL" Radix="Float" Value="2.0"/>
 <DataValueMember Name="WEIGHTS_VALID" DataType="BOOL" Value="1"/>
 <DataValueMember Name="SCH01_WORK_EXPECTED" DataType="BOOL" Value="0"/>
 <DataValueMember Name="SCH02_WORK_EXPECTED" DataType="BOOL" Value="0"/>
@@ -12109,8 +12109,8 @@ PB to indicate Bag is Empty
 </StructureMember>
 <DataValueMember Name="BBU01_STALL_OS" DataType="BOOL" Value="0"/>
 <DataValueMember Name="BBU02_STALL_OS" DataType="BOOL" Value="0"/>
-<DataValueMember Name="BBU_STALL_BAND_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="BBU_STALL_TIME_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="BBU_STALL_BAND_SP" DataType="REAL" Radix="Float" Value="2.0"/>
+<DataValueMember Name="BBU_STALL_TIME_SP" DataType="REAL" Radix="Float" Value="20.0"/>
 </Structure>
 </Data>
 </Tag>
@@ -18152,7 +18152,7 @@ End of test: 4002 weight!=expected, 4003 BBU!=expected, 4004 BGD!=expected, 4005
 <Data Format="L5K">
 <![CDATA[[[4,[0,1],[3,1000],0.00000000e+000,0.00000000e+000,0.00000000e+000,[0,0,0],[553049,0,0],0,0,0],[0,[0,0.00000000e+000
 		],[4,0.00000000e+000,2.00000000e+000,[439879,2000,0]],[3,1000],[69466,0,0],[-1610059687,0,0],0.00000000e+000
-		,0.00000000e+000,0,0,0],[0.00000000e+000,0.00000000e+000,0.00000000e+000,[3,1000],2,[0,1],0,[1,0.00000000e+000
+		,0.00000000e+000,0,0,0],[0.00000000e+000,3.00000000e+001,0.00000000e+000,[3,1000],2,[0,1],0,[1,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		]],[0.00000000e+000,[0,0.00000000e+000],0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		,[0,0,0],0.00000000e+000,0.00000000e+000,[0,0,0],0,[0,0.00000000e+000,2.00000000e+000,[0,0,0]],[1,9999],[0,0.00000000e+000
@@ -18259,7 +18259,7 @@ End of test: 4002 weight!=expected, 4003 BBU!=expected, 4004 BGD!=expected, 4005
 </StructureMember>
 <StructureMember Name="CMD_SPD" DataType="SPG_AO">
 <DataValueMember Name="MO" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="HA_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="HA_SP" DataType="REAL" Radix="Float" Value="30.0"/>
 <DataValueMember Name="HH_SP" DataType="REAL" Radix="Float" Value="0.0"/>
 <StructureMember Name="HOA_Rst" DataType="SPG_HOA_RST">
 <DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
@@ -23318,7 +23318,7 @@ Mtr Str Aux]]>
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000],0,0,[0,0,0],0.00000000e+000
 		,0],[0,[0,[0,0.00000000e+000],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[1,9999],[0,0,0],[0,0,0],0.00000000e+000,0.00000000e+000
-		,0,0,0]],0,[5,1.00000000e+001,0.00000000e+000,[-1610059854,0,1]],[3,1000],[4,5.00000000e+002,0.00000000e+000
+		,0,0,0]],0,[5,5.00000000e+000,0.00000000e+000,[-1610059854,0,1]],[3,1000],[4,5.00000000e+002,0.00000000e+000
 		,[2973565,0,0]],[3,1000],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[1,9999],[4,4.50000000e+002,0.00000000e+000
 		,[2973565,0,0]],[3,1000],[4,0.00000000e+000,0.00000000e+000,[0,0,0]],[3,1000],[0,0,0],[-1610059854,2000,2000],0.00000000e+000
 		,2.00000000e+000]]]>
@@ -23454,7 +23454,7 @@ Mtr Str Aux]]>
 <DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Show_Alarm" DataType="BOOL" Value="1"/>
 <DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
-<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="10.0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="5.0"/>
 <DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
 <StructureMember Name="ATMR" DataType="TIMER">
 <DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
@@ -23875,7 +23875,7 @@ Mtr Str Aux]]>
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000
 		,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000],0,0,[0,0,0],0.00000000e+000
 		,0],[0,[0,[0,0.00000000e+000],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[1,9999],[0,0,0],[0,0,0],0.00000000e+000,0.00000000e+000
-		,0,0,0]],0,[4,1.00000000e+000,0.00000000e+000,[2671847,0,0]],[3,1000],[4,5.00000000e+002,0.00000000e+000,[0
+		,0,0,0]],0,[4,5.00000000e+000,0.00000000e+000,[2671847,0,0]],[3,1000],[4,5.00000000e+002,0.00000000e+000,[0
 		,0,0]],[3,1000],[0,0.00000000e+000,0.00000000e+000,[0,0,0]],[1,9999],[4,4.50000000e+002,0.00000000e+000,[0,0,0]],[3
 		,1000],[4,0.00000000e+000,0.00000000e+000,[0,0,0]],[3,1000],[0,0,0],[-1610059925,0,1],0.00000000e+000,0.00000000e+000
 		]]]>
@@ -24011,7 +24011,7 @@ Mtr Str Aux]]>
 <DataValueMember Name="Reset_Ack" DataType="BOOL" Value="0"/>
 <DataValueMember Name="Show_Alarm" DataType="BOOL" Value="1"/>
 <DataValueMember Name="Extra_Bit" DataType="BOOL" Value="0"/>
-<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="1.0"/>
+<DataValueMember Name="SP" DataType="REAL" Radix="Float" Value="5.0"/>
 <DataValueMember Name="ATMR_SP" DataType="REAL" Radix="Float" Value="0.0"/>
 <StructureMember Name="ATMR" DataType="TIMER">
 <DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
@@ -40185,7 +40185,7 @@ Mtr Str Aux]]>
 <![CDATA[Last Bag / final quantity. HMI writes Request_PB, Confirm_PB, Convey_Continue_PB, Cancel_PB, Hopper, Target_Entry and the _SP settings; everything else is PLC-owned (LAST_BAG routine).]]>
 </Description>
 <Data Format="L5K">
-<![CDATA[[0,0,0,0,0,0,0,0,0,0,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,[0,0,0],[0,0,0]]]]>
+<![CDATA[[0,0,0,0,0,0,0,0,0,0,0.00000000e+000,4.00000000e+002,5.00000000e+000,5.00000000e+000,2.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,[0,0,0],[0,0,0]]]]>
 </Data>
 <Data Format="Decorated">
 <Structure DataType="SPG_LAST_BAG">
@@ -40222,10 +40222,10 @@ Mtr Str Aux]]>
 <DataValueMember Name="Wait_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Reject_Reason" DataType="DINT" Radix="Decimal" Value="0"/>
 <DataValueMember Name="Target_Entry" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="Max_Qty_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="Cutoff_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="Settle_Time_SP" DataType="REAL" Radix="Float" Value="0.0"/>
-<DataValueMember Name="Tolerance_SP" DataType="REAL" Radix="Float" Value="0.0"/>
+<DataValueMember Name="Max_Qty_SP" DataType="REAL" Radix="Float" Value="400.0"/>
+<DataValueMember Name="Cutoff_SP" DataType="REAL" Radix="Float" Value="5.0"/>
+<DataValueMember Name="Settle_Time_SP" DataType="REAL" Radix="Float" Value="5.0"/>
+<DataValueMember Name="Tolerance_SP" DataType="REAL" Radix="Float" Value="2.0"/>
 <DataValueMember Name="Target" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="Transferred" DataType="REAL" Radix="Float" Value="0.0"/>
 <DataValueMember Name="Remaining" DataType="REAL" Radix="Float" Value="0.0"/>

@@ -45,7 +45,13 @@ When a new controller export becomes the working authority:
 
 Do not copy several competing dated exports into `current/`.
 
-## Current working-source fingerprint (phase 18, paired turn skip and history source)
+## Current working-source fingerprint (phase 19, starting setpoint values)
+
+Exact-byte SHA-256: `d93489a2cfcb47cfee405eb364b58ccf3a4be95c31e0331167f83cf55f3d4669` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase19_commissioning_setpoints.py` (engineer-approved 2026-12-07, review finding F1) wrote the HMI guide section 3.6 "proposed ship default" values into 18 stored REAL values (both Decorated and L5K data, cross-checked): both Empty Hopper Weights 5 lb, `BLENDER_XFR` stability/residual/delivery/BBU/BGD setpoints, `X01ALK03_VFD.CMD_SPD.HA_SP` 30 Hz and the four `LAST_BAG` settings. No logic change. Companions regenerated. Still not imported/verified/downloaded. Open blocker: `X01BLP01_PT.SCP` scaling (review F8).
+
+## Working-source fingerprint (phase 18, paired turn skip and history source, superseded by phase 19)
 
 Exact-byte SHA-256: `42e83f366da4e13561aef2319e68b2fd5c9fb9911305fb0e1485ebd86fd34414` (LF-only file, so the normalized hash is identical).
 

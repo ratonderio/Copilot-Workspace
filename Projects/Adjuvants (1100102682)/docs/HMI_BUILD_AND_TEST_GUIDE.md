@@ -176,9 +176,9 @@ Same layout as 3.3, bound to `DUAL_LAST_BAG[i]`: `.Target_Entry`, `.Request_PB`,
 
 ### 3.6 Setpoints page (supervisor) and the values to enter now
 
-The current export has these at zero (F1). Enter them in the offline ACD before download, and give supervisors this page for commissioning. Paired lanes receive copies **at DUAL SETUP**, so change values in single mode and set up the pair afterwards.
+Phase 19 (2026-12-07, engineer-approved) wrote the "Proposed ship default" column into the L5X, so the download carries a startable set; the "Before phase 19" column shows what was stored. Give supervisors this page for commissioning adjustments. Paired lanes receive copies **at DUAL SETUP**, so change values in single mode and set up the pair afterwards.
 
-| Tag | PLC rule | Bench / SIM value | Stored now | Proposed ship default (assumption) |
+| Tag | PLC rule | Bench / SIM value | Before phase 19 | Proposed ship default (assumption), in the L5X since phase 19 |
 |---|---|---|---|---|
 | `X01SCH01_LDC01.EMPTYALM.SP` (lb) | Empty Hopper Weight; also the convey stop point | 1.0 | 10.0 (placeholder) | 5.0, same on both hoppers (the 10 lb is a placeholder, engineer 2026-12-07) |
 | `X01SCH02_LDC01.EMPTYALM.SP` (lb) | as above | 1.0 | 1.0 | as above |
@@ -203,7 +203,7 @@ The current export has these at zero (F1). Enter them in the offline ACD before 
 
 Ship defaults are engineering assumptions in place of customer values; record what you actually use in `COMMISSIONING_NOTES.md`. Bench values match the SIM baseline loader so the existing test rows stay valid.
 
-Do not put the SPG timers (`SPG_BLP_XFR.TIMERS_PRE[...]`) or the pressure transmitter scaling on this page this week; leave them at their field values (F2, F8).
+Do not put the SPG timers (`SPG_BLP_XFR.TIMERS_PRE[...]`) or the pressure transmitter scaling on this page. **The stored transmitter scaling is broken (F8): until it is corrected, every convey faults the moment it starts, in SIM and in the field.** If you test before it is fixed, press `SIM_LOAD_BASELINE_PB`, which sets Scaled_Min/Max to 0/15 (bench only; it also overwrites the values above with bench values).
 
 ### 3.7 Campaign History
 
@@ -257,7 +257,7 @@ Every download and every Program to Run clears `SIM_ENABLED`, `SIM_HMI_ACTIVE` a
 
 1. Controller isolated from field power, or output modules disconnected. (SIM suppresses outputs, but a forgotten SIM bit after a download is the classic surprise.)
 2. `SIM_ENABLED` = 1, `SIM_TEST.Engineer_Permit` = 1.
-3. Either press `SIM_LOAD_BASELINE_PB` (fast; then also set both airlock `HA_SP` = 30), or check that the 3.6 values are already in.
+3. The 3.6 values are in the L5X since phase 19. Until the pressure scaling (F8) is corrected, also press `SIM_LOAD_BASELINE_PB` (it fixes the scaling for SIM but replaces the 3.6 values with bench values; both are fine for the test rows).
 4. `all_to_auto` = 1, then 0. Press `SPG_BLP_XFR.Alarm_Reset_PB`.
 5. Check `SIM_HMI_PREP_OK` = 1. If it is 0: something is not idle (campaign, CIP, SPG), the autonomous SIM suite is on, or a plant parameter is zero.
 6. Press `SIM_HMI_PREP_PB`. Expect `SIM_HMI_ACTIVE` = 1, `SIM_PLANT.Active` = 1, both hopper weights 0, `SCH01_EMPTY` = `SCH02_EMPTY` = 1, bag masses 200.

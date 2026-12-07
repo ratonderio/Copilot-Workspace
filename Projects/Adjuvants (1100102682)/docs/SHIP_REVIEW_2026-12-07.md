@@ -14,18 +14,18 @@ The logic is in a testable state. What stands between you and a successful HMI t
 
 | ID | Priority | Type | One line |
 |---|---|---|---|
-| F1 | Must, before any test | Values | Exported campaign and Last Bag setpoints are zero: Start and Last Bag are impossible until they are entered |
+| F1 | **Done, phase 19** | Values | Exported campaign and Last Bag setpoints are zero: Start and Last Bag are impossible until they are entered |
 | F2 | Must know | Values | `SIM_LOAD_BASELINE_PB` overwrites field values (pressure scaling, alarm limits, empty weights, timers); fine on the bench, must not leak into the production ACD |
 | F4 | **Implemented, phase 18** | PLC | Paired mode: a lane that was never started blocks the other lane's turn forever, with `WAIT_REASON` = 0 |
 | F6 | Must, HMI | HMI | In paired mode `BLENDER_XFR` status tags are a facade; the HMI must show `DUAL_*` tags and lock single-mode setup controls |
 | F7 | **Implemented, phase 18** | PLC | No paired history viewer; Weintek cannot index `DUAL_CAMPAIGN[i].CAMPAIGN_HISTORY[n]` dynamically without help |
 | F5 | Could | PLC | Single-mode BAG LOADED / BAG EMPTY presses can very occasionally be lost (read early, cleared later in the same scan) |
-| F8 | Must verify | Values | Stored `X01BLP01_PT.SCP` scaling looks implausible (input 9 to 2, scaled 12 to 8) |
+| F8 | **Must fix, blocks every convey** | Values | Stored `X01BLP01_PT.SCP` scaling (Scaled_Min 12 > Scaled_Max 8) keeps the PT device alarm permanently on, which faults SPG on entering convey |
 | F3 | Could (pre-existing) | PLC | No load-cell communication-loss interlock: `WEIGHTS_VALID` can never go false |
 | F9 | Note | Cleanup | Legacy timer SIM is dead weight; leave it in place for this release |
 | F10 | **Fixed, phase 18** | L5X | `DUAL_HISTORY_INDEX` had two `<Description>` elements, which Studio's importer rejects |
 
-## F1: setpoints are zero in the export (blocking for every test)
+## F1: setpoints are zero in the export (values written in phase 19)
 
 **Facts.** In the current export every `BLENDER_XFR.*_SP` is 0.0, every `LAST_BAG.*_SP` is 0.0, `X01ALK03_VFD.CMD_SPD.HA_SP` = 0.0 (ALK04 = 30.0), `X01SCH01_LDC01.EMPTYALM.SP` = 10.0 and `X01SCH02_LDC01.EMPTYALM.SP` = 1.0.
 
@@ -129,9 +129,15 @@ Constant lane subscripts plus one variable subscript per operand, the same form 
 
 Phase 15 wrote `DUAL_HISTORY_INDEX` with a one-line `<Description>`; phase 16 called `Patch.set_tag_description`, whose pattern only matched multi-line descriptions, so it inserted a second `<Description>`. The L5X schema allows one per tag and Studio's import is expected to reject it. Phase 18 removed the stale one, `tools/l5x_patch.py` now matches either layout, and `tools/verify_adjuvants_implementation.py` fails on any element with more than one `<Description>`. It was the only occurrence in the file.
 
-## F8: pressure transmitter scaling to verify
+## F8: pressure transmitter scaling (blocks every convey)
 
-The export stores `X01BLP01_PT.SCP` Input_Min 9.0, Input_Max 2.0, Scaled_Min 12.0, Scaled_Max 8.0 (`Mapping/Panel_1_AI` r2 scales `Local:9:I.Ch00.Data` with them). That is a reversed, narrow mapping and the high-high limit is 12.0. It may be leftover test data. The high-pressure recovery (SPG state 6) and the convey permissive depend on this value. **Action:** check against the transmitter range and the 5069 analog channel configuration before field startup. No logic change.
+The export stores `X01BLP01_PT.SCP` Input_Min 9.0, Input_Max 2.0, Scaled_Min 12.0, Scaled_Max 8.0 (`Mapping/Panel_1_AI` r2 scales `Local:9:I.Ch00.Data` with them). These values are unchanged since the first import (September) and came from the engineer's controller.
+
+**Why it blocks.** `Devices/X01BLP01` r11 raises `X01BLP01_PT.DEVICEALM` when `MI > Scaled_Max` **or** `MI < Scaled_Min`. With Scaled_Min 12 above Scaled_Max 8, every value satisfies one side, so the device alarm is permanently on (the export itself stores `DEVICEALM.A` = 1). `SPG_BLP_XFR` r10 faults on `STATES.4` with `DEVICEALM.A`, so every convey trips to recovery (`WAIT_REASON` 10) the moment it starts. This holds in SIM too, because r11 compares the SIM pressure against the same limits. The test suite never saw it because every test presses `SIM_LOAD_BASELINE_PB`, which sets Scaled 0/15. Emulator, phase 19 values only: SPG reaches state 16 and faults 0.1 s later.
+
+**What the hardware says.** The 5069-IF8/B in slot 9, channel 0, is configured 4 to 20 mA → 0 to 15 engineering units, so `Ch00.Data` already arrives in pressure units (0 to 15). The stored alarm limits (HIHI 12, HI 10, LO 2, LOLO 1) also assume 0 to 15.
+
+**Proposed fix (values only, awaiting approval):** `X01BLP01_PT.SCP.Input_Min` 0, `.Input_Max` 15, `.Scaled_Min` 0, `.Scaled_Max` 15 (a pass-through). Emulator with phase 19 values plus this scaling: a full SCH01 campaign (two bags and a 150 lb Last Bag, 546 lb) completed successfully with no output, owner or two-lane violations. The engineering units of the 0 to 15 range (psig is assumed) and the alarm limits must still be confirmed against the transmitter nameplate at commissioning. This affects the blower high-pressure protection (equipment protection), so check it on the bench with an injected signal before relying on it.
 
 ## F3: load-cell communication loss (pre-existing, optional)
 

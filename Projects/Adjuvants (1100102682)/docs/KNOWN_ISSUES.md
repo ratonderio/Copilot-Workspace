@@ -6,14 +6,14 @@ Full text and change plans: [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.m
 
 | ID | Item | Status |
 |---|---|---|
-| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, are zero in the export: Start and Last Bag are impossible until entered. Empty Hopper Weights differ (SCH01 10 lb is a placeholder, SCH02 1 lb) | Open; values table in the HMI guide section 3.6 |
+| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, were zero in the export: Start and Last Bag were impossible. Empty Hopper Weights differ (SCH01 10 lb was a placeholder, SCH02 1 lb) | Fixed in phase 19: HMI guide section 3.6 defaults written to the L5X (both empty weights 5 lb) |
 | F2 | `SIM_LOAD_BASELINE_PB` overwrites field values (PT scaling and alarms, empty weights, SPG timers) | Open; bench only, do not carry into the production ACD |
 | F3 | No load-cell communication-loss interlock (`LDC01 COMM.Fault.ALM.A` never written) | Open, pre-existing; optional |
 | F4 | Paired: an unstarted lane blocks the other lane's turn with `WAIT_REASON` 0 (`DUAL_DISPATCH` r0/r2). Confirmed on the emulator | Fixed in phase 18 (`XIO(DUAL_CAMPAIGN[i].ENABLED)`); Studio verify and bench D3 pending |
 | F5 | Single-mode BAG LOADED / BAG EMPTY press can be lost (read r24/r36, cleared r38 to r41) | Optional PB to Cmd change; not needed to ship |
 | F6 | Paired mode: `BLENDER_XFR` is a facade; HMI must show `DUAL_*` and lock single setup | HMI work |
 | F7 | No paired history viewer | Fixed in phase 18 (`CAMPAIGN_HIST_VIEW_SOURCE`, `UTILITY` r34); HMI binding pending |
-| F8 | Stored `X01BLP01_PT.SCP` scaling looks implausible (input 9 to 2, scaled 12 to 8) | Verify before field startup |
+| F8 | Stored `X01BLP01_PT.SCP` scaling (Scaled_Min 12 > Scaled_Max 8) keeps `X01BLP01_PT.DEVICEALM` permanently on; SPG faults every convey on entry, in SIM and field | **Blocking.** Proposed pass-through 0 to 15 (module already scales 4 to 20 mA to 0 to 15); awaiting approval |
 | F9 | Legacy timer SIM is dead weight | Leave for this release; post-ship cleanup |
 | F10 | `DUAL_HISTORY_INDEX` had two `<Description>` elements (Studio import error expected) | Fixed in phase 18; verifier now rejects duplicates |
 
