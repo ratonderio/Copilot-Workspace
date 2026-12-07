@@ -2,7 +2,7 @@
 
 Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. Baseline: `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6`.
 
-**Result:** 142 unique unittest cases (and 58 subtests) pass after Phase 18 (`phase18_turn_skip_history_source.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
+**Result:** 142 unique unittest cases (and 58 subtests) pass after Phase 19 (`phase19_commissioning_setpoints.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
 
 | Module | Cases | Latest result |
 |---|---:|---|
@@ -20,6 +20,10 @@ Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c20
 | test_cli.py | 2 | Pass |
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
+
+## Phase 19 rerun (starting setpoint values), 2026-12-07
+
+Working L5X SHA-256 after phase 19: `d93489a2cfcb47cfee405eb364b58ccf3a4be95c31e0331167f83cf55f3d4669`. Values only (18 REALs, Decorated and L5K cross-checked). Verifier passed; full suite 142 passed, 58 subtests passed. The suite presses `SIM_LOAD_BASELINE_PB`, so it does not exercise the stored values. A separate emulator run on the stored values without the loader showed Start, BAG LOADED, no-flow detection and Last Bag acceptance working, and every convey faulting at entry because of the stored `X01BLP01_PT.SCP` scaling (review F8). With 0 to 15 pass-through scaling applied at runtime, a full SCH01 campaign (two bags and a 150 lb Last Bag) completed successfully.
 
 ## Phase 18 rerun (paired turn skip, lane history viewer), 2026-12-07
 
