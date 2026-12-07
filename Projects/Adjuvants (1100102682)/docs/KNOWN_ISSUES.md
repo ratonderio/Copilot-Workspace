@@ -1,5 +1,21 @@
 # Known Issues / Review Queue
 
+## 2026-12-07 ship-readiness review
+
+Full text and change plans: [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.md). HMI build and test steps: [HMI_BUILD_AND_TEST_GUIDE.md](HMI_BUILD_AND_TEST_GUIDE.md). No L5X change was made by the review.
+
+| ID | Item | Status |
+|---|---|---|
+| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, are zero in the export: Start and Last Bag are impossible until entered. Empty Hopper Weights differ (SCH01 10 lb, SCH02 1 lb) | Open; values table in the HMI guide section 3.6 |
+| F2 | `SIM_LOAD_BASELINE_PB` overwrites field values (PT scaling and alarms, empty weights, SPG timers) | Open; bench only, do not carry into the production ACD |
+| F3 | No load-cell communication-loss interlock (`LDC01 COMM.Fault.ALM.A` never written) | Open, pre-existing; optional |
+| F4 | Paired: an unstarted lane blocks the other lane's turn with `WAIT_REASON` 0 (`DUAL_DISPATCH` r0/r2). Confirmed on the emulator | Proposed one-contact change per rung, awaiting approval; workaround: cancel the unused lane |
+| F5 | Single-mode BAG LOADED / BAG EMPTY press can be lost (read r24/r36, cleared r38 to r41) | Optional PB to Cmd change; not needed to ship |
+| F6 | Paired mode: `BLENDER_XFR` is a facade; HMI must show `DUAL_*` and lock single setup | HMI work |
+| F7 | No paired history viewer | Proposed `CAMPAIGN_HIST_VIEW_SOURCE` plus branched `UTILITY` r34, awaiting approval |
+| F8 | Stored `X01BLP01_PT.SCP` scaling looks implausible (input 9 to 2, scaled 12 to 8) | Verify before field startup |
+| F9 | Legacy timer SIM is dead weight | Leave for this release; post-ship cleanup |
+
 ## 2026-11-03 update
 
 The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.

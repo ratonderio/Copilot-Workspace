@@ -19,7 +19,7 @@ Do not use a dated snapshot under `history/` as current unless the engineer expl
 
 ## Project documentation
 
-`docs/` holds the living documents only: the six template docs plus `docs/HMI_PLC_CONTRACT.md` (Weintek tag contract) and `docs/OPERATIONS_WALKTHROUGH.md` (HMI tags, state machines, step-by-step single, bag-dump, paired, wet CIP and dry operation with rung references, orphan tag review). Start with `docs/SEQUENCE_OF_OPERATIONS.md`, which tracks the 30 Oct customer SOO, the as-built behavior and every deviation/open item.
+`docs/` holds the living documents only: the six template docs plus `docs/HMI_PLC_CONTRACT.md` (Weintek tag contract) and `docs/OPERATIONS_WALKTHROUGH.md` (HMI tags, state machines, step-by-step single, bag-dump, paired, wet CIP and dry operation with rung references, orphan tag review). For finishing the Weintek screens and testing from the panel, start with `docs/HMI_BUILD_AND_TEST_GUIDE.md`; the matching ship-readiness review and proposed PLC changes are in `docs/SHIP_REVIEW_2026-12-07.md`. Start with `docs/SEQUENCE_OF_OPERATIONS.md`, which tracks the 30 Oct customer SOO, the as-built behavior and every deviation/open item.
 
 `records/` holds dated implementation plans, reviews, baselines and reference audits; `records/README.md` indexes them and marks which are current. The current implementation record is `records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md`; offline validation is `tests/SOO_2026-10-30_VALIDATION.md`; HMI/SIM testing is `tests/HMI_TEST_PROCEDURE.md`. Customer SOO text extracts are under `reference/derived/`.
 
