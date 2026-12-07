@@ -45,7 +45,13 @@ When a new controller export becomes the working authority:
 
 Do not copy several competing dated exports into `current/`.
 
-## Current working-source fingerprint (phase 17, HMI line visibility)
+## Current working-source fingerprint (phase 18, paired turn skip and history source)
+
+Exact-byte SHA-256: `42e83f366da4e13561aef2319e68b2fd5c9fb9911305fb0e1485ebd86fd34414` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase18_turn_skip_history_source.py` (engineer-approved 2026-12-07, review findings F4 and F7): `MainProgram/DUAL_DISPATCH` r0/r2 now skip the turn of a lane that is not `ENABLED` (never started, cancelled or ended) instead of only an Ended lane; added controller DINT `CAMPAIGN_HIST_VIEW_SOURCE` and branched `MainProgram/UTILITY` r34 to copy single, lane 1 or lane 2 history into `CAMPAIGN_HIST_VIEW_CURRENT`; removed a duplicate `<Description>` on `DUAL_HISTORY_INDEX` left by phases 15/16 (Studio allows one). Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded.
+
+## Working-source fingerprint (phase 17, HMI line visibility, superseded by phase 18)
 
 Exact-byte SHA-256: `d6fdb999c272aa74e2d8c2da5c6f74ab4418de6d8cfc641d9f3588cf4dcdffbf` (LF-only file, so the normalized hash is identical).
 

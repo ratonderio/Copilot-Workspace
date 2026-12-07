@@ -1,6 +1,6 @@
 # Adjuvants HMI build and test guide (Weintek), 2026-12-07
 
-This is the working guide for finishing the Weintek screens and testing the current PLC (phase 17 L5X) from the panel: first the single campaign, then the paired (dual) campaign. It tells you what to bind, what the PLC needs before each button will do anything, and what you should see after each press.
+This is the working guide for finishing the Weintek screens and testing the current PLC (phase 18 L5X) from the panel: first the single campaign, then the paired (dual) campaign. It tells you what to bind, what the PLC needs before each button will do anything, and what you should see after each press.
 
 Read with:
 
@@ -53,7 +53,7 @@ State numbers. `BLENDER_XFR.HMI_STATE` and `DUAL_CAMPAIGN[i].HMI_STATE` are copi
 
 These keep you clear of the usual Weintek-to-Logix problems.
 
-1. **Driver and tags.** Use the Rockwell EtherNet/IP free-tag-name driver and import tags from the L5X (or a Studio tag CSV) of **this** download. Every tag the HMI writes is controller-scoped (checked: the only program-scoped tags are trace and SIM helpers), so the import does not need program scope. Re-import after any download that adds tags (F7 adds one).
+1. **Driver and tags.** Use the Rockwell EtherNet/IP free-tag-name driver and import tags from the L5X (or a Studio tag CSV) of **this** download. Every tag the HMI writes is controller-scoped (checked: the only program-scoped tags are trace and SIM helpers), so the import does not need program scope. Re-import after any download that adds tags (phase 18 added `CAMPAIGN_HIST_VIEW_SOURCE`).
 2. **Pushbuttons: use "Set ON", not "Momentary".** Every command PB in this project is cleared by the PLC. "Set ON" writes a single 1 and lets the PLC clear it. "Momentary" also writes a 0 on release; on a very short tap both writes can land between two scans of the rung and the press is lost.
    - **Exception:** `CAMPAIGN_HIST_INC` and `CAMPAIGN_HIST_DEC` (history arrows). `UTILITY` r32/r33 use them as their own ONS storage bits, so the step happens when the tag goes back to **0**. Bind these two as **Momentary**; the step happens on release (existing behavior, test C3).
 3. **Selections are maintained, commands are momentary.** `BLENDER_XFR.SCH01_SELECTED`, `.SCH02_SELECTED`, `.BAG_DUMP_SELECTED`, `DUAL_CAMPAIGN[1].BAG_DUMP_SELECTED` are maintained BOOLs: use Toggle. `BLENDER_XFR.BLENDER_CONFIG` is a **SINT**: use two Set Word buttons (write constant 1 and 2) or a Multi-State Switch, with data format 8-bit signed.
@@ -168,7 +168,7 @@ Layout suggestion: one column per lane, a shared strip at the top.
 
 Lock all single-mode setup objects on the Overview while `DUAL_ACTIVE` (3.1). After Exit, the operator must reselect destination and hoppers and press HOSE LINEUP OK again; the PLC clears the single-mode selections during paired operation (F6).
 
-**Until F4 is decided:** add a note on the screen: "Start both lanes, or cancel the lane you will not run (ABORT, then ACCEPT) before starting the other." With only one lane started, the started lane waits forever for the other lane's turn.
+Running one lane only: just start that lane. Since phase 18 a lane that is not running passes its turn. Cancelling the unused lane (ABORT, then ACCEPT) is optional; it marks the lane Ended so the pair can be exited or set up again without waiting.
 
 ### 3.5 Lane Last Bag popups
 
@@ -180,7 +180,7 @@ The current export has these at zero (F1). Enter them in the offline ACD before 
 
 | Tag | PLC rule | Bench / SIM value | Stored now | Proposed ship default (assumption) |
 |---|---|---|---|---|
-| `X01SCH01_LDC01.EMPTYALM.SP` (lb) | Empty Hopper Weight; also the convey stop point | 1.0 | 10.0 | Same value on both hoppers; 5.0 unless the 10 lb on SCH01 was set in the field deliberately |
+| `X01SCH01_LDC01.EMPTYALM.SP` (lb) | Empty Hopper Weight; also the convey stop point | 1.0 | 10.0 (placeholder) | 5.0, same on both hoppers (the 10 lb is a placeholder, engineer 2026-12-07) |
 | `X01SCH02_LDC01.EMPTYALM.SP` (lb) | as above | 1.0 | 1.0 | as above |
 | `BLENDER_XFR.RESIDUAL_WT_SP` (lb) | >= **both** Empty Hopper Weights | 2.0 | 0.0 | Equal to the larger Empty Hopper Weight |
 | `BLENDER_XFR.WEIGHT_STABILITY_BAND_SP` (lb) | > 0 | 0.5 | 0.0 | 1.0 |
@@ -213,7 +213,7 @@ Do not put the SPG timers (`SPG_BLP_XFR.TIMERS_PRE[...]`) or the pressure transm
 | Previous / Next | `CAMPAIGN_HIST_DEC` / `CAMPAIGN_HIST_INC` | **Momentary** (ground rule 2 exception) |
 | Record fields | `CAMPAIGN_HIST_VIEW_CURRENT.DATETIME.Year` ... `.Second`, `.CAMPAIGN_MATERIAL`, `.CAMPAIGN_WEIGHT`, `.CAMPAIGN_SCH01_WEIGHT`, `.CAMPAIGN_SCH02_WEIGHT`, `.BBU_BAGS_COMPLETED`, `.BGD_LOADS_COMPLETED`, `.COMPLETED_SUCCESSFULLY`, `.ABORT_REASON` | Show "Aborted" when `COMPLETED_SUCCESSFULLY` = 0 |
 | Latest record pointer | `BLENDER_XFR.CAMPAIGN_INDEX` | Next slot to be written |
-| Source selector (needs F7) | `CAMPAIGN_HIST_VIEW_SOURCE`: Set Word 0 "Single", 1 "Lane 1", 2 "Lane 2" | Without F7, history covers single-mode campaigns only; paired lanes keep their own (`DUAL_CAMPAIGN[i].CAMPAIGN_HISTORY`, `.CAMPAIGN_INDEX`) |
+| Source selector | `CAMPAIGN_HIST_VIEW_SOURCE` (DINT): Set Word 0 "Single", 1 "Lane 1", 2 "Lane 2" | Phase 18. Selects which history the same viewer shows. Show the matching latest pointer: `BLENDER_XFR.CAMPAIGN_INDEX`, `DUAL_CAMPAIGN[0].CAMPAIGN_INDEX` or `DUAL_CAMPAIGN[1].CAMPAIGN_INDEX` |
 
 ### 3.8 Engineering SIM page (password-protected)
 
@@ -365,8 +365,8 @@ Do S1 three times in a row before moving on. That is your evidence that history,
 | P0. Preconditions | Finish or abort any single campaign; set the 3.6 values in single mode | Single campaign not ENABLED, no CIP, blender vessel cleaning closed, SPG idle or ready | |
 | P1. Prepare | Lane material names; lane 2 source (BBU02 or bag dump) | Not yet set up (or both previous lanes Ended) | |
 | P2. Setup | SETUP PAIRED CAMPAIGN (hose acknowledgment) | P0 conditions | `DUAL_ACTIVE` = 1, `DUAL_SETUP_REJECTED` = 0, `DUAL_OWNER` 0, `DUAL_NEXT` 1, both route lines (SCH01 to 7, SCH02 to 8) visible, Overview banner |
-| P3. Start lanes | Lane 1 START, lane 2 START (or cancel the unused lane with ABORT then ACCEPT) | Lane hopper empty, lane `CONFIG_VALID` | `DUAL_CONTROL[i].Started` = 1, lane `HMI_STATE` 2, lane `WAIT_REASON` 15 / 16 |
-| P4. Bags | BBU01 BAG LOADED (lane 1), BBU02 BAG LOADED or bag dump (lane 2), using the BBU screen buttons | As single stage E, per lane | Lane `BBUn_BAG_ACTIVE`; one lane's hopper may refill while the other lane conveys |
+| P3. Start lanes | Lane 1 START and/or lane 2 START | Lane hopper empty, lane `CONFIG_VALID` | `DUAL_CONTROL[i].Started` = 1, lane `HMI_STATE` 2, lane `WAIT_REASON` 15 / 16 |
+| P4. Bags | BBU01 BAG LOADED (lane 1), BBU02 BAG LOADED or bag dump (lane 2), using the BBU screen buttons | As single stage E, per lane | Lane `BBUn_BAG_ACTIVE`; both hoppers may refill at the same time (each lane has its own source); one conveys at a time |
 | P5. Bag empty | BBU1 / BBU2 BAG EMPTY | | Lane `SCHn_TRANSFER_READY` = 1. Lane 1 gets the first turn: `DUAL_OWNER` 1, convey to Blender 7, purge, `DUAL_OWNER` 0, `DUAL_NEXT` 2 |
 | P6. Alternate | Keep loading bags | The next lane must be ready; a paused lane holds its turn | Owner alternates 1, 2, 1, 2; a lane waiting for the other shows `WAIT_REASON` 0 and "Next turn" names the other lane |
 | P7. Last Bag per lane | Lane popup: target, Request, Confirm, final BAG LOADED | As single stage I, per lane | Lane final readouts; the other lane keeps alternating |
@@ -379,7 +379,7 @@ Do S1 three times in a row before moving on. That is your evidence that history,
 |---|---|---|---|---|
 | D1 | Setup and exit without starting | P1, P2, then EXIT | `DUAL_ACTIVE` returns to 0; Overview single controls usable again after reselecting | PA1 |
 | D2 | Both lanes, two bags each, then Last Bag on each | P1 to P9 with bag masses 200; Last Bag 50 lb lane 1, 80 lb lane 2 | Strict alternation; each lane's history has its own material and weight; no two conveys at once | PA1, PA7 |
-| D3 | One lane only | Setup; ABORT then ACCEPT on lane 2 **before** starting lane 1; run lane 1 to completion | Lane 2 Ended with no history; lane 1 alternates with nobody and completes. (With F4 implemented: also run it without cancelling lane 2) | PA5 |
+| D3 | One lane only | (a) Setup; start lane 2 only; two bags and Last Bag. (b) Repeat with lane 1 only. (c) Setup; ABORT then ACCEPT on lane 2 before starting lane 1 | (a)/(b) the started lane conveys every bag and completes while the other lane sits unstarted (`DUAL_NEXT` flips to the running lane). (c) lane 2 Ended with no history; lane 1 completes. EXIT works after the running lane ends only if the other was cancelled or also ended | PA5, phase 18 |
 | D4 | Pause holds the turn | Both running; pause lane 1 while lane 2 refills | Lane 2 finishes refilling but waits (`DUAL_NEXT` 1); CONTINUE lane 1 and alternation resumes | PA2 |
 | D5 | Abort one lane | Both running; ABORT and ACCEPT on lane 1 mid-campaign | Lane 1 ends unsuccessful; lane 2 continues to completion | PA4 |
 | D6 | Lane 2 from the bag dump | P1 with lane 2 source = bag dump; loads via PLACE BGD LOAD and BAG DUMP LOADED; END OPERATION | Lane 2 ends by End Operation; lane 1 Last Bag is independent | PA8 |
@@ -406,7 +406,7 @@ D7 note: the first scan clears the SIM plant, and `SIM_HMI_PREP_PB` needs every 
 | BAG LOADED ignored | Hopper not in the campaign, a bag already active, Last Bag phase 1 or 2 (normal loading closed), wrong BBU for the final hopper |
 | BAG EMPTY ignored | No active bag, or no material seen yet on that bag |
 | Hopper not refilling after BAG LOADED | `WAIT_REASON` 9: dust collector not proven or filter high; single mode refills one source at a time |
-| Ready hopper never conveys (paired) | Look at "Next turn". If it names a lane that is paused, Continue it. If it names a lane that was never started, that is F4: cancel that lane with Abort then Accept |
+| Ready hopper never conveys (paired) | Look at "Next turn". If it names a lane that is paused, Continue it. If it names a lane that was never started, the phase 18 logic is not loaded (check the download) |
 | Ready hopper never conveys (single) | `WAIT_REASON` 6/7 (hose), 8 (destination), 9 (dust), 10 (recovery), 11 (paused) |
 | Last Bag rejected, reason 2 | `LAST_BAG.Settings_Valid` = 0 (zero max or settle time, tolerance >= max, stability time 0) or the entry is above the max |
 | History arrows do nothing | They are Set ON instead of Momentary (ground rule 2) |
@@ -420,5 +420,5 @@ See the table at the end of [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.m
 - The SOO Stop button is `Pause_PB`; Continue is `Resume_PB`.
 - No bag or load counts at setup.
 - Hose lineup and bag status are operator confirmations (no switches installed).
-- In paired mode a paused lane holds its turn; an unstarted lane will not, once F4 is approved. Until then, cancel unused lanes.
+- In paired mode a paused lane holds its turn; a lane that is not running (unstarted, cancelled or ended) does not (phase 18).
 - Material name does not block Start.

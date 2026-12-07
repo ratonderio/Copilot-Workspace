@@ -168,7 +168,7 @@ class Patch:
     def set_tag_description(self, name: str, desc: str) -> None:
         s, e = self.tag_span(name)
         block = self.text[s:e]
-        new = re.sub(r"<Description>\n<!\[CDATA\[.*?\]\]>\n</Description>", f"<Description>\n<![CDATA[{desc}]]>\n</Description>", block, count=1, flags=re.S)
+        new = re.sub(r"<Description>\s*<!\[CDATA\[.*?\]\]>\s*</Description>", f"<Description>\n<![CDATA[{desc}]]>\n</Description>", block, count=1, flags=re.S)
         if new == block:
             head_end = block.index(">") + 1
             new = block[:head_end] + f"\n<Description>\n<![CDATA[{desc}]]>\n</Description>" + block[head_end:]

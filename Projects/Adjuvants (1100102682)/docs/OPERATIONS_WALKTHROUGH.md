@@ -2,7 +2,7 @@
 
 Purpose: let an engineer stand at the HMI, press a button, and know which PLC tag was written, which routine and rung acts on it, what the PLC is now waiting for, which indicators should change, and what the operator does next.
 
-Living document. Last traced against `current/Adjuvants_current.L5X` SHA-256 `d6fdb999...4dcdffbf` (phases 8 to 17; phase 16 unrolled `DUAL_*` into `_1`/`_2` routines and added the `DUAL_PRE` PB bridge; phase 17 added `X01SCH0n_X01BDR0n_VISIBILITY` in `UTILITY` r52–r55). Rung numbers refer to `current/Adjuvants_current_logic.md`. When the L5X changes, re-check the rungs cited here. Known open items from the first Studio verify (V1 to V4) are in `KNOWN_ISSUES.md`.
+Living document. Last traced against `current/Adjuvants_current.L5X` SHA-256 `42e83f36...86fd34414` (phases 8 to 18; phase 16 unrolled `DUAL_*` into `_1`/`_2` routines and added the `DUAL_PRE` PB bridge; phase 17 added `X01SCH0n_X01BDR0n_VISIBILITY` in `UTILITY` r52–r55; phase 18 changed the paired turn skip in `DUAL_DISPATCH` r0/r2 and added `CAMPAIGN_HIST_VIEW_SOURCE` to `UTILITY` r34). Rung numbers refer to `current/Adjuvants_current_logic.md`. When the L5X changes, re-check the rungs cited here. Known open items from the first Studio verify (V1 to V4) are in `KNOWN_ISSUES.md`.
 
 Status boundaries (read these first):
 
@@ -391,7 +391,7 @@ Completion: `r33` releases the partly used final bag (`BBU0n_BAG_ACTIVE` off, no
 
 ### 6.13 History
 
-Committed in state 6 (r134–r136) into `BLENDER_XFR.CAMPAIGN_HISTORY[0..99]`, then `CAMPAIGN_INDEX` advances (wraps at 100). HMI browse: `CAMPAIGN_HIST_INC` / `CAMPAIGN_HIST_DEC` (ONS in `UTILITY r32/r33`), `CAMPAIGN_HIST_VIEW_INDX` (clamped 0–99 by r29), view copy `CAMPAIGN_HIST_VIEW_CURRENT` (r34).
+Committed in state 6 (r134–r136) into `BLENDER_XFR.CAMPAIGN_HISTORY[0..99]`, then `CAMPAIGN_INDEX` advances (wraps at 100). HMI browse: `CAMPAIGN_HIST_INC` / `CAMPAIGN_HIST_DEC` (ONS in `UTILITY r32/r33`), `CAMPAIGN_HIST_VIEW_INDX` (clamped 0–99 by r29), view copy `CAMPAIGN_HIST_VIEW_CURRENT` (r34). `CAMPAIGN_HIST_VIEW_SOURCE` selects the array r34 copies from: 0 single (`BLENDER_XFR`), 1 lane 1 (`DUAL_CAMPAIGN[0]`), 2 lane 2 (`DUAL_CAMPAIGN[1]`); other values show single (phase 18).
 
 ---
 
@@ -449,7 +449,7 @@ Commission settings in single mode before Setup: paired lanes only copy them.
 The lane sequence is section 6/7 rung for rung (`DUAL_LANE_1` and `DUAL_LANE_2` keep BLENDER_XFR rung numbers), with these differences:
 
 - Convey selection (`DUAL_LANE_1`/`DUAL_LANE_2` r91–r94) also needs `DUAL_CONTROL[i].Grant`.
-- `DUAL_DISPATCH r0–r3`: when no lane owns the blower, `DUAL_NEXT` lane gets `DUAL_OWNER` if it is enabled, not paused, transfer-ready and SPG is idle. An **ended** lane is skipped. A paused or **not yet started** lane keeps its turn and the other lane waits.
+- `DUAL_DISPATCH r0–r3`: when no lane owns the blower, `DUAL_NEXT` lane gets `DUAL_OWNER` if it is enabled, not paused, transfer-ready and SPG is idle. A lane that is **not running** (`ENABLED` off: not yet started, cancelled or ended) is skipped. A paused or not-ready running lane keeps its turn and the other lane waits (phase 18; before it, an unstarted lane also kept its turn).
 - `r8/r13`: ownership is released only after an emptied convey's accounting (TRANS 7 with transfer-ready off) or the lane ends; the turn then passes to the other lane. A partial convey keeps the route.
 - `DUAL_PRE r4/r5, r10/r11`: only the owner lane sees SPG states/transitions.
 - `DUAL_DISPATCH r14–r30` build the `BLENDER_XFR` facade for Devices and SPG: refills from both lanes, owner's states, route and pause/abort bits.
@@ -457,7 +457,7 @@ The lane sequence is section 6/7 rung for rung (`DUAL_LANE_1` and `DUAL_LANE_2` 
 - On power return, every enabled lane is paused (`DUAL_MODE_CONTROL r6`); press Continue on each lane after recovery.
 - An unstarted lane can be cancelled with Abort then Accept (`r7–r10`), which marks it Ended without a history record.
 
-If you only want to run one lane, cancel the other one; otherwise the running lane will eventually wait for the unstarted lane's turn.
+Since phase 18 a single started lane runs on its own; cancelling the unused lane is optional (it marks the lane Ended so the pair can be exited or set up again).
 
 ### 8.3 Displays
 
@@ -609,7 +609,7 @@ Stop and faults: `CIP_DRY.Stop_PB` latches `CIP_DRY_STOP_REQUESTED` (r39); `r65`
 | Weights | `.SCH01_WEIGHT`, `.SCH02_WEIGHT`, `.BGD01_WEIGHT`, `.SCHnn_PRECONVEY_WT`, `.SCHnn_POSTCONVEY_WT`, `.SCHnn_DELIVERED_DELTA_WT`, `.SCHnn_CAMPAIGN_WT`, `.CAMPAIGN_WEIGHT`, `.SCHnn_CONVEY_COUNT` |
 | Bag dump | `.BGD_LOAD_ACTIVE`, `.BGD_LOAD_READY_REJECTED`, `.BGD_LOADS_COMPLETED`, `.BGD_CAMPAIGN_WT`, `BGD_TRANSFER_PENDING`, `BGD_END_REQUESTED`, `BGD_STALL_ALM.A`, `HMI_BITS.0/.1` |
 | Last Bag | `LAST_BAG.Phase`, `.Wait_Reason`, `.Target`, `.Transferred`, `.Remaining`, `.Fill_Progress`, `.Fill_Target_Wt`, `.Start_Wt`, `.Hopper_Empty`, `.Entry_Valid`, `.Settings_Valid`, `.High_Level_Hold`, `.Convey_Continue_Avail`, `.Request_Rejected`, `.Reject_Reason`, `.Complete` |
-| History | `BLENDER_XFR.CAMPAIGN_INDEX`, `CAMPAIGN_HIST_VIEW_CURRENT`, `BLENDER_XFR.CAMPAIGN_HISTORY[]` |
+| History | `BLENDER_XFR.CAMPAIGN_INDEX`, `CAMPAIGN_HIST_VIEW_SOURCE` (HMI writes 0/1/2), `CAMPAIGN_HIST_VIEW_CURRENT`, `BLENDER_XFR.CAMPAIGN_HISTORY[]` |
 | Paired | Section 8.3 |
 | Wet CIP | `CIP_MODE.STATES`, `.Available`, `.Enable`, `.Active`, `.ACTIVE_CIRCUIT`, `.CIRCUIT_VALVES_OK`, `.Water_On_Ack_HMI`, `.Water_Off_Ack_HMI`, `.WATER_OFF_OK`, `.DRAIN_TIME_DONE`, `.Flush_Time_Remaining`, `.Fault_Code`, `.Complete`, `.<circuit>_Done`, `CIP_WET_HOSE_CONFIRMED`, `CIP_WET_STOP_REQUESTED`, `CIP_VESSELS_CLOSED_OK` |
 | Dry | `CIP_DRY.*` equivalents, `CIP_DRY_HOSE_CONFIRMED`, `CIP_DRY_STOP_REQUESTED` |
@@ -674,7 +674,7 @@ Found while tracing; each needs engineering judgment before any edit.
 | 4 | X01CIP01 and X01CIP02 both open for BDR02 routes (config 4–6, BDR02 vessel). Every other pair splits BDR01/BDR02 | `Devices/X01CIP01 r4`, `X01CIP02 r4` | Possible copy error; X01CIP01 may never open for BDR01 | Check P&ID |
 | 5 | Wet Stop pressed between circuits (state 1) still selects the next circuit, then forces Water Off acknowledgment and a full drain on a circuit that never got water | `SPG_CIP r1, r4, r10` | Nuisance, extra cycle time | Decide if Stop in state 1 should go straight to idle |
 | 6 | Dry faults do not request Stop (wet does). Motors drop by interlock and the sequence holds in state 3 until Alarm Reset | `SPG_CIP r39, r47–r50` | Different recovery behavior between wet and dry | Document in SOP or align |
-| 7 | Paired mode: an unstarted lane keeps its turn, so a single running lane stalls after its first convey until the other lane starts or is cancelled | `DUAL_DISPATCH r0–r3` | Operator confusion | Show `DUAL_NEXT` and a "waiting for lane N" message; SOP: cancel unused lane |
+| 7 | Paired mode: an unstarted lane kept its turn, so a single running lane stalled | `DUAL_DISPATCH r0–r3` | Operator confusion | **Fixed in phase 18** (turn skip on `XIO(ENABLED)`). Still show `DUAL_NEXT`: a paused lane holds the turn by design |
 | 8 | Open engineer notes remain in comments: "!!!!! ?? !!!!!" on `UTILITY r5`, and "Need to review this one; not sure I want X02FAN01 as a condition" on `BLENDER_XFR r77` | | Unresolved intent | Resolve or remove the note |
 | 9 | Device descriptions on X01ALK03/04 and X01SCH01–08 say "BBU1/BBU2 airlock/valve" | tag descriptions | Misleading in Studio and HMI alarm text | Cosmetic rename of descriptions |
 | 10 | In single mode only one refill source runs at a time, and every refill needs X02FAN01 proven running | `BLENDER_XFR r77–r81` | Throughput, not a defect. Paired mode lanes refill independently | Awareness |

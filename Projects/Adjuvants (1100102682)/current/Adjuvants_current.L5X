@@ -49044,7 +49044,7 @@ Mtr Str Aux]]>
 <Tag Name="DUAL_HISTORY_INDEX" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[Paired history scratch: copy of DUAL_CAMPAIGN[0/1].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript in DUAL_LANE_1/DUAL_LANE_2 r135.]]>
-</Description><Description><![CDATA[DUAL_LANE r135 scratch: copy of DUAL_CAMPAIGN[DUAL_INDEX].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript (Logix rejects nested array subscripts). Written and read only in that rung.]]></Description><Data Format="L5K"><![CDATA[0]]></Data><Data Format="Decorated"><DataValue DataType="DINT" Radix="Decimal" Value="0"/></Data></Tag>
+</Description><Data Format="L5K"><![CDATA[0]]></Data><Data Format="Decorated"><DataValue DataType="DINT" Radix="Decimal" Value="0"/></Data></Tag>
 <Tag Name="X01SCH01_X01BDR01_VISIBILITY" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
 <Description>
 <![CDATA[HMI pipe visibility: SCH01 to BDR01 (Blender 7 / X01VLV09 route).]]>
@@ -49087,6 +49087,17 @@ Mtr Str Aux]]>
 </Data>
 <Data Format="Decorated">
 <DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="CAMPAIGN_HIST_VIEW_SOURCE" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[HMI history view source: 0 single campaign (BLENDER_XFR), 1 paired lane 1 (DUAL_CAMPAIGN[0]), 2 paired lane 2 (DUAL_CAMPAIGN[1]). Other values show single. Read by UTILITY r34.]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
 </Data>
 </Tag>
 </Tags>
@@ -65631,8 +65642,11 @@ When CIP DRY Start PB is pushed, move to state 1]]>
 </Text>
 </Rung>
 <Rung Number="34" Type="N">
+<Comment>
+<![CDATA[HMI history viewer: CAMPAIGN_HIST_VIEW_SOURCE selects single-campaign history (0) or paired lane 1 (1) / lane 2 (2) history; any other value shows single.]]>
+</Comment>
 <Text>
-<![CDATA[CPS(BLENDER_XFR.CAMPAIGN_HISTORY[CAMPAIGN_HIST_VIEW_INDX],CAMPAIGN_HIST_VIEW_CURRENT,1);]]>
+<![CDATA[[NE(CAMPAIGN_HIST_VIEW_SOURCE,1)NE(CAMPAIGN_HIST_VIEW_SOURCE,2)CPS(BLENDER_XFR.CAMPAIGN_HISTORY[CAMPAIGN_HIST_VIEW_INDX],CAMPAIGN_HIST_VIEW_CURRENT,1),EQ(CAMPAIGN_HIST_VIEW_SOURCE,1)CPS(DUAL_CAMPAIGN[0].CAMPAIGN_HISTORY[CAMPAIGN_HIST_VIEW_INDX],CAMPAIGN_HIST_VIEW_CURRENT,1),EQ(CAMPAIGN_HIST_VIEW_SOURCE,2)CPS(DUAL_CAMPAIGN[1].CAMPAIGN_HISTORY[CAMPAIGN_HIST_VIEW_INDX],CAMPAIGN_HIST_VIEW_CURRENT,1)];]]>
 </Text>
 </Rung>
 <Rung Number="35" Type="N">
@@ -66323,10 +66337,10 @@ When CIP DRY Start PB is pushed, move to state 1]]>
 <RLLContent>
 <Rung Number="0" Type="N">
 <Comment>
-<![CDATA[An ended lane is skipped; paused or not-started lanes retain their turn.]]>
+<![CDATA[A lane that is not running (not yet started, cancelled or ended) passes its turn. A paused or not-ready running lane keeps its turn (strict alternation while both campaigns are active).]]>
 </Comment>
 <Text>
-<![CDATA[EQ(DUAL_OWNER,0)EQ(DUAL_NEXT,1)XIC(DUAL_CONTROL[0].Ended)MOVE(2,DUAL_NEXT);]]>
+<![CDATA[EQ(DUAL_OWNER,0)EQ(DUAL_NEXT,1)XIO(DUAL_CAMPAIGN[0].ENABLED)MOVE(2,DUAL_NEXT);]]>
 </Text>
 </Rung>
 <Rung Number="1" Type="N">
@@ -66336,10 +66350,10 @@ When CIP DRY Start PB is pushed, move to state 1]]>
 </Rung>
 <Rung Number="2" Type="N">
 <Comment>
-<![CDATA[An ended lane is skipped; paused or not-started lanes retain their turn.]]>
+<![CDATA[A lane that is not running (not yet started, cancelled or ended) passes its turn. A paused or not-ready running lane keeps its turn (strict alternation while both campaigns are active).]]>
 </Comment>
 <Text>
-<![CDATA[EQ(DUAL_OWNER,0)EQ(DUAL_NEXT,2)XIC(DUAL_CONTROL[1].Ended)MOVE(1,DUAL_NEXT);]]>
+<![CDATA[EQ(DUAL_OWNER,0)EQ(DUAL_NEXT,2)XIO(DUAL_CAMPAIGN[1].ENABLED)MOVE(1,DUAL_NEXT);]]>
 </Text>
 </Rung>
 <Rung Number="3" Type="N">

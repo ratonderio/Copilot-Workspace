@@ -240,6 +240,34 @@ class PairedCampaignTests(unittest.TestCase):
         self.assertEqual((b.out_violations,b.owner_overlap,b.two_lane_scans),(0,0,0))
 
 
+    def test_single_started_lane_runs_alone_without_cancelling_other(self):
+        """Phase 18 (F4): a set-up but never-started lane passes its turn; the running lane keeps conveying."""
+        for lane in (1,0):
+            b=DualBench(dt_ms=100); b.start_sim_session(); b.targets=(50.,80.); b.requested=[True,True]; b.violations=[]
+            b.press('DUAL_SETUP_PB'); b.scan(5)
+            b.press(f'DUAL_COMMAND[{lane}].Start_PB'); b.scan(5)
+            n=lane+1; c=f'DUAL_CAMPAIGN[{lane}]'
+            for _ in range(2):
+                count=b.g(f'{c}.SCH0{n}_CONVEY_COUNT')
+                b.press(f'{c}.BBU0{n}_BAG_LOADED_PB')
+                self.wait(b,lambda:b.g(f'{c}.BBU0{n}_NO_FLOW'),seconds=120)
+                b.press(f'DUAL_CONTROL[{lane}].BBU{n}_Bag_Empty')
+                self.wait(b,lambda:b.g(f'{c}.SCH0{n}_CONVEY_COUNT')>count and b.g('DUAL_OWNER')==0,seconds=180)
+            self.assertFalse(b.g(f'DUAL_CONTROL[{1-lane}].Started'))
+            self.assertEqual(b.g(f'{c}.SCH0{n}_CONVEY_COUNT'),2)
+            self.assertEqual((b.out_violations,b.owner_overlap,b.two_lane_scans),(0,0,0))
+
+    def test_history_view_source_selects_single_or_lane_history(self):
+        """Phase 18 (F7): CAMPAIGN_HIST_VIEW_SOURCE 0/1/2 selects the record copied to CAMPAIGN_HIST_VIEW_CURRENT."""
+        b=DualBench(dt_ms=100); b.scan(3)
+        for source,weight in ((0,11.0),(1,22.0),(2,33.0)):
+            tag=('BLENDER_XFR' if source==0 else f'DUAL_CAMPAIGN[{source-1}]')+'.CAMPAIGN_HISTORY[4].CAMPAIGN_WEIGHT'
+            b.set(tag,weight)
+        b.set('CAMPAIGN_HIST_VIEW_INDX',4)
+        for source,weight in ((1,22.0),(2,33.0),(0,11.0),(7,11.0)):
+            b.set('CAMPAIGN_HIST_VIEW_SOURCE',source); b.scan(2)
+            self.assertEqual(b.g('CAMPAIGN_HIST_VIEW_CURRENT.CAMPAIGN_WEIGHT'),weight,source)
+
 class NestedIndexTests(unittest.TestCase):
     def test_nested_history_index_and_expression(self):
         b=Emu.__new__(Emu); b.v={}; b._pcache={}

@@ -2,19 +2,20 @@
 
 ## 2026-12-07 ship-readiness review
 
-Full text and change plans: [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.md). HMI build and test steps: [HMI_BUILD_AND_TEST_GUIDE.md](HMI_BUILD_AND_TEST_GUIDE.md). No L5X change was made by the review.
+Full text and change plans: [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.md). HMI build and test steps: [HMI_BUILD_AND_TEST_GUIDE.md](HMI_BUILD_AND_TEST_GUIDE.md). The engineer approved F4 and F7 the same day; they are implemented in `phase18_turn_skip_history_source.py` (not yet Studio verified).
 
 | ID | Item | Status |
 |---|---|---|
-| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, are zero in the export: Start and Last Bag are impossible until entered. Empty Hopper Weights differ (SCH01 10 lb, SCH02 1 lb) | Open; values table in the HMI guide section 3.6 |
+| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, are zero in the export: Start and Last Bag are impossible until entered. Empty Hopper Weights differ (SCH01 10 lb is a placeholder, SCH02 1 lb) | Open; values table in the HMI guide section 3.6 |
 | F2 | `SIM_LOAD_BASELINE_PB` overwrites field values (PT scaling and alarms, empty weights, SPG timers) | Open; bench only, do not carry into the production ACD |
 | F3 | No load-cell communication-loss interlock (`LDC01 COMM.Fault.ALM.A` never written) | Open, pre-existing; optional |
-| F4 | Paired: an unstarted lane blocks the other lane's turn with `WAIT_REASON` 0 (`DUAL_DISPATCH` r0/r2). Confirmed on the emulator | Proposed one-contact change per rung, awaiting approval; workaround: cancel the unused lane |
+| F4 | Paired: an unstarted lane blocks the other lane's turn with `WAIT_REASON` 0 (`DUAL_DISPATCH` r0/r2). Confirmed on the emulator | Fixed in phase 18 (`XIO(DUAL_CAMPAIGN[i].ENABLED)`); Studio verify and bench D3 pending |
 | F5 | Single-mode BAG LOADED / BAG EMPTY press can be lost (read r24/r36, cleared r38 to r41) | Optional PB to Cmd change; not needed to ship |
 | F6 | Paired mode: `BLENDER_XFR` is a facade; HMI must show `DUAL_*` and lock single setup | HMI work |
-| F7 | No paired history viewer | Proposed `CAMPAIGN_HIST_VIEW_SOURCE` plus branched `UTILITY` r34, awaiting approval |
+| F7 | No paired history viewer | Fixed in phase 18 (`CAMPAIGN_HIST_VIEW_SOURCE`, `UTILITY` r34); HMI binding pending |
 | F8 | Stored `X01BLP01_PT.SCP` scaling looks implausible (input 9 to 2, scaled 12 to 8) | Verify before field startup |
 | F9 | Legacy timer SIM is dead weight | Leave for this release; post-ship cleanup |
+| F10 | `DUAL_HISTORY_INDEX` had two `<Description>` elements (Studio import error expected) | Fixed in phase 18; verifier now rejects duplicates |
 
 ## 2026-11-03 update
 

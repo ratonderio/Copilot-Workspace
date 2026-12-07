@@ -4,7 +4,7 @@ Scope: SOO (customer review draft of 30 Oct 2026 plus `SEQUENCE_OF_OPERATIONS.md
 
 Evidence used: neutral rung text and tag exports in `current/`, `tools/adjuvants_rung_query.py`, the offline scan emulator, and the repository test suite (140 tests and 58 subtests passed on 2026-12-07). The emulator is an engineering aid; nothing below has been proven on a controller, in Studio or with the Weintek panel.
 
-Nothing in this review modifies the L5X. Every PLC change below is a **change plan awaiting the engineer's approval** (AGENTS.md, "Generated PLC changes").
+This review itself did not modify the L5X. **Update, same day:** the engineer approved F4 and F7; both were implemented as `tools/adjuvants_changes/phase18_turn_skip_history_source.py`, which also removed a duplicate `<Description>` on `DUAL_HISTORY_INDEX` (see F10). The other PLC changes below remain change plans awaiting approval.
 
 ## Summary
 
@@ -16,13 +16,14 @@ The logic is in a testable state. What stands between you and a successful HMI t
 |---|---|---|---|
 | F1 | Must, before any test | Values | Exported campaign and Last Bag setpoints are zero: Start and Last Bag are impossible until they are entered |
 | F2 | Must know | Values | `SIM_LOAD_BASELINE_PB` overwrites field values (pressure scaling, alarm limits, empty weights, timers); fine on the bench, must not leak into the production ACD |
-| F4 | Should fix (one instruction per rung) | PLC | Paired mode: a lane that was never started blocks the other lane's turn forever, with `WAIT_REASON` = 0 |
+| F4 | **Implemented, phase 18** | PLC | Paired mode: a lane that was never started blocks the other lane's turn forever, with `WAIT_REASON` = 0 |
 | F6 | Must, HMI | HMI | In paired mode `BLENDER_XFR` status tags are a facade; the HMI must show `DUAL_*` tags and lock single-mode setup controls |
-| F7 | Should, small PLC add | PLC | No paired history viewer; Weintek cannot index `DUAL_CAMPAIGN[i].CAMPAIGN_HISTORY[n]` dynamically without help |
+| F7 | **Implemented, phase 18** | PLC | No paired history viewer; Weintek cannot index `DUAL_CAMPAIGN[i].CAMPAIGN_HISTORY[n]` dynamically without help |
 | F5 | Could | PLC | Single-mode BAG LOADED / BAG EMPTY presses can very occasionally be lost (read early, cleared later in the same scan) |
 | F8 | Must verify | Values | Stored `X01BLP01_PT.SCP` scaling looks implausible (input 9 to 2, scaled 12 to 8) |
 | F3 | Could (pre-existing) | PLC | No load-cell communication-loss interlock: `WEIGHTS_VALID` can never go false |
 | F9 | Note | Cleanup | Legacy timer SIM is dead weight; leave it in place for this release |
+| F10 | **Fixed, phase 18** | L5X | `DUAL_HISTORY_INDEX` had two `<Description>` elements, which Studio's importer rejects |
 
 ## F1: setpoints are zero in the export (blocking for every test)
 
@@ -35,7 +36,7 @@ The logic is in a testable state. What stands between you and a successful HMI t
 - `DUAL_MODE_CONTROL` r1 copies the single-campaign and Last Bag setpoints into both lanes **at setup**. Values entered after setup do not reach the lanes until the next setup.
 - With SCH01 empty weight 10 lb, `RESIDUAL_WT_SP` must be at least 10 lb.
 
-**Action (no logic change).** Enter the values in the guide's Setpoints table (section 3.6), in the offline ACD before download so the download carries them, and build the supervisor Setpoints page so they can be adjusted at commissioning. Decide deliberately whether SCH01's empty weight of 10 lb is a field value or a leftover; the two hoppers currently disagree by 10x.
+**Action (no logic change).** Enter the values in the guide's Setpoints table (section 3.6), in the offline ACD before download so the download carries them, and build the supervisor Setpoints page so they can be adjusted at commissioning. The engineer confirmed SCH01's 10 lb is only a placeholder (2026-12-07): set both hoppers to the same commissioned value.
 
 ## F2: the SIM baseline loader overwrites field values
 
@@ -48,7 +49,7 @@ The logic is in a testable state. What stands between you and a successful HMI t
 
 **Default approach.** Use it on the bench; it is the fastest route to a valid start. Before the production download, either do not upload tag values from the bench controller, or re-enter the field values afterward. If you ever "Upload" or save online values into the production ACD after SIM testing, check these tags first. No logic change proposed.
 
-## F4: an unstarted paired lane blocks the other lane (proposed fix)
+## F4: an unstarted paired lane blocks the other lane (implemented in phase 18)
 
 **Routine / location.** `MainProgram/DUAL_DISPATCH` r0 and r2 (turn skip).
 
@@ -82,7 +83,7 @@ r2: EQ(DUAL_OWNER,0)EQ(DUAL_NEXT,2)XIO(DUAL_CAMPAIGN[1].ENABLED)MOVE(1,DUAL_NEXT
 
 **Validation (done offline).** On a scratch copy with only this change: either lane run alone repeated five conveys with no output, owner-overlap or two-lane violations. The full `PairedCampaignTests` class (10 tests: alternation, paused lane holds its turn, per-lane abort, unstarted-lane cancel, power return, paired BGD, new pair) also passed on the patched copy. **To do:** Studio verify, then bench rows D2 and D3 in the HMI guide.
 
-If you prefer not to change logic this week, keep the workaround: **always start both lanes, or cancel the unused lane with Abort then Accept before starting the other**. The guide spells this out on the paired screen.
+Implemented in phase 18 together with `PairedCampaignTests.test_single_started_lane_runs_alone_without_cancelling_other`. The rung comment, which had described the old behavior as intended, was rewritten. **To do:** Studio verify, then bench rows D3 and D4 in the HMI guide.
 
 ## F5: single-mode BBU button race (optional)
 
@@ -98,7 +99,7 @@ While `DUAL_ACTIVE` = 1, `BLENDER_XFR` is not scanned as a campaign. `DUAL_DISPA
 - `BLENDER_XFR.BLENDER_CONFIG` follows the owner; `SCH01_SELECTED`, `SCH02_SELECTED` and `HOSE_LINEUP_CONFIRMED` are cleared every scan (`DUAL_DISPATCH` r17). After Exit the operator must reselect destination and hoppers and reconfirm the hose lineup. Lock the single setup objects while `DUAL_ACTIVE`.
 - `DUAL_MODE_CONTROL` r5 clears every `SPG_BLP_XFR` command PB except Alarm Reset each scan. The Overview PAUSE/RESUME/ABORT/START do nothing in paired mode; hide or disable them and show per-lane commands.
 
-## F7: paired history viewer (proposed small addition)
+## F7: paired history viewer (implemented in phase 18)
 
 **Routine / location.** `MainProgram/UTILITY` r34.
 
@@ -120,9 +121,13 @@ Constant lane subscripts plus one variable subscript per operand, the same form 
 
 **Side effects.** None on sequencing; display only. `CAMPAIGN_HIST_VIEW_INDX` range check (r29) already keeps the index at 0 to 99 for all three arrays (all are 100 records).
 
-**Validation.** Write source 1, index 0 after paired test D2; the view must show lane 1's material and weight.
+**Validation.** Offline: `PairedCampaignTests.test_history_view_source_selects_single_or_lane_history` (sources 0, 1, 2 and an out-of-range 7). Bench: write source 1, index 0 after paired test D2; the view must show lane 1's material and weight.
 
 **Fallback without PLC change:** a lane history page with fixed-index rows (`DUAL_CAMPAIGN[0].CAMPAIGN_HISTORY[0]` to `[9]`). It works for commissioning but stops being useful once the index wraps.
+
+## F10: duplicate tag description (fixed in phase 18)
+
+Phase 15 wrote `DUAL_HISTORY_INDEX` with a one-line `<Description>`; phase 16 called `Patch.set_tag_description`, whose pattern only matched multi-line descriptions, so it inserted a second `<Description>`. The L5X schema allows one per tag and Studio's import is expected to reject it. Phase 18 removed the stale one, `tools/l5x_patch.py` now matches either layout, and `tools/verify_adjuvants_implementation.py` fails on any element with more than one `<Description>`. It was the only occurrence in the file.
 
 ## F8: pressure transmitter scaling to verify
 
@@ -140,7 +145,7 @@ The timer-based SIM (`SIM_TIMERS`, `SIM_BBU0n`, `BLENDER_XFR` r146 to r161, `LDC
 
 | Item | Default used | Why |
 |---|---|---|
-| Unstarted paired lane | Skip it (F4) if approved; otherwise cancel it with Abort/Accept | SOO "while both campaigns are active" |
+| Unstarted paired lane | Skipped (F4, phase 18); cancelling it is optional | SOO "while both campaigns are active" |
 | Paused paired lane | Holds the turn | SOO strict alternation; test PA2 |
 | Hose lineup | Operator confirmation; no hose switches (`HOSE_SWITCHES_INSTALLED` = 0) | SOO deviation; commissioning notes |
 | BBU bag status | Operator BAG LOADED / BAG EMPTY; no switches | Same |

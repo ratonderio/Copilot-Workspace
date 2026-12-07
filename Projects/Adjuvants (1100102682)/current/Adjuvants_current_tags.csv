@@ -320,6 +320,7 @@ X01SCH01_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 t
 X01SCH02_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR01 (Blender 7 / X01VLV07 route).
 X01SCH01_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 to BDR02 (Blender 8 / X01VLV08 route).
 X01SCH02_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR02 (Blender 8 / X01VLV10 route).
+CAMPAIGN_HIST_VIEW_SOURCE,controller,Base,DINT,,,"HMI history view source: 0 single campaign (BLENDER_XFR), 1 paired lane 1 (DUAL_CAMPAIGN[0]), 2 paired lane 2 (DUAL_CAMPAIGN[1]). Other values show single. Read by UTILITY r34."
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).

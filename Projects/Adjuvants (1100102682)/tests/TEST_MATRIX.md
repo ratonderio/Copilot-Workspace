@@ -98,6 +98,8 @@ Expanded cases below are implemented and pass offline. All controller/HMI/field 
 | PA7 | Two normal bags each alternate, then independent final charges | PairedCampaignTests; pass |
 | PA8 | Paired BGD End independent of lane-1 Last Bag | PairedCampaignTests; pass |
 | PA9 | Material/source locks; new pair accepts changed setup and retains history | PairedCampaignTests; pass |
+| PA10 | Phase 18: one started lane runs alone (either lane) while the other stays unstarted; no output, owner or two-lane violations | PairedCampaignTests.test_single_started_lane_runs_alone_without_cancelling_other; pass |
+| PA11 | Phase 18: `CAMPAIGN_HIST_VIEW_SOURCE` 0/1/2 (and out-of-range) selects single, lane 1 or lane 2 history for the viewer | PairedCampaignTests.test_history_view_source_selects_single_or_lane_history; pass |
 | CL1 | All four wet/dry valve matrices and separate cleaning speeds | CleaningSchedule; pass |
 | CL2 | Wet Stop retains route until manual Water Off and drain | CleaningSchedule; pass |
 | CL3 | Dry Stop retains outlet through delayed motor-off feedback | CleaningSchedule; pass |
