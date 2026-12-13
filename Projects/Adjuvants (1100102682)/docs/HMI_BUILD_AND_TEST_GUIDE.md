@@ -1,10 +1,11 @@
 # Adjuvants HMI build and test guide (Weintek), 2026-12-07
 
-This is the working guide for finishing the Weintek screens and testing the current PLC (phase 18 L5X) from the panel: first the single campaign, then the paired (dual) campaign. It tells you what to bind, what the PLC needs before each button will do anything, and what you should see after each press.
+This is the working guide for finishing the Weintek screens and testing the current PLC (phase 19 L5X) from the panel: first the single campaign, then the paired (dual) campaign. It tells you what to bind, what the PLC needs before each button will do anything, and what you should see after each press.
 
 Read with:
 
 - [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.md): review findings and the proposed PLC changes (F1 to F9). Finding numbers below refer to it.
+- [December 18 regular campaign checkout](../tests/REGULAR_CAMPAIGN_HMI_CHECKOUT.md) covers the current HMI findings and the six BBU route runs.
 - [HMI_PLC_CONTRACT.md](HMI_PLC_CONTRACT.md): the full tag contract. Where this guide and the contract disagree, tell me; the PLC export is the authority.
 - [../tests/HMI_TEST_PROCEDURE.md](../tests/HMI_TEST_PROCEDURE.md) and [../tests/TEST_MATRIX.md](../tests/TEST_MATRIX.md): the detailed row-by-row checks (B, L, C, F, G, LB, BG, PA rows). This guide points to them instead of repeating every row.
 
