@@ -4,6 +4,8 @@ Run one regular campaign at a time from Overview, using the BBU sources. The six
 
 **PLC baseline.** Validate against the phase 19 [branch source](../current/SOURCE.md) in `unroll-dual-lanes` at `adc1634`. The December 8 Studio project export (exported December 13 at 07:49) used for the HMI import differs from this branch in three program rungs after whitespace normalization. Branch `DUAL_DISPATCH` r0 and r2 skip the turn of an unstarted, cancelled or ended lane, and `UTILITY` r34 uses `CAMPAIGN_HIST_VIEW_SOURCE` to select the history bank. The Studio export lacks that selector. Use the branch tag list when wiring its history-source control.
 
+**Stored values.** The Studio export has SCH01 airlock auto speed at 0 Hz and Last Bag maximum and settling time at 0. Those values block Start when SCH01 is selected and block Last Bag for either hopper. Phase 19 stores 30 Hz for SCH01, a 400 lb Last Bag maximum, and a 5 s settling time. The branch also stores both empty thresholds at 5 lb, while the Studio export has 10 lb for SCH01 and 1 lb for SCH02. These are file snapshots. Check the actual bench or commissioned settings before troubleshooting a blocked Start or Last Bag request.
+
 **Convey blocker.** An offline branch run using stored scaling reproduced `X01BLP01_PT.DEVICEALM.A` and `BLENDER_XFR.WAIT_REASON` 10 at convey entry. The stored pressure scaling has `Scaled_Min` 12 and `Scaled_Max` 8. Resolve and verify [ship review finding F8](../docs/SHIP_REVIEW_2026-12-07.md#f8-pressure-transmitter-scaling-blocks-every-convey) before customer operation. The six route regression cases use the bench SIM fixture, which loads temporary values.
 
 ## EasyBuilder findings and first changes
