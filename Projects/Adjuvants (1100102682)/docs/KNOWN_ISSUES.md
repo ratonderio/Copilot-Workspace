@@ -1,5 +1,22 @@
 # Known Issues / Review Queue
 
+## 2026-12-07 ship-readiness review
+
+Full text and change plans: [SHIP_REVIEW_2026-12-07.md](SHIP_REVIEW_2026-12-07.md). HMI build and test steps: [HMI_BUILD_AND_TEST_GUIDE.md](HMI_BUILD_AND_TEST_GUIDE.md). The engineer approved F4 and F7 the same day; they are implemented in `phase18_turn_skip_history_source.py` (not yet Studio verified).
+
+| ID | Item | Status |
+|---|---|---|
+| F1 | Campaign and Last Bag setpoints, and `X01ALK03_VFD.CMD_SPD.HA_SP`, were zero in the export: Start and Last Bag were impossible. Empty Hopper Weights differ (SCH01 10 lb was a placeholder, SCH02 1 lb) | Fixed in phase 19: HMI guide section 3.6 defaults written to the L5X (both empty weights 5 lb) |
+| F2 | `SIM_LOAD_BASELINE_PB` overwrites field values (PT scaling and alarms, empty weights, SPG timers) | Open; bench only, do not carry into the production ACD |
+| F3 | No load-cell communication-loss interlock (`LDC01 COMM.Fault.ALM.A` never written) | Open, pre-existing; optional |
+| F4 | Paired: an unstarted lane blocks the other lane's turn with `WAIT_REASON` 0 (`DUAL_DISPATCH` r0/r2). Confirmed on the emulator | Fixed in phase 18 (`XIO(DUAL_CAMPAIGN[i].ENABLED)`); Studio verify and bench D3 pending |
+| F5 | Single-mode BAG LOADED / BAG EMPTY press can be lost (read r24/r36, cleared r38 to r41) | Optional PB to Cmd change; not needed to ship |
+| F6 | Paired mode: `BLENDER_XFR` is a facade; HMI must show `DUAL_*` and lock single setup | HMI work |
+| F7 | No paired history viewer | Fixed in phase 18 (`CAMPAIGN_HIST_VIEW_SOURCE`, `UTILITY` r34); HMI binding pending |
+| F8 | Stored `X01BLP01_PT.SCP` scaling (Scaled_Min 12 > Scaled_Max 8) keeps `X01BLP01_PT.DEVICEALM` permanently on; SPG faults every convey on entry, in SIM and field | **Blocking.** Proposed pass-through 0 to 15 (module already scales 4 to 20 mA to 0 to 15); awaiting approval |
+| F9 | Legacy timer SIM is dead weight | Leave for this release; post-ship cleanup |
+| F10 | `DUAL_HISTORY_INDEX` had two `<Description>` elements (Studio import error expected) | Fixed in phase 18; verifier now rejects duplicates |
+
 ## 2026-11-03 update
 
 The engineer supplied the October 30 SOO and requested Last Bag repairs plus the optional dual-campaign and bag-dump redesign. The latest implementation/status record is [SOO October 30 implementation plan](../records/SOO_2026-10-30_IMPLEMENTATION_PLAN.md). It supersedes older claims below where they conflict. The working L5X now includes Last Bag accounting/retention repairs, bag-dump accumulation/Transfer Hopper/End, independent paired campaigns, and the revised sequential wet CIP/DRY schedule. Pinch valves have no position switches (engineer confirmation, November 3): their checks verify commands only. Line drying remains disabled by default until the hopper backflow path is confirmed. The separate manual vessel-cleaning valve set remains an engineering open item; existing commands were preserved. Offline validation does not establish Studio/controller or HMI readiness. See the implementation record for current validation and release requirements.
@@ -8,7 +25,7 @@ The engineer supplied the October 30 SOO and requested Last Bag repairs plus the
 
 | ID | Item | Status |
 |---|---|---|
-| V1 | `DUAL_LANE` r135: "Invalid array subscript specifier" on the ADD and CPS history operands. Logix rejects an array reference inside another subscript; the offline emulator and operand validator had been extended to accept it, which hid the error. | Fixed by `tools/adjuvants_changes/phase15_dual_history_index.py` (scalar `DUAL_HISTORY_INDEX`, same shape as `BLENDER_XFR` r135). `verify_adjuvants_implementation.py` now rejects nested subscripts. Re-verify in Studio; this is also the first operand in the project with two variable subscripts (`Tag[i].Member[j]`). |
+| V1 | `DUAL_LANE` r135: "Invalid array subscript specifier" on the ADD and CPS history operands. Logix rejects an array reference inside another subscript; the offline emulator and operand validator had been extended to accept it, which hid the error. | Fixed in two steps: `phase15_dual_history_index.py` introduced scalar `DUAL_HISTORY_INDEX`, and `phase16_unroll_dual_lanes.py` unrolled `[DUAL_INDEX]` into literal `[0]` / `[1]` routines (`DUAL_LANE_1` and `DUAL_LANE_2`), eliminating `Tag[i].Member[j]` two-variable subscripts completely. `verify_adjuvants_implementation.py` now rejects both nested and multi-variable subscripts. Re-verify in Studio. |
 | V2 | Single-campaign power loss: first scan resets `BLENDER_XFR` to idle with no history record and discards Last Bag progress; paired campaigns pause and retain (`DUAL_MODE_CONTROL` r6). SOO section 4 expects an interrupted convey to keep its assignment and restart on operator command. | Engineering decision needed; not changed. See `SEQUENCE_OF_OPERATIONS.md` 10.3. |
 | V3 | SOO 30 Oct is internally inconsistent on the hopper dust valve during wet wash (section 8 table Closed; W1/W2 text and engineer instruction require a wet vent). PLC opens it. | Customer to correct; see SOO 10.1. |
 | V4 | `CIP_WET_HOSE_CONFIRM_PB`, `CIP_WET_HOSE_CONFIRMED` and `CIP_WET_HOSE_SELECTION` descriptions say "dry-CIP" (copied from the dry tags). Cosmetic, but HMIs can display descriptions. | Open; description-only edit. |

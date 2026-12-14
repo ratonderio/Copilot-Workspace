@@ -304,7 +304,6 @@ DUAL_SETUP_PB,controller,Base,BOOL,,,HMI momentary: confirm both fixed routes an
 DUAL_EXIT_PB,controller,Base,BOOL,,,HMI momentary: return to single-campaign mode after both lanes end or before either starts.
 DUAL_SETUP_REJECTED,controller,Base,BOOL,,,PLC: setup/exit rejected because ownership or idle conditions were not met.
 DUAL_BGD_SELECTED,controller,Base,BOOL,,,PLC: lane 2 source selection frozen at paired setup.
-DUAL_INDEX,controller,Base,DINT,,,"PLC routine index: 0 SCH01, 1 SCH02; assigned immediately before each lane call."
 DUAL_OWNER,controller,Base,DINT,,,"PLC shared convey owner: 0 none, 1 SCH01, 2 SCH02; retained through interrupted transfer."
 DUAL_NEXT,controller,Base,DINT,,,PLC next convey turn; an unready or paused active lane retains its turn.
 CIP_WET_STOP_REQUESTED,controller,Base,BOOL,,,PLC: retain wet Stop through manual Water Off and draining.
@@ -316,7 +315,12 @@ CIP_WET_HOSE_CONFIRM_PB,controller,Base,BOOL,,,Operator confirms the selected dr
 CIP_WET_HOSE_CONFIRMED,controller,Base,BOOL,,,Selected dry-CIP hose lineup confirmed
 CIP_WET_HOSE_SELECTION,controller,Base,DINT,,,"Current dry-CIP circuit selection bitmask: SCH01, SCH02, BDR01 line, BDR02 line, All"
 CIP_WET_HOSE_CONFIRMED_CONFIG,controller,Base,DINT,,,Wet-CIP circuit bitmask accepted by operator
-DUAL_HISTORY_INDEX,controller,Base,DINT,,,DUAL_LANE r135 scratch: copy of DUAL_CAMPAIGN[DUAL_INDEX].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript (Logix rejects nested array subscripts). Written and read only in that rung.
+DUAL_HISTORY_INDEX,controller,Base,DINT,,,Paired history scratch: copy of DUAL_CAMPAIGN[0/1].CAMPAIGN_INDEX used as the CAMPAIGN_HISTORY subscript in DUAL_LANE_1/DUAL_LANE_2 r135.
+X01SCH01_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 to BDR01 (Blender 7 / X01VLV09 route).
+X01SCH02_X01BDR01_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR01 (Blender 7 / X01VLV07 route).
+X01SCH01_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH01 to BDR02 (Blender 8 / X01VLV08 route).
+X01SCH02_X01BDR02_VISIBILITY,controller,Base,BOOL,,,HMI pipe visibility: SCH02 to BDR02 (Blender 8 / X01VLV10 route).
+CAMPAIGN_HIST_VIEW_SOURCE,controller,Base,DINT,,,"HMI history view source: 0 single campaign (BLENDER_XFR), 1 paired lane 1 (DUAL_CAMPAIGN[0]), 2 paired lane 2 (DUAL_CAMPAIGN[1]). Other values show single. Read by UTILITY r34."
 BLENDER_XFR_TRACE_AOI,program:MainProgram,Base,STATE_MACHINE_TRACE,,,
 BLENDER_XFR_TRACE_BUFFER,program:MainProgram,Base,STATE_TRACE_EVENT,100,,"EventNumber, PreviousState, TransitionWord, CurrentState, SequenceScan. Ordered history of what the sequencer did."
 BLENDER_XFR_TRACE_ENABLE,program:MainProgram,Base,BOOL,,,Record BLENDER_XFR state changes into BLENDER_XFR_TRACE_BUFFER (100 entries).

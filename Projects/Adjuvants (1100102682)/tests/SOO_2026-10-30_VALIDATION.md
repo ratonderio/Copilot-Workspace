@@ -2,23 +2,40 @@
 
 Working L5X SHA-256 (exact bytes): `115625b6c22b8daa4f57754a1954106bc62f1b2e2c2028ad248e6a54ed2bf6de`. Baseline: `8f428bcc1f797e6c107a523fab1d8cb5e056f0f6`.
 
-**Result:** 138 unique unittest cases pass after the corrective runs. The final material/source re-entry and paired BGD cases were rerun after the last semantic edit (2/2 pass). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
+**Result:** 142 unique unittest cases (and 58 subtests) pass after Phase 19 (`phase19_commissioning_setpoints.py`). No controller, Studio 5000, real HMI, material or physical-plant acceptance test was performed.
 
 | Module | Cases | Latest result |
 |---|---:|---|
 | test_adjuvants_bag_dump_operation.py | 4 | Pass |
 | test_adjuvants_baseline_guards.py | 7 | Pass |
 | test_adjuvants_cleaning_schedule.py | 6 | Pass |
-| test_adjuvants_dual_campaign.py | 10 | Pass |
+| test_adjuvants_dual_campaign.py | 13 | Pass |
 | test_adjuvants_hmi_procedure.py | 25 | Pass |
 | test_adjuvants_integration.py | 1 | Pass |
 | test_adjuvants_last_bag_repairs.py | 8 | Pass |
+| test_adjuvants_line_visibility.py | 1 | Pass |
 | test_adjuvants_review_queue.py | 19 | Pass |
 | test_adjuvants_scan_emulation.py | 35 | Pass |
 | test_adjuvants_soo_2026_10_26_static.py | 13 | Pass |
 | test_cli.py | 2 | Pass |
 | test_extracted.py | 3 | Pass |
 | test_references.py | 5 | Pass |
+
+## Phase 19 rerun (starting setpoint values), 2026-12-07
+
+Working L5X SHA-256 after phase 19: `d93489a2cfcb47cfee405eb364b58ccf3a4be95c31e0331167f83cf55f3d4669`. Values only (18 REALs, Decorated and L5K cross-checked). Verifier passed; full suite 142 passed, 58 subtests passed. The suite presses `SIM_LOAD_BASELINE_PB`, so it does not exercise the stored values. A separate emulator run on the stored values without the loader showed Start, BAG LOADED, no-flow detection and Last Bag acceptance working, and every convey faulting at entry because of the stored `X01BLP01_PT.SCP` scaling (review F8). With 0 to 15 pass-through scaling applied at runtime, a full SCH01 campaign (two bags and a 150 lb Last Bag) completed successfully.
+
+## Phase 18 rerun (paired turn skip, lane history viewer), 2026-12-07
+
+Working L5X SHA-256 after phase 18: `42e83f366da4e13561aef2319e68b2fd5c9fb9911305fb0e1485ebd86fd34414`. `DUAL_DISPATCH` r0/r2 skip a lane that is not `ENABLED`; `CAMPAIGN_HIST_VIEW_SOURCE` plus branched `UTILITY` r34; duplicate `DUAL_HISTORY_INDEX` description removed. `verify_adjuvants_implementation.py` passed (89 tracked rung assertions, now including the duplicate-description check). Full suite: 142 passed, 58 subtests passed, including new PA10/PA11. Before the change, the emulator showed a lane started alone never conveying (lane 2) or stopping after one convey (lane 1). Studio re-verify, download and bench rows D3/D4 are still required.
+
+## Phase 17 rerun (HMI route-line visibility tags)
+
+Working L5X SHA-256 after phase 17: `d6fdb999c272aa74e2d8c2da5c6f74ab4418de6d8cfc641d9f3588cf4dcdffbf`. `tools/adjuvants_changes/phase17_line_visibility.py` added `X01SCH01_X01BDR01_VISIBILITY`, `X01SCH02_X01BDR01_VISIBILITY`, `X01SCH01_X01BDR02_VISIBILITY`, and `X01SCH02_X01BDR02_VISIBILITY` (`BOOL`) and `MainProgram/UTILITY` rungs 52–55. Inventory: 1 task, 3 programs, 102 routines, 2,474 rungs including AOIs (`2,447` program rungs). `verify_adjuvants_implementation.py`, `test_adjuvants_line_visibility.py`, `test_adjuvants_integration.py`, `test_adjuvants_soo_2026_10_26_static.py`, `test_adjuvants_baseline_guards.py`, and `StaticQueue` all passed after phase 17 (the four new tags have zero ladder readers, leaving phase 16 dynamic scan-emulation invariants unchanged). Studio re-verify and HMI compile are still required.
+
+## Phase 16 rerun (unrolled dual lanes + Overview PB bridge)
+
+Working L5X SHA-256 after phase 16: `183d7c324200535fc98718eb011b2f5058fdaba3b1fbe1bcc3f40daa008eb1c3`. `tools/adjuvants_changes/phase16_unroll_dual_lanes.py` replaced indexed `DUAL_LANE`, `DUAL_LAST_BAG`, and `DUAL_BGD_OPERATION` with concrete per-lane routines (`DUAL_LANE_1`, `DUAL_LAST_BAG_1`, `DUAL_LANE_2`, `DUAL_LAST_BAG_2`, `DUAL_BGD_2`), removed `DUAL_INDEX`, eliminated two-variable array subscripts from `r135`, cleared stale single-mode source PBs on `DUAL_SETUP_PB` (`DUAL_MODE_CONTROL` r1), and bridged Overview/BBU physical source buttons into Lane 1 / Lane 2 (`DUAL_PRE` r14–r15). Inventory: 1 task, 3 programs, 102 routines, 2,470 rungs including AOIs (`2,443` program rungs). `verify_adjuvants_implementation.py` passed all checks including zero nested or multi-variable array subscripts (`Tag[i].Member[j]`). All 139/139 `unittest` cases passed (11 in `test_adjuvants_dual_campaign.py`, including the Overview PB bridge test). Studio re-verify is still required.
 
 ## Phase 15 rerun (first Studio verify feedback)
 

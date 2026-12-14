@@ -179,6 +179,95 @@ class PairedCampaignTests(unittest.TestCase):
             self.assertEqual(b.g(f'DUAL_CAMPAIGN[{i}].CAMPAIGN_INDEX'),2)
             self.assertEqual(b.g(f'DUAL_CAMPAIGN[{i}].CAMPAIGN_HISTORY[1].CAMPAIGN_MATERIAL.DATA[0]'),67+i)
 
+    def test_overview_physical_source_buttons_bridge_into_paired_lanes(self):
+        b=DualBench(dt_ms=200); b.start_sim_session(); b.targets=(50.,80.); b.requested=[True,True]; b.violations=[]
+        b.press('DUAL_SETUP_PB'); b.scan(5)
+        for i in (0,1): b.press(f'DUAL_COMMAND[{i}].Start_PB')
+        b.scan(3)
+        # 1) Normal BBU01 and BBU02 bags loaded/emptied via single-mode Overview/BBU tags
+        b.press('BLENDER_XFR.BBU01_BAG_LOADED_PB'); b.press('BLENDER_XFR.BBU02_BAG_LOADED_PB')
+        b.scan(2)
+        self.assertFalse(b.g('BLENDER_XFR.BBU01_BAG_LOADED_PB'))
+        self.assertFalse(b.g('BLENDER_XFR.BBU02_BAG_LOADED_PB'))
+        self.assertTrue(b.g('DUAL_CAMPAIGN[0].BBU01_BAG_ACTIVE'))
+        self.assertTrue(b.g('DUAL_CAMPAIGN[1].BBU02_BAG_ACTIVE'))
+        self.wait(b,lambda:b.g('DUAL_CAMPAIGN[0].BBU01_MATERIAL_SEEN') and b.g('DUAL_CAMPAIGN[1].BBU02_MATERIAL_SEEN') and b.g('SIM_PLANT.BBU01_Mass_Remaining')<=0 and b.g('SIM_PLANT.BBU02_Mass_Remaining')<=0)
+        b.press('BBU1_Bag_Empty'); b.press('BBU2_Bag_Empty')
+        b.scan(2)
+        self.assertFalse(b.g('BBU1_Bag_Empty'))
+        self.assertFalse(b.g('BBU2_Bag_Empty'))
+        self.assertEqual(b.g('DUAL_CAMPAIGN[0].BBU_BAGS_COMPLETED'),1)
+        self.assertEqual(b.g('DUAL_CAMPAIGN[1].BBU_BAGS_COMPLETED'),1)
+        # Complete both campaigns with Last Bag using Overview BBU01/BBU02 BAG LOADED buttons
+        b.requested=[False,False]
+        for _ in range(3000):
+            for i in (0,1):
+                c=f'DUAL_CAMPAIGN[{i}]'; l=f'DUAL_LAST_BAG[{i}]'; n=i+1
+                phase=b.g(l+'.Phase')
+                if b.g(c+'.CAMPAIGN_ACTIVE') and phase==0 and not b.requested[i]:
+                    b.set(l+'.Target_Entry',b.targets[i]); b.set(l+'.Request_PB'); b.requested[i]=True
+                if phase==2: b.set(l+'.Confirm_PB')
+                if phase==3 and b.g(l+'.Wait_Reason')==5: b.set(f'BLENDER_XFR.BBU0{n}_BAG_LOADED_PB')
+                if phase==3 and b.g(l+'.Convey_Continue_Avail'): b.set(l+'.Convey_Continue_PB')
+            b.scan()
+            if all(b.g(f'DUAL_CONTROL[{i}].Ended') for i in (0,1)): break
+        for i,target in enumerate(b.targets):
+            self.assertTrue(b.g(f'DUAL_CONTROL[{i}].Ended'))
+            self.assertAlmostEqual(b.g(f'DUAL_LAST_BAG[{i}].Transferred'),target,delta=2)
+            self.assertAlmostEqual(b.g(f'DUAL_CAMPAIGN[{i}].CAMPAIGN_WEIGHT'),200+target,delta=3)
+        # 2) Paired BGD01 Load Ready, Transfer Hopper, and End via Overview tags
+        b.press('DUAL_EXIT_PB'); b.scan(4)
+        b.set('DUAL_CAMPAIGN[1].BAG_DUMP_SELECTED',1)
+        b.press('DUAL_SETUP_PB'); b.scan(5)
+        for i in (0,1): b.press(f'DUAL_COMMAND[{i}].Start_PB')
+        b.scan(3)
+        b.set('SIM_ACTIVE_CASE.BGD_Load_Mass',300); b.press('SIM_HMI_LOAD_BGD_PB')
+        self.wait(b,lambda:b.g('DUAL_CAMPAIGN[1].BGD_WT_STABLE_TMR.DN') and b.g('DUAL_CAMPAIGN[1].BGD01_WEIGHT')>=300)
+        b.press('BLENDER_XFR.BGD_LOAD_READY_PB'); b.scan(2)
+        self.assertFalse(b.g('BLENDER_XFR.BGD_LOAD_READY_PB'))
+        self.assertTrue(b.g('DUAL_CAMPAIGN[1].BGD_LOAD_ACTIVE'))
+        self.wait(b,lambda:b.g('DUAL_CAMPAIGN[1].SCH02_WEIGHT')>50)
+        b.press('BGD_TRANSFER_PB'); b.scan(2)
+        self.assertFalse(b.g('BGD_TRANSFER_PB'))
+        b.requested=[False,True]; b.targets=(50.,0.)
+        self.wait(b,lambda:b.g('DUAL_CAMPAIGN[1].SCH02_CONVEY_COUNT')==1 and b.g('DUAL_CAMPAIGN[1].BGD_LOADS_COMPLETED')==1)
+        b.press('BGD_END_PB'); b.scan(2)
+        self.assertFalse(b.g('BGD_END_PB'))
+        self.assertTrue(b.g('DUAL_CONTROL[1].BGD_End_Requested'))
+        self.complete(b)
+        self.assertAlmostEqual(b.g('DUAL_CAMPAIGN[1].CAMPAIGN_WEIGHT'),300,delta=2)
+        self.assertAlmostEqual(b.g('DUAL_LAST_BAG[0].Transferred'),50,delta=2)
+        self.assertEqual((b.out_violations,b.owner_overlap,b.two_lane_scans),(0,0,0))
+
+
+    def test_single_started_lane_runs_alone_without_cancelling_other(self):
+        """Phase 18 (F4): a set-up but never-started lane passes its turn; the running lane keeps conveying."""
+        for lane in (1,0):
+            b=DualBench(dt_ms=100); b.start_sim_session(); b.targets=(50.,80.); b.requested=[True,True]; b.violations=[]
+            b.press('DUAL_SETUP_PB'); b.scan(5)
+            b.press(f'DUAL_COMMAND[{lane}].Start_PB'); b.scan(5)
+            n=lane+1; c=f'DUAL_CAMPAIGN[{lane}]'
+            for _ in range(2):
+                count=b.g(f'{c}.SCH0{n}_CONVEY_COUNT')
+                b.press(f'{c}.BBU0{n}_BAG_LOADED_PB')
+                self.wait(b,lambda:b.g(f'{c}.BBU0{n}_NO_FLOW'),seconds=120)
+                b.press(f'DUAL_CONTROL[{lane}].BBU{n}_Bag_Empty')
+                self.wait(b,lambda:b.g(f'{c}.SCH0{n}_CONVEY_COUNT')>count and b.g('DUAL_OWNER')==0,seconds=180)
+            self.assertFalse(b.g(f'DUAL_CONTROL[{1-lane}].Started'))
+            self.assertEqual(b.g(f'{c}.SCH0{n}_CONVEY_COUNT'),2)
+            self.assertEqual((b.out_violations,b.owner_overlap,b.two_lane_scans),(0,0,0))
+
+    def test_history_view_source_selects_single_or_lane_history(self):
+        """Phase 18 (F7): CAMPAIGN_HIST_VIEW_SOURCE 0/1/2 selects the record copied to CAMPAIGN_HIST_VIEW_CURRENT."""
+        b=DualBench(dt_ms=100); b.scan(3)
+        for source,weight in ((0,11.0),(1,22.0),(2,33.0)):
+            tag=('BLENDER_XFR' if source==0 else f'DUAL_CAMPAIGN[{source-1}]')+'.CAMPAIGN_HISTORY[4].CAMPAIGN_WEIGHT'
+            b.set(tag,weight)
+        b.set('CAMPAIGN_HIST_VIEW_INDX',4)
+        for source,weight in ((1,22.0),(2,33.0),(0,11.0),(7,11.0)):
+            b.set('CAMPAIGN_HIST_VIEW_SOURCE',source); b.scan(2)
+            self.assertEqual(b.g('CAMPAIGN_HIST_VIEW_CURRENT.CAMPAIGN_WEIGHT'),weight,source)
+
 class NestedIndexTests(unittest.TestCase):
     def test_nested_history_index_and_expression(self):
         b=Emu.__new__(Emu); b.v={}; b._pcache={}

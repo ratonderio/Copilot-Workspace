@@ -64,8 +64,10 @@ class StaticQueue(unittest.TestCase):
         text = {(h, n): t for h, n, t in rungs()}
         self.assertEqual(writers("BLENDER_XFR.SCH02_BGD_REFILL"), [("MainProgram / BLENDER_XFR", 84), ("MainProgram / DUAL_MODE_CONTROL", 3), ("MainProgram / DUAL_DISPATCH", 14)])
         self.assertIn('[XIO(DUAL_ACTIVE)JSR(BLENDER_XFR,0),XIC(DUAL_ACTIVE)JSR(DUAL_DISPATCH,0)]',text[("MainProgram / MainRoutine",3)])
-        self.assertIn('EQ(DUAL_CAMPAIGN[DUAL_INDEX].ACTIVE_REFILL_SOURCE,3)',text[("MainProgram / DUAL_LANE",84)])
-        self.assertIn('EQ(DUAL_CAMPAIGN[DUAL_INDEX].ACTIVE_REFILL_SOURCE,2)',text[("MainProgram / DUAL_LANE",83)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[0].ACTIVE_REFILL_SOURCE,3)',text[("MainProgram / DUAL_LANE_1",84)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[0].ACTIVE_REFILL_SOURCE,2)',text[("MainProgram / DUAL_LANE_1",83)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[1].ACTIVE_REFILL_SOURCE,3)',text[("MainProgram / DUAL_LANE_2",84)])
+        self.assertIn('EQ(DUAL_CAMPAIGN[1].ACTIVE_REFILL_SOURCE,2)',text[("MainProgram / DUAL_LANE_2",83)])
         self.assertIn("EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,3)", text[("MainProgram / BLENDER_XFR", 84)])
         self.assertIn("EQ(BLENDER_XFR.ACTIVE_REFILL_SOURCE,2)", text[("MainProgram / BLENDER_XFR", 83)])
         # SCH01 can only be fed from BBU01: its refill rung tests source 1 only (the bypass leg is an additional, mutually exclusive owner)
@@ -95,8 +97,9 @@ class StaticQueue(unittest.TestCase):
         r3 = text[("MainProgram / BLENDER_XFR", 3)]
         self.assertIn("[XIO(BLENDER_XFR.SCH01_SELECTED) ,GT(X01ALK03_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
         self.assertIn("[XIO(BLENDER_XFR.SCH02_SELECTED) ,GT(X01ALK04_VFD.CMD_SPD.HA_SP,0.0) ]", r3)
-        readers = [(h, n) for h, n, t in rungs() if re.search(r'X(?:IC|IO)\((?:BLENDER_XFR|DUAL_CAMPAIGN\[DUAL_INDEX\])\.SEQUENCE_SETPOINTS_VALID\)',t)]
-        self.assertEqual(readers, [("MainProgram / BLENDER_XFR", 4), ("MainProgram / DUAL_LANE",4)], "only each campaign Start permissive reads it")
+        readers = [(h, n) for h, n, t in rungs() if re.search(r'X(?:IC|IO)\((?:BLENDER_XFR|DUAL_CAMPAIGN\[[01]\])\.SEQUENCE_SETPOINTS_VALID\)',t)]
+        self.assertEqual(len(readers), 3)
+        self.assertEqual(set(readers), {("MainProgram / BLENDER_XFR", 4), ("MainProgram / DUAL_LANE_1", 4), ("MainProgram / DUAL_LANE_2", 4)}, "only each campaign Start permissive reads it")
 
     def test_item8_item9_timer_index_assignment(self):
         text = {(h, n): t for h, n, t in rungs()}

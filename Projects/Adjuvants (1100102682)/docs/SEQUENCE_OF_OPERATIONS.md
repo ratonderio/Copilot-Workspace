@@ -14,7 +14,7 @@ Design records behind this document: `../records/SOO_2026-10-30_IMPLEMENTATION_P
 |---|---|---|---|
 | Normal campaign | One or both hoppers alternate into one selected blender | Last Bag delivers the entered final quantity | Implemented (`BLENDER_XFR`, `LAST_BAG`) |
 | Optional paired campaigns | SCH01 to Blender 7, SCH02 to Blender 8, alternating conveys | Separate Last Bag and completion per campaign | Implemented (`DUAL_*` routines) |
-| Bag dump | BGD01 supplies SCH02 instead of BBU02 | Operator End Operation | Implemented (`BGD_OPERATION`, `DUAL_BGD_OPERATION`) |
+| Bag dump | BGD01 supplies SCH02 instead of BBU02 | Operator End Operation | Implemented (`BGD_OPERATION`, `DUAL_BGD_2`) |
 
 | Source | Receiving hopper | Destinations |
 |---|---|---|
@@ -63,7 +63,7 @@ Routine `LAST_BAG`, tag `LAST_BAG` (`SPG_LAST_BAG`); paired lanes use `DUAL_LAST
 **As implemented:**
 
 - *Mode.* `DUAL_SETUP_PB` is accepted only when production and CIP/DRY are idle; it confirms both fixed routes, snapshots each material and freezes lane 2's source (`DUAL_BGD_SELECTED`). `DUAL_EXIT_PB` returns to single mode only after both lanes end or before either starts. Rejections set `DUAL_SETUP_REJECTED`. Material and source edits are locked while either lane is unfinished.
-- *Contexts.* Lane index 0 = SCH01/Blender 7, 1 = SCH02/Blender 8: `DUAL_CAMPAIGN`, `DUAL_LAST_BAG`, `DUAL_COMMAND`, `DUAL_CONTROL`, `DUAL_HISTORY_WORK`. One indexed engine (`DUAL_LANE`, rung numbers mirror `BLENDER_XFR`) and `DUAL_LAST_BAG` run for index 0 then 1 (`DUAL_INDEX` set immediately before each call). Each lane writes its own 100-record history.
+- *Contexts.* Lane index 0 = SCH01/Blender 7, 1 = SCH02/Blender 8: `DUAL_CAMPAIGN`, `DUAL_LAST_BAG`, `DUAL_COMMAND`, `DUAL_CONTROL`, `DUAL_HISTORY_WORK`. Concrete per-lane routines (`DUAL_LANE_1`, `DUAL_LAST_BAG_1`, then `DUAL_LANE_2`, `DUAL_LAST_BAG_2`, and `DUAL_BGD_2`) execute with literal `[0]`/`[1]` subscripts (rung numbers mirror `BLENDER_XFR`). Each lane writes its own 100-record history. `DUAL_PRE` r14–r15 also bridge presses of Overview/BBU source buttons (`BLENDER_XFR.BBU0n_BAG_LOADED_PB`, `BBU1/2_Bag_Empty`, `BLENDER_XFR.BGD_LOAD_READY_PB`, `BGD_TRANSFER_PB`, `BGD_END_PB`) into `[0]`/`[1]` when `DUAL_ACTIVE` is true.
 - *Arbitration.* `DUAL_OWNER` (0 none, 1, 2) holds the single `SPG_BLP_XFR` convey and is retained through an interrupted transfer; `DUAL_NEXT` starts at lane 1 and alternates after each completed convey/purge. `DUAL_DISPATCH` maps only the owner onto the physical `BLENDER_XFR` interface. Physical output writers stay in Devices.
 - *Abort/cancel.* Abort finishes the permitted stop/purge and releases only that lane. An unstarted lane can be cancelled with Abort/Accept without writing a production history record.
 - *Power return.* First scan pauses enabled paired campaigns and keeps their contexts (`DUAL_MODE_CONTROL` r6); each needs an operator Continue.

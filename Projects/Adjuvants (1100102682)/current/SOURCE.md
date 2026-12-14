@@ -45,7 +45,31 @@ When a new controller export becomes the working authority:
 
 Do not copy several competing dated exports into `current/`.
 
-## November 3 working-source fingerprint (phase 15, current)
+## Current working-source fingerprint (phase 19, starting setpoint values)
+
+Exact-byte SHA-256: `d93489a2cfcb47cfee405eb364b58ccf3a4be95c31e0331167f83cf55f3d4669` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase19_commissioning_setpoints.py` (engineer-approved 2026-12-07, review finding F1) wrote the HMI guide section 3.6 "proposed ship default" values into 18 stored REAL values (both Decorated and L5K data, cross-checked): both Empty Hopper Weights 5 lb, `BLENDER_XFR` stability/residual/delivery/BBU/BGD setpoints, `X01ALK03_VFD.CMD_SPD.HA_SP` 30 Hz and the four `LAST_BAG` settings. No logic change. Companions regenerated. Still not imported/verified/downloaded. Open blocker: `X01BLP01_PT.SCP` scaling (review F8).
+
+## Working-source fingerprint (phase 18, paired turn skip and history source, superseded by phase 19)
+
+Exact-byte SHA-256: `42e83f366da4e13561aef2319e68b2fd5c9fb9911305fb0e1485ebd86fd34414` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase18_turn_skip_history_source.py` (engineer-approved 2026-12-07, review findings F4 and F7): `MainProgram/DUAL_DISPATCH` r0/r2 now skip the turn of a lane that is not `ENABLED` (never started, cancelled or ended) instead of only an Ended lane; added controller DINT `CAMPAIGN_HIST_VIEW_SOURCE` and branched `MainProgram/UTILITY` r34 to copy single, lane 1 or lane 2 history into `CAMPAIGN_HIST_VIEW_CURRENT`; removed a duplicate `<Description>` on `DUAL_HISTORY_INDEX` left by phases 15/16 (Studio allows one). Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded.
+
+## Working-source fingerprint (phase 17, HMI line visibility, superseded by phase 18)
+
+Exact-byte SHA-256: `d6fdb999c272aa74e2d8c2da5c6f74ab4418de6d8cfc641d9f3588cf4dcdffbf` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase17_line_visibility.py` restored the four HMI route-line visibility controller `BOOL` tags (`X01SCH01_X01BDR01_VISIBILITY`, `X01SCH02_X01BDR01_VISIBILITY`, `X01SCH01_X01BDR02_VISIBILITY`, `X01SCH02_X01BDR02_VISIBILITY`) and added `MainProgram/UTILITY` r52–r55 driving them across Single Mode (`CONVEY_CONFIG` 1–6), Paired Mode (`DUAL_ACTIVE`), Wet/Dry CIP line circuits, and `HOSE_SWITCHES_INSTALLED`. Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded.
+
+## Working-source fingerprint (phase 16, unrolled dual lanes, superseded by phase 17)
+
+Exact-byte SHA-256: `183d7c324200535fc98718eb011b2f5058fdaba3b1fbe1bcc3f40daa008eb1c3` (LF-only file, so the normalized hash is identical).
+
+`tools/adjuvants_changes/phase16_unroll_dual_lanes.py` unrolled the indexed `DUAL_LANE`, `DUAL_LAST_BAG`, and `DUAL_BGD_OPERATION` routines into concrete per-lane routines (`DUAL_LANE_1`, `DUAL_LAST_BAG_1`, `DUAL_LANE_2`, `DUAL_LAST_BAG_2`, `DUAL_BGD_2`), removed `DUAL_INDEX`, eliminated two-variable array subscripts from `r135`, cleared stale single-mode source PBs on `DUAL_SETUP_PB`, and added a 2-rung PB bridge (`DUAL_PRE` r14–r15) so existing Overview/BBU source buttons also feed Lane 1/Lane 2 in Paired Mode. Companions regenerated with `tools/regen_adjuvants_exports.py`. Still not imported/verified/downloaded. See `../docs/KNOWN_ISSUES.md` V1.
+
+## November 3 working-source fingerprint (phase 15, superseded by phase 16)
 
 Exact-byte SHA-256: `7aa664563a4e7cef242ad344c994f8531be993672e5bb09f01438eb799774bb6` (LF-only file, so the normalized hash is identical).
 
